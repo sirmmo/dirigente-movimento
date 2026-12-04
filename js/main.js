@@ -107,11 +107,11 @@ function bindUi() {
   for (const b of $$('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
   $('#z-in').onclick = () => { if (S) { S.r.zoomAt(1.4, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2); } };
   $('#z-out').onclick = () => { if (S) { S.r.zoomAt(1 / 1.4, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2); } };
-  $('#z-fit').onclick = () => S && S.r.fit(phone() ? 18 : 40);
+  $('#z-fit').onclick = () => { if (S) { S.r.fit(phone() ? 12 : 40); S.moved = false; } };
   $('#sb-search').onsubmit = (e) => { e.preventDefault(); searchStations($('#sb-q').value.trim()); };
   bindPanel();
   addEventListener('keydown', onKey);
-  addEventListener('resize', () => { S?.r?.resize(); });
+  addEventListener('resize', () => { if (!S?.r) return; S.r.resize(); if (!S.moved) S.r.fit(phone() ? 12 : 40); });
 }
 
 const paras = (s) => String(s).trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('');
@@ -210,7 +210,7 @@ async function drawCareerMap() {
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#0f1715'; ctx.fillRect(0, 0, W, H);
   // Italy in the frame; New York in an inset at the top left.
-  const it = { lon0: 6.2, lon1: 18.8, lat0: 36.4, lat1: 47.3 };
+  const it = { lon0: 7.0, lon1: 15.2, lat0: 40.6, lat1: 46.6 };
   const kx = Math.cos(42 * Math.PI / 180);
   const sc = Math.min(W / ((it.lon1 - it.lon0) * kx), H / (it.lat1 - it.lat0)) * 0.98;
   const ox = (W - (it.lon1 - it.lon0) * kx * sc) / 2; const oy = (H - (it.lat1 - it.lat0) * sc) / 2;
@@ -249,11 +249,23 @@ async function drawCareerMap() {
     return s.lon < 0 ? PN(s.lon, s.lat) : P(s.lon, s.lat);
   };
   const pts = G.levels.map((L) => [L, pos(L.station)]).filter(([, p]) => p);
+
+  // Stations a few kilometres apart (Pianoro, San Ruffillo, Bologna) fan out from where they
+  // are, on a leader line, so every one can be read.
+  const shown = [];
+  for (const [, p] of pts) {
+    let q = p.slice(); let k = 0;
+    while (shown.some((s) => Math.hypot(s[0] - q[0], s[1] - q[1]) < 20 * dpr) && k < 12) { k++; q = [p[0] + 22 * dpr * k * 0.7, p[1] + 22 * dpr * k]; }
+    shown.push(q);
+  }
   ctx.strokeStyle = '#ffb22e'; ctx.lineWidth = 3 * dpr; ctx.setLineDash([8 * dpr, 6 * dpr]);
-  ctx.beginPath(); pts.forEach(([, p], i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
+  ctx.beginPath(); shown.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.stroke();
   ctx.setLineDash([]);
+  ctx.strokeStyle = '#ffb22e'; ctx.lineWidth = 1.5 * dpr;
+  pts.forEach(([, p], i) => { const q = shown[i]; if (q[0] !== p[0] || q[1] !== p[1]) { ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); ctx.fillStyle = '#ffb22e'; ctx.beginPath(); ctx.arc(p[0], p[1], 3 * dpr, 0, Math.PI * 2); ctx.fill(); } });
   const placed = [];
-  pts.forEach(([L, p], i) => {
+  pts.forEach(([L, p0], i) => {
+    const p = shown[i];
     const open = levelOpen(G.levels.indexOf(L));
     ctx.fillStyle = open ? '#ffb22e' : '#4a564e';
     ctx.strokeStyle = '#0b100e'; ctx.lineWidth = 2 * dpr;
@@ -261,6 +273,7 @@ async function drawCareerMap() {
     ctx.fillStyle = '#0b100e'; ctx.font = `700 ${11 * dpr}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(String(i + 1), p[0], p[1] + 0.5);
     // Labels: right of the dot, nudged down when two would touch.
+    void p0;
     let ly = p[1];
     for (const q of placed) if (Math.abs(q[0] - p[0]) < 140 * dpr && Math.abs(q[1] - ly) < 18 * dpr) ly = q[1] + 18 * dpr;
     placed.push([p[0], ly]);
@@ -316,7 +329,8 @@ async function startShift(pre, seed, saved = null) {
   S.paused = false;
   $('#g-station').textContent = sandbox ? station.name : stationName(station.id);
   $('#g-day').textContent = sandbox ? t('ui.sandbox') : t(`day.${day.id}.name`);
-  requestAnimationFrame(() => { r.fit(phone() ? 14 : 40); if (phone()) r.zoomAt(1.8, r.canvas.clientWidth / 2, r.canvas.clientHeight / 2); });
+  // The whole station on screen to start with (and again on resize, until the player moves it).
+  requestAnimationFrame(() => r.fit(phone() ? 12 : 40));
   setSpeed(speed);
   setTab(phone() ? 'trains' : ui.tab || 'trains');
   $('#btn-view').textContent = t('ui.view_map');
@@ -506,14 +520,14 @@ function bindPanel() {
       p.x = e.offsetX; p.y = e.offsetY;
       const [a, b] = [...pts.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch.d > 0) S.r.zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      if (pinch.d > 0) { S.r.zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); S.moved = true; }
       pinch.d = d;
       return;
     }
     if (drag) {
       const dx = e.offsetX - drag.x; const dy = e.offsetY - drag.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
-      if (drag.moved > 6) S.r.pan(dx, dy);
+      if (drag.moved > 6) { S.r.pan(dx, dy); S.moved = true; }
       drag.x = e.offsetX; drag.y = e.offsetY;
     }
   });
@@ -526,7 +540,7 @@ function bindPanel() {
   };
   c.addEventListener('pointerup', up);
   c.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); drag = null; pinch = null; });
-  c.addEventListener('wheel', (e) => { if (!S) return; e.preventDefault(); S.r.zoomAt(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); }, { passive: false });
+  c.addEventListener('wheel', (e) => { if (!S) return; e.preventDefault(); S.r.zoomAt(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); S.moved = true; }, { passive: false });
 }
 
 function tap(x, y) {

@@ -65,10 +65,13 @@ export function createRenderer(canvas, net, opts = {}) {
 
   r.bounds = () => {
     let x0 = Infinity; let y0 = Infinity; let x1 = -Infinity; let y1 = -Infinity;
+    // The map frames the platforms and a little around them; the panel, everything.
+    const platEdges = new Set(net.platforms.flatMap((p) => p.edges));
     for (const e of net.E.values()) {
-      if (r.mode === 'map' && e.virtual) continue;
+      if (r.mode === 'map' && (e.virtual || !platEdges.has(e.id))) continue;
       for (const [x, y] of pts(e.id) || []) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
     }
+    if (r.mode === 'map') { const m = Math.max(120, (x1 - x0) * 0.15); return [x0 - m, y0 - m, x1 + m, y1 + m]; }
     return [x0, y0, x1, y1];
   };
   r.resize = () => {
@@ -82,7 +85,7 @@ export function createRenderer(canvas, net, opts = {}) {
     const [x0, y0, x1, y1] = r.bounds();
     const W = canvas.width; const H = canvas.height;
     // Room for the lines' names at the sides of the panel.
-    const padX = r.mode === 'panel' ? pad + Math.min(110, W / r.dpr / 8) : pad;
+    const padX = r.mode === 'panel' ? pad + Math.min(110, W / r.dpr / 5) : pad;
     const z = Math.min((W - padX * 2 * r.dpr) / Math.max(1, x1 - x0), (H - pad * 2 * r.dpr) / Math.max(1, y1 - y0));
     r.cam = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: Math.max(0.02, z) };
     r.minZ = r.cam.z * 0.6;
