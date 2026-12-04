@@ -3,6 +3,6 @@
 # `wavedash project create --title "Dirigente Movimento" --team-id <TEAM_ID>` (empty until the project exists).
 # WAVEDASH_GAME_ID overrides it (the CLI reads it); tools/wavedash.sh also takes WAVEDASH_GAME_ID_DIRIGENTE_MOVIMENTO
 # (in CI, the repository variable of that name), so the id need not be committed.
-game_id = ""
+game_id = "j97c9bckg5dr762srgynr1r32s8keecz"
 upload_dir = "_wavedash"
 entrypoint = "index.html"

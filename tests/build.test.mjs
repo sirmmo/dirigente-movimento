@@ -44,5 +44,5 @@ test('the credits name OpenStreetMap, the ODbL and the timetables\' sources', as
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
   assert.match(readme, /OpenStreetMap contributors/);
   assert.ok(existsSync(join(ROOT, 'DATA.md')));
-  assert.match(readFileSync(join(ROOT, 'wavedash.toml'), 'utf8'), /^game_id = ""$/m);
+  assert.match(readFileSync(join(ROOT, 'wavedash.toml'), 'utf8'), /^game_id = "[^"]*"$/m);
 });
