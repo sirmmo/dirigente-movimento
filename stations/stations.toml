@@ -167,6 +167,9 @@ dest = "Portomaggiore"
 match = { name = "Milano-Bologna" }
 dest = "Modena / Milano"
 [[station.line]]
+match = { compass = "SE", bearing = [130, 145] }
+dest = "Firenze AV"
+[[station.line]]
 match = { compass = "W" }
 dest = "Scalo Ravone"
 [[station.line]]

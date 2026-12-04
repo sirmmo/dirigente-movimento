@@ -1,0 +1,403 @@
+# Dirigente Movimento: i testi in italiano (la lingua del gioco).
+
+[ui]
+subtitle = "Il banco ACEI di una stazione vera: itinerari, segnali, binari. I treni arrivano dalle linee; tu li fai entrare, fermare e ripartire."
+continue = "Riprendi il turno"
+career = "Carriera"
+sandbox = "Stazione libera"
+achievements = "Traguardi"
+how = "Come si gioca"
+credits = "Crediti"
+fine = "Stazioni da OpenStreetMap (© OpenStreetMap contributors, ODbL). Gioco di fantasia: nessun legame con gestori dell'infrastruttura né con imprese ferroviarie."
+back = "◂ Indietro"
+bundled = "Stazioni pronte"
+import = "Importa da OpenStreetMap"
+import_note = "Cerca una stazione per nome, o tocca la mappa vicino a una città. Il binario arriva da OpenStreetMap con una sola richiesta all'Overpass API: i dati sono dei volontari che mappano, e la qualità varia molto. Dove mancano i segnali (quasi sempre) il gioco li mette dove servono."
+search = "Cerca"
+search_ph = "Nome della stazione (es. Firenze Santa Maria Novella)"
+map_hint = "Trascina per spostarti, tocca due volte per avvicinarti; vicino abbastanza, un tocco cerca le stazioni attorno."
+seed = "Seme"
+start = "Prendi servizio"
+score = "Punti"
+view_map = "Mappa"
+view_panel = "Banco"
+autopilot = "Automatico"
+tab_trains = "Treni"
+tab_dep = "Partenze"
+tab_arr = "Arrivi"
+tab_log = "Fonogrammi"
+again = "Rifai il turno"
+download_save = "Scarica il turno"
+close = "Chiudi"
+ach_unlocked = "Traguardo raggiunto"
+keys_hint = "Tasti: spazio pausa · 1-4 velocità · M mappa · A automatico · B tabellone · T treni · F inquadra · + − zoom · frecce per spostarti · Esc annulla."
+unlock_need = "Servono {stars} stelle a {prev} per essere trasferito qui."
+line = "linea"
+buffer = "paraurti"
+signal = "Segnale"
+points = "Deviatoio"
+cancel_route = "Annulla itinerario"
+order = "Prescrizione scritta a {train}"
+crank = "Manovra a mano (5 min)"
+route_from = "Itinerario da {sig}"
+hold = "Trattieni"
+release = "Licenzia"
+no_trains = "Nessun treno in vista."
+menu = "Menù"
+resume = "Riprendi"
+end_now = "Chiudi il turno ora"
+quit = "Esci (il turno resta salvato)"
+
+[how]
+text = """
+Sei il dirigente movimento: dal banco regoli la circolazione della stazione. Il banco mostra i binari come un vero ACEI: bianchi se liberi, gialli quando un itinerario li impegna, verdi quando il segnale è a via libera, rossi se occupati da un treno.
+
+Per formare un itinerario tocca il pulsante di un segnale (il pallino accanto alla luce), poi la destinazione che si illumina: un altro segnale, l'uscita su una linea, un paraurti. Se l'itinerario è in conflitto con un altro, con un binario occupato o un deviatoio guasto, l'apparato lo rifiuta e ti dice perché.
+
+I treni arrivano dalle linee secondo l'orario. Falli entrare in un binario libero e abbastanza lungo, possibilmente quello previsto; quando hanno finito la sosta, formagli l'itinerario di partenza verso la loro linea. Un treno fermo a un segnale rosso perde minuti: sono i minuti che pesano sul punteggio, di più per l'alta velocità.
+
+Puoi trattenere un treno in partenza per aspettare una coincidenza in ritardo: la coincidenza salvata vale punti, il ritardo ne costa. Se un deviatoio si guasta, manda un tecnico a manovrarlo a mano; se un segnale non si apre, puoi far passare il treno con una prescrizione scritta (ma costa).
+
+L'automatico regola i treni al posto tuo nei momenti tranquilli; spegnilo quando vuoi riprendere il banco. Il tempo scorre più veloce del vero: scegli la velocità in alto, o metti in pausa.
+"""
+
+[credits]
+text = """
+Dirigente Movimento, un gioco di Marco Montanari, sul motore OpenSignalbox (GPL-3.0-or-later).
+
+Stazioni e binari: © OpenStreetMap contributors, con licenza Open Database License (ODbL 1.0). I dati delle stazioni incluse sono un database derivato da OpenStreetMap, con la stessa licenza (DATA.md).
+
+Orari di New York: dati ottenuti da MTA (Long Island Rail Road, Metro-North) e da NJ TRANSIT, dai loro feed GTFS aperti; non sono garantiti esatti, completi o aggiornati, e il gioco non è approvato né autorizzato da MTA o NJ TRANSIT. Gli orari italiani sono generati dal gioco, sul modello tipico di ogni linea; i marchi dei treni italiani (Saetta Rossa, Lampo Blu...) sono di fantasia.
+
+Mappe del mondo: Natural Earth (pubblico dominio). Carattere: Barlow Condensed (SIL Open Font License); il tabellone usa il carattere a punti di Binario XVI. Traguardi: openachievements.
+
+Nessun legame con RFI, Trenitalia, Italo, Trenord, Amtrak, MTA, NJ TRANSIT o altri gestori e imprese ferroviarie.
+"""
+
+[rank]
+apprendista = "Allievo dirigente"
+dirigente = "Dirigente movimento"
+dirigente-superiore = "Dirigente movimento superiore"
+capo-impianto = "Capo impianto"
+scambio = "In trasferta a New York"
+
+[level]
+pianoro = "Quattro binari sulla Direttissima, tra Bologna e Firenze. Qui impari il banco."
+san-ruffillo = "Il bivio dove l'alta velocità per Firenze incontra la Direttissima, in città."
+rogoredo = "Alta velocità da Bologna, linee per Piacenza e Pavia, cintura e Passante: tutto passa da qui."
+tiburtina = "La stazione dell'alta velocità di Roma, con i treni per l'aeroporto e per Pescara."
+bologna = "Il nodo d'Italia: la stazione di superficie e quella sotterranea dell'alta velocità, binari 16-19."
+centrale = "Ventiquattro binari tronchi sotto la grande tettoia: ogni treno entra, gira e riparte."
+newyork = "Uno scambio con New York: Penn Station e Grand Central, con gli orari veri dei pendolari."
+
+[day.pianoro-mattina]
+name = "Pianoro, primo turno"
+brief = """
+Il tuo primo turno: un'ora del mattino a Pianoro. I regionali da Bologna e per Prato si fermano ai binari 2 e 3; regionali veloci e merci passano senza fermarsi.
+
+Tocca il pulsante del segnale di protezione dove arriva un treno, poi il segnale in fondo al binario dove vuoi che si fermi. A sosta finita, dal segnale di partenza verso la linea giusta. Se ti perdi, accendi l'automatico e guarda come fa.
+"""
+
+[day.pianoro-nebbia]
+name = "Pianoro, nebbia in Appennino"
+brief = """
+Nebbia fitta all'alba: i treni vanno più piano e arrivano già in ritardo. Non farne perdere altri.
+"""
+
+[day.san-ruffillo-mattina]
+name = "San Ruffillo, mattina"
+brief = """
+A San Ruffillo i treni ad alta velocità per Firenze passano sul loro binario senza fermarsi; sulla Direttissima i regionali si fermano, gli intercity e i merci passano. Una Saetta ferma al segnale costa il doppio.
+"""
+
+[day.san-ruffillo-guasto]
+name = "San Ruffillo, deviatoio guasto"
+brief = """
+Ora di punta della sera. Dopo venti minuti un deviatoio si guasta: chi lo deve attraversare deve aspettare il tecnico, o fare un'altra strada. E c'è un merci in grande ritardo.
+"""
+
+[day.rogoredo-punta]
+name = "Rogoredo, ora di punta"
+brief = """
+Ora di punta del mattino a Milano Rogoredo: suburbani S1 e S13 dal Passante, regionali per Piacenza e Genova, l'alta velocità tra Centrale e Bologna. Chi scende dall'alta velocità vuole prendere il suburbano per Pavia: le coincidenze contano.
+"""
+
+[day.rogoredo-nebbia]
+name = "Rogoredo, nebbia in Pianura"
+brief = """
+Nebbia in pianura e guasti agli impianti: segnali e deviatoi possono tradirti.
+"""
+
+[day.tiburtina-pomeriggio]
+name = "Tiburtina, pomeriggio"
+brief = """
+Un pomeriggio a Roma Tiburtina: alta velocità ogni quarto d'ora, FL1 per Fiumicino, i regionali FL2 che arrivano da Tivoli e ripartono, un intercity, un merci.
+"""
+
+[day.tiburtina-sciopero]
+name = "Tiburtina, sciopero"
+brief = """
+Sciopero del personale regionale: molti treni FL non partono. Quelli che restano sono pieni, e l'alta velocità non aspetta.
+"""
+
+[day.bologna-mattina]
+name = "Bologna Centrale, mattina"
+brief = """
+Il turno più importante d'Italia. Sotto terra, ai binari 16-19, l'alta velocità tra Milano e Firenze ogni venti minuti; in superficie i regionali per Rimini, Porretta, Padova e Prato, l'intercity per Ancona, i merci.
+
+A fine turno ricevi il codice per Binario XVI: i ritardi dei tuoi treni ad alta velocità diventeranno quelli del tabellone.
+"""
+
+[day.bologna-ferragosto]
+name = "Bologna Centrale, Ferragosto"
+brief = """
+Esodo di Ferragosto: treni pieni, soste lunghissime, banchine affollate, ritardi da tutta Italia.
+"""
+
+[day.bologna-segnale]
+name = "Bologna Centrale, guasto al segnale"
+brief = """
+Sera, e un segnale di protezione non si apre: i treni entrano solo con la prescrizione scritta. Poi altri guasti.
+"""
+
+[day.centrale-sera]
+name = "Milano Centrale, sera"
+brief = """
+L'ora di punta della sera in una stazione di testa: ogni treno entra fino al paraurti, i viaggiatori scendono, e riparte come un altro treno dalla stessa parte. Libera i binari in fretta.
+"""
+
+[day.centrale-merci]
+name = "Milano Centrale, nebbia e guasto"
+brief = """
+Alba di nebbia a Milano, e dopo venti minuti un deviatoio del fascio si guasta.
+"""
+
+[day.penn-mattina]
+name = "Penn Station, mattina"
+brief = """
+New York, Penn Station: i treni della Long Island Rail Road dalle gallerie dell'East River, quelli di NJ TRANSIT dalle gallerie sotto l'Hudson. Gli orari sono veri (GTFS aperti di MTA e NJ TRANSIT). Qui si circola a destra.
+"""
+
+[day.gct-sera]
+name = "Grand Central, sera"
+brief = """
+Grand Central Terminal: i treni Metro-North escono dal tunnel di Park Avenue verso decine di binari tronchi su due livelli. Orario vero (GTFS aperto di MTA).
+"""
+
+[sandbox]
+brief = """
+Una stazione libera: un'ora di treni con un orario generato dal gioco sulle linee che trova, per qualsiasi stazione. I dati vengono da OpenStreetMap così come sono: se mancano marciapiedi o binari, la stazione sarà più povera di quella vera.
+"""
+
+[brief]
+platforms = "{n} binari con marciapiede"
+lines = "Linee: {lines}"
+signals = "{n} segnali ({real} da OpenStreetMap, gli altri messi dal gioco)"
+stars = "Stelle: ★ da {a} punti, ★★ da {b}, ★★★ da {c}"
+data_gtfs = "Orario reale dai feed GTFS aperti. Binari da OpenStreetMap ({date})."
+data_plan = "Orario generato dal gioco sul modello della linea (non è l'orario reale). Binari da OpenStreetMap ({date})."
+
+[flag]
+fog = "Nebbia: velocità ridotte, treni in ritardo"
+failures = "Guasti possibili agli impianti"
+points_at = "Un deviatoio si guasterà"
+signal_at = "Un segnale di protezione si guasterà"
+strike = "Sciopero dei regionali"
+peak = "Traffico di punta: soste lunghe"
+late_freight = "Un merci in forte ritardo"
+tutorial = "Primo turno: con calma"
+
+[hint]
+dest = "Origine {sig}: tocca una destinazione illuminata (Esc per annullare)."
+start = "Tocca il pulsante di un segnale, poi una destinazione illuminata."
+
+[log]
+arrived = "{train} arrivato al binario {platform} (+{delay}′)"
+departed = "{train} partito dal binario {platform} (+{delay}′)"
+refused = "Itinerario {route} rifiutato: {why}"
+"failed.points" = "Guasto al deviatoio {id}: per {mins} minuti"
+"failed.signal" = "Guasto al segnale {name}: resta a via impedita per {mins} minuti"
+"repaired.points" = "Deviatoio {id} riparato"
+"repaired.signal" = "Segnale {id} riparato"
+cranked = "Deviatoio {id} manovrato a mano"
+crank = "Tecnico inviato al deviatoio {id}"
+platform-changed = "{train} al binario {to} invece del {from}"
+too-short = "{train} ({len} m) più lungo del marciapiede del binario {platform} ({plen} m)"
+skipped-stop = "{train} è passato senza fermarsi!"
+wrong-line = "{train} è uscito sulla linea sbagliata!"
+connection-kept = "Coincidenza garantita: {train} ha atteso {feeder}"
+connection-missed = "Coincidenza persa: {train} è partito prima di {feeder}"
+cancel-delayed = "Annullamento di {route} con il ritardo di sicurezza"
+cancelled = "Itinerario {route} annullato"
+order = "Prescrizione a {train}: superare il segnale {signal} a vista"
+delays = "Ritardi in arrivo: +{n}′"
+cancelled-train = "Treno {train} soppresso"
+"msg.points-failed" = "Fonogramma: guasto a un deviatoio."
+"msg.signal-failed" = "Fonogramma: guasto a un segnale."
+"msg.fog" = "Nebbia sulla linea: velocità ridotte."
+"msg.fog-lifts" = "La nebbia si alza."
+"msg.strike" = "Sciopero: diversi treni regionali soppressi."
+"msg.peak" = "Esodo estivo: treni pieni, soste lunghe."
+"msg.late-freight" = "Il merci viaggia con molto ritardo."
+"msg.first-arrival" = "Il primo treno è in stazione: a fine sosta formagli l'itinerario di partenza."
+
+[why]
+no-route = "non c'è un itinerario"
+origin-busy = "dal segnale c'è già un itinerario"
+occupied = "binario occupato"
+locked = "in conflitto con un altro itinerario"
+overlap = "in conflitto con l'uscita di un altro itinerario"
+points-locked = "deviatoio bloccato da un altro itinerario"
+points-failed = "deviatoio guasto"
+points-occupied = "deviatoio impegnato da un treno"
+overlap-occupied = "la zona oltre il segnale d'arrivo è occupata"
+overlap-locked = "la zona oltre il segnale d'arrivo è impegnata"
+overlap-points-locked = "deviatoio oltre il segnale d'arrivo bloccato"
+overlap-points-failed = "deviatoio oltre il segnale d'arrivo guasto"
+overlap-points-occupied = "deviatoio oltre il segnale d'arrivo impegnato"
+taken = "il treno l'ha già impegnato"
+not-set = "non è formato"
+not-at-signal = "il treno non è fermo a un segnale"
+no-route-set = "prima forma l'itinerario"
+no-train = "treno non trovato"
+no-points = "deviatoio non trovato"
+busy = "il tecnico è già al lavoro"
+ended = "turno finito"
+
+[toast]
+route_set = "Itinerario formato: {route}"
+cancel_delayed = "Treno in avvicinamento: l'itinerario si annulla tra un minuto."
+cancelled = "Itinerario annullato."
+order = "Prescrizione dettata a {train}: passerà a vista tra due minuti."
+crank = "Il tecnico va al deviatoio: cinque minuti."
+
+[pop]
+route = "Itinerario {route}"
+taken = "impegnato dal treno"
+
+[aspect]
+green = "Via libera"
+red = "Via impedita"
+
+[points]
+failed = "GUASTO"
+locked = "bloccato"
+free = "libero"
+normal = "normale"
+reverse = "rovescio"
+cranking = "tecnico al lavoro"
+
+[st]
+dwell = "In sosta al binario {plat}, parte alle {dep}"
+held = "Trattenuto al binario {plat}"
+leaving = "In partenza"
+ready = "Pronto al binario {plat}: serve l'itinerario"
+at_signal = "Fermo al segnale {sig}"
+out = "Uscito sulla linea"
+approach = "In arrivo da {line}"
+running = "In corsa, {v} km/h"
+due = "Da {line} tra {min}′, binario {plat}"
+
+[board]
+time = "ORA"
+train = "TRENO"
+to = "DESTINAZIONE"
+from = "PROVENIENZA"
+delay = "RIT"
+platform = "BIN"
+info = "NOTE"
+cancelled = "SOPPRESSO"
+departed = "PARTITO"
+arrived = "ARRIVATO"
+boarding = "IN PARTENZA"
+late = "RITARDO"
+
+[card]
+times = "arr. {arr} · part. {dep}"
+platform = "Binario previsto {plan} · treno di {len} m"
+conn = "Attende i viaggiatori di: {trains}"
+
+[end]
+score = "{score} punti"
+trains = "Treni"
+added = "Ritardo causato"
+on_time = "Puntuali qui"
+conn = "Coincidenze"
+orders = "Prescrizioni"
+refused = "Itinerari rifiutati"
+promoted = "Promosso {rank}: ti aspettano a {station}."
+col_late = "Rit. partenza"
+col_added = "Perso qui"
+
+[part]
+punctual = "Treni senza minuti persi"
+delay = "Minuti persi"
+connection = "Coincidenze garantite"
+connectionMissed = "Coincidenze perse"
+orders = "Prescrizioni scritte"
+short = "Marciapiedi troppo corti"
+skipped = "Fermate saltate"
+wrongLine = "Linee sbagliate"
+platformChange = "Cambi di binario"
+clean = "Turno pulito"
+
+[xvi]
+title = "Codice per Binario XVI"
+text = "Apri Binario XVI, nel menù scegli «Codice del dirigente» e inserisci questo codice: il tabellone partirà dai ritardi dei tuoi treni ad alta velocità. Il tuo treno, però, sarà comunque in ritardo."
+copy = "Copia il codice"
+copied = "Codice copiato."
+
+[sb]
+facts = "{p} binari · {pts} deviatoi · {sig} segnali ({real} OSM)"
+imported = "importata"
+asking = "Chiedo a OpenStreetMap..."
+busy = "Overpass è occupato: riprovo tra poco..."
+error = "Non riesco a raggiungere Overpass: {err}"
+found = "{n} stazioni trovate: scegline una."
+none = "Nessuna stazione trovata."
+importing = "Importo i binari di {name}..."
+imported_ok = "{name}: dati di qualità {grade}, {p} binari, {pts} deviatoi ({notes} note)."
+import_failed = "{name}: non si può giocare con questi dati ({err})."
+
+[ach.PRIMO_TURNO]
+title = "Primo turno"
+desc = "Porta a termine un turno."
+[ach.TRE_STELLE]
+title = "Tre stelle"
+desc = "Tre stelle in un turno."
+[ach.PROMOSSO]
+title = "Promosso"
+desc = "Guadagna il trasferimento alla seconda stazione della carriera."
+[ach.COINCIDENZE]
+title = "Coincidenze"
+desc = "Garantisci cinque coincidenze in un turno."
+[ach.NEBBIA]
+title = "Nella nebbia"
+desc = "Due stelle in un turno di nebbia."
+[ach.FERRAGOSTO]
+title = "Ferragosto"
+desc = "Sopravvivi all'esodo di Ferragosto a Bologna."
+[ach.SCIOPERO]
+title = "Servizi minimi"
+desc = "Almeno una stella in un giorno di sciopero."
+[ach.SENZA_ORDINI]
+title = "Senza prescrizioni"
+desc = "Supera un turno con guasti senza una prescrizione scritta."
+[ach.PUNTUALE]
+title = "Puntuale"
+desc = "Almeno dieci treni, nessuno ha perso un minuto per colpa tua."
+[ach.TUTTO_A_MANO]
+title = "Tutto a mano"
+desc = "Un turno di almeno dieci treni senza l'automatico."
+[ach.NEW_YORK]
+title = "Empire State of Mind"
+desc = "Almeno una stella a New York."
+[ach.BINARIO_XVI]
+title = "Codice per il XVI"
+desc = "Finisci un turno a Bologna Centrale e ricevi il codice per Binario XVI."
+[ach.CAPO_IMPIANTO]
+title = "Capo impianto"
+desc = "Almeno una stella a Milano Centrale."
+[ach.SANDBOX]
+title = "Cartografo"
+desc = "Importa una stazione da OpenStreetMap."

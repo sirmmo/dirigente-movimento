@@ -1,0 +1,107 @@
+{
+ "game": "dirigente-movimento",
+ "stats": [
+  {
+   "id": "shifts",
+   "name": "Shifts worked"
+  },
+  {
+   "id": "trains",
+   "name": "Trains dispatched"
+  },
+  {
+   "id": "best_score",
+   "name": "Best shift score",
+   "kind": "best"
+  }
+ ],
+ "achievements": [
+  {
+   "id": "PRIMO_TURNO",
+   "title": "First shift",
+   "description": "Finish a shift.",
+   "icon": "icons/achievements/primo-turno.png",
+   "stat": "shifts",
+   "threshold": 1
+  },
+  {
+   "id": "TRE_STELLE",
+   "title": "Three stars",
+   "description": "Three stars in a shift.",
+   "icon": "icons/achievements/tre-stelle.png"
+  },
+  {
+   "id": "PROMOSSO",
+   "title": "Promoted",
+   "description": "Earn the transfer to the career's second station.",
+   "icon": "icons/achievements/promosso.png"
+  },
+  {
+   "id": "COINCIDENZE",
+   "title": "Connections",
+   "description": "Keep five connections in a shift.",
+   "icon": "icons/achievements/coincidenze.png"
+  },
+  {
+   "id": "NEBBIA",
+   "title": "In the fog",
+   "description": "Two stars on a foggy day.",
+   "icon": "icons/achievements/nebbia.png"
+  },
+  {
+   "id": "FERRAGOSTO",
+   "title": "Ferragosto",
+   "description": "Survive the August exodus at Bologna.",
+   "icon": "icons/achievements/ferragosto.png"
+  },
+  {
+   "id": "SCIOPERO",
+   "title": "Minimum service",
+   "description": "At least one star on a strike day.",
+   "icon": "icons/achievements/sciopero.png"
+  },
+  {
+   "id": "SENZA_ORDINI",
+   "title": "No written orders",
+   "description": "Get through a shift with failures without a single written order.",
+   "icon": "icons/achievements/senza-ordini.png"
+  },
+  {
+   "id": "PUNTUALE",
+   "title": "On time",
+   "description": "At least ten trains, and none lost a minute because of you.",
+   "icon": "icons/achievements/puntuale.png"
+  },
+  {
+   "id": "TUTTO_A_MANO",
+   "title": "All by hand",
+   "description": "A shift of at least ten trains without the autopilot.",
+   "icon": "icons/achievements/tutto-a-mano.png"
+  },
+  {
+   "id": "NEW_YORK",
+   "title": "Empire State of Mind",
+   "description": "At least one star in New York.",
+   "icon": "icons/achievements/new-york.png",
+   "secret": true
+  },
+  {
+   "id": "BINARIO_XVI",
+   "title": "A code for XVI",
+   "description": "Finish a shift at Bologna Centrale and get the code for Binario XVI.",
+   "icon": "icons/achievements/binario-xvi.png"
+  },
+  {
+   "id": "CAPO_IMPIANTO",
+   "title": "Head of the station",
+   "description": "At least one star at Milano Centrale.",
+   "icon": "icons/achievements/capo-impianto.png"
+  },
+  {
+   "id": "SANDBOX",
+   "title": "Cartographer",
+   "description": "Import a station from OpenStreetMap.",
+   "icon": "icons/achievements/sandbox.png"
+  }
+ ]
+}

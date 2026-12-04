@@ -1,0 +1,13 @@
+{
+  "name": "dirigente-movimento",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "simulate": "node vendor/opensignalbox/tools/simulate.mjs game",
+    "stations": "node tools/build-stations.mjs",
+    "icons": "node tools/build-icons.mjs"
+  }
+}

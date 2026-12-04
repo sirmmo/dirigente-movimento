@@ -1,7 +1,9 @@
 # The career: from a small station on the line to Florence up to the great stations, and then an
 # exchange in New York. Each level is a station and its shifts (days); a level opens when the one
 # before has earned enough stars. Days set flags the scripts read (disturbances.sbx): fog, strike,
-# failures, a summer peak. Star thresholds come from the simulator (docs: the bot's scores).
+# failures, a summer peak. Star thresholds come from the simulator: three stars for a little better
+# than the dispatcher bot (its mean over runs, tools/simulate.mjs), two for a little worse, one for
+# a shift that went wrong but ended.
 
 [[level]]
 id = "pianoro"
@@ -58,7 +60,7 @@ station = "pianoro"
 start = "07:00"
 hours = 1
 flags = { tutorial = 1 }
-stars = [-30, 0, 15]
+stars = [-50, 0, 30]
 
 [[day]]
 id = "pianoro-nebbia"
@@ -66,14 +68,14 @@ station = "pianoro"
 start = "06:00"
 hours = 1
 flags = { fog = 1 }
-stars = [-60, -20, 5]
+stars = [-50, -2, 27]
 
 [[day]]
 id = "san-ruffillo-mattina"
 station = "san-ruffillo"
 start = "07:30"
 hours = 1
-stars = [-30, 0, 20]
+stars = [-50, 0, 30]
 
 [[day]]
 id = "san-ruffillo-guasto"
@@ -81,14 +83,14 @@ station = "san-ruffillo"
 start = "17:00"
 hours = 1
 flags = { points_at = 1, late_freight = 1 }
-stars = [-80, -30, 0]
+stars = [-50, -4, 23]
 
 [[day]]
 id = "rogoredo-punta"
 station = "milano-rogoredo"
 start = "07:30"
 hours = 1
-stars = [-60, -20, 10]
+stars = [-94, -51, -20]
 
 [[day]]
 id = "rogoredo-nebbia"
@@ -96,14 +98,14 @@ station = "milano-rogoredo"
 start = "06:30"
 hours = 1
 flags = { fog = 1, failures = 1 }
-stars = [-150, -70, -20]
+stars = [-84, -44, -15]
 
 [[day]]
 id = "tiburtina-pomeriggio"
 station = "roma-tiburtina"
 start = "15:00"
 hours = 1
-stars = [-80, -30, 0]
+stars = [-50, -7, 20]
 
 [[day]]
 id = "tiburtina-sciopero"
@@ -111,14 +113,14 @@ station = "roma-tiburtina"
 start = "09:00"
 hours = 1
 flags = { strike = 1 }
-stars = [-80, -30, 0]
+stars = [-100, -55, -22]
 
 [[day]]
 id = "bologna-mattina"
 station = "bologna-centrale"
 start = "08:00"
 hours = 1
-stars = [-120, -50, 0]
+stars = [-310, -202, -117]
 
 [[day]]
 id = "bologna-ferragosto"
@@ -127,7 +129,7 @@ start = "10:00"
 hours = 1
 flags = { peak = 1 }
 delay_factor = 1.6
-stars = [-200, -100, -30]
+stars = [-342, -224, -131]
 
 [[day]]
 id = "bologna-segnale"
@@ -135,14 +137,14 @@ station = "bologna-centrale"
 start = "18:00"
 hours = 1
 flags = { signal_at = 1, failures = 1 }
-stars = [-200, -100, -30]
+stars = [-352, -231, -136]
 
 [[day]]
 id = "centrale-sera"
 station = "milano-centrale"
 start = "18:00"
 hours = 1
-stars = [-150, -60, 0]
+stars = [-224, -142, -78]
 
 [[day]]
 id = "centrale-merci"
@@ -150,18 +152,19 @@ station = "milano-centrale"
 start = "06:00"
 hours = 1
 flags = { fog = 1, points_at = 1 }
-stars = [-200, -100, -30]
+stars = [-324, -212, -123]
 
 [[day]]
 id = "penn-mattina"
 station = "ny-penn"
 start = "10:00"
 hours = 1
-stars = [-150, -60, 0]
+feeds = ["LIRR"]
+stars = [-316, -206, -120]
 
 [[day]]
 id = "gct-sera"
 station = "grand-central"
 start = "19:00"
 hours = 1
-stars = [-150, -60, 0]
+stars = [-800, -545, -338]

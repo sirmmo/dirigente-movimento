@@ -1,15 +1,15 @@
 # Bologna Centrale: the surface station's through and bay platforms, and the underground
 # high-speed station (platforms 16 to 19), where Binario XVI is set. Generated.
 # L1 Firenze (Direttissima), L2 Ferrara / Padova, L3 Modena / Milano, L4 Verona, L5 Porretta
-# Terme, L6 Scalo Ravone, L7 Portomaggiore, L8 and L11 Scalo San Donato, L9 Milano AV, L10
-# Firenze AV, L12 Rimini / Ancona. The high-speed trains: 16 and 17 northbound, 18 and 19 south.
+# Terme, L6 Scalo Ravone, L7 Portomaggiore, L8 Scalo San Donato, L9 Milano AV, L10
+# Firenze AV, L11 Rimini / Ancona. The high-speed trains: 16 and 17 northbound, 18 and 19 south.
 [[service]]
 id = "av-sud"
 cat = "AV"
 brand = "Saetta Rossa"
 from = "L9"
 to = "L10"
-every = 15
+every = 20
 offset = 2
 dwell = 3
 platforms = ["18", "19"]
@@ -23,7 +23,7 @@ cat = "AV"
 brand = "Saetta Rossa"
 from = "L10"
 to = "L9"
-every = 15
+every = 20
 offset = 9
 dwell = 3
 platforms = ["16", "17"]
@@ -60,11 +60,39 @@ dest = "Venezia S. Lucia"
 numbers = [9402, 9498, 2]
 
 [[service]]
+id = "av-firenze"
+cat = "AV"
+brand = "Saetta Argento"
+from = "L9"
+to = "L10"
+every = 60
+offset = 26
+dwell = 2
+platforms = ["18", "19"]
+origin = "Venezia S. Lucia"
+dest = "Firenze S.M.N."
+numbers = [9301, 9399, 2]
+
+[[service]]
+id = "av-torino"
+cat = "AV"
+brand = "Saetta Argento"
+from = "L10"
+to = "L9"
+every = 60
+offset = 31
+dwell = 2
+platforms = ["16", "17"]
+origin = "Napoli Centrale"
+dest = "Torino Porta Nuova"
+numbers = [9302, 9398, 2]
+
+[[service]]
 id = "reg-rimini"
 cat = "REG"
 brand = "Regionale"
 from = "L3"
-to = "L12"
+to = "L11"
 every = 30
 offset = 13
 dwell = 2
@@ -125,7 +153,7 @@ id = "ic"
 cat = "IC"
 brand = "Lampo Blu"
 from = "L3"
-to = "L12"
+to = "L11"
 every = 60
 offset = 48
 dwell = 3
@@ -142,7 +170,7 @@ id = "merci"
 cat = "MERCI"
 brand = "Merci"
 from = "L3"
-to = "L12"
+to = "L11"
 every = 120
 offset = 57
 stop = false

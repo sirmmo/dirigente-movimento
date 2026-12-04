@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dirigente Movimento</title>
+<meta name="description" content="Sei il dirigente movimento: dal banco ACEI regoli i treni di una stazione vera, presa da OpenStreetMap. Itinerari, segnali, binari, ritardi.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#16201c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="js/wavedash.js"></script>
+<!-- Achievements: achievements.json, kept and reported by openachievements (vendor/openachievements). -->
+<script src="vendor/openachievements/openachievements.js"></script>
+<script>
+  // Before js/main.js: on Wavedash the library waits for the game's Wavedash.init() to read stats.
+  window.OpenAchievements && OpenAchievements.start({ manifest: 'achievements.json', wasm: 'vendor/openachievements/openachievements.wasm',
+    listTitle: 'Traguardi', unlockedText: 'Traguardo sbloccato', toastPosition: 'top-right',
+    localize: (v) => (window.achText ? window.achText(v) : null) });
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="title" class="screen">
+    <div class="title-wrap">
+      <div class="plate">
+        <canvas id="title-panel" class="title-panel" aria-hidden="true"></canvas>
+        <h1 class="logo"><span>Dirigente</span> <span class="logo-b">Movimento</span></h1>
+        <p class="subtitle" data-t="ui.subtitle"></p>
+      </div>
+      <div class="menu">
+        <button id="btn-continue" class="primary" hidden data-t="ui.continue"></button>
+        <button id="btn-career" class="primary" data-t="ui.career"></button>
+        <button id="btn-sandbox" data-t="ui.sandbox"></button>
+        <button id="btn-ach" data-t="ui.achievements"></button>
+        <button id="btn-how" data-t="ui.how"></button>
+        <div class="row">
+          <button id="btn-lang" class="small"></button>
+          <button id="btn-credits" class="small" data-t="ui.credits"></button>
+        </div>
+        <div class="install-slot" data-note=""></div>
+      </div>
+      <p class="fine" data-t="ui.fine"></p>
+    </div>
+  </section>
+
+  <section id="career" class="screen" hidden>
+    <header class="bar"><button class="back small" data-go="title" data-t="ui.back"></button><h2 data-t="ui.career"></h2><span id="rank" class="rank"></span></header>
+    <div class="career-body">
+      <canvas id="career-map" class="career-map"></canvas>
+      <div id="levels" class="levels"></div>
+    </div>
+  </section>
+
+  <section id="sandbox" class="screen" hidden>
+    <header class="bar"><button class="back small" data-go="title" data-t="ui.back"></button><h2 data-t="ui.sandbox"></h2></header>
+    <div class="sandbox-body">
+      <div class="sb-col">
+        <h3 data-t="ui.bundled"></h3>
+        <div id="sb-stations" class="sb-stations"></div>
+      </div>
+      <div class="sb-col">
+        <h3 data-t="ui.import"></h3>
+        <p class="note" data-t="ui.import_note"></p>
+        <form id="sb-search" class="sb-search">
+          <input id="sb-q" type="search" autocomplete="off" spellcheck="false">
+          <button class="primary small" type="submit" data-t="ui.search"></button>
+        </form>
+        <canvas id="sb-map" class="sb-map"></canvas>
+        <p class="note small" data-t="ui.map_hint"></p>
+        <div id="sb-results" class="sb-results"></div>
+        <p id="sb-status" class="note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="brief" class="screen" hidden>
+    <header class="bar"><button class="back small" id="brief-back" data-t="ui.back"></button><h2 id="brief-title"></h2></header>
+    <div class="brief-body">
+      <canvas id="brief-panel" class="brief-panel" aria-hidden="true"></canvas>
+      <div class="brief-text">
+        <p id="brief-when" class="when"></p>
+        <div id="brief-desc"></div>
+        <ul id="brief-facts" class="facts"></ul>
+        <div class="row start-row">
+          <label class="seed"><span data-t="ui.seed"></span> <input id="seed" type="text" autocomplete="off" spellcheck="false"></label>
+          <button id="btn-start" class="primary" data-t="ui.start"></button>
+        </div>
+        <p id="brief-data" class="note small"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <div id="topbar" class="topbar">
+      <button id="btn-menu" class="icon" aria-label="Menu">≡</button>
+      <div class="where"><b id="g-station"></b><span id="g-day"></span></div>
+      <canvas id="clock" class="clock" width="150" height="40" aria-label="clock"></canvas>
+      <div class="speeds" role="group">
+        <button data-speed="0" aria-label="Pausa">❚❚</button>
+        <button data-speed="1">1×</button>
+        <button data-speed="5">5×</button>
+        <button data-speed="15">15×</button>
+        <button data-speed="60">60×</button>
+      </div>
+      <div class="score"><span data-t="ui.score"></span> <b id="g-score">0</b></div>
+      <button id="btn-view" class="toggle" data-t="ui.view_map"></button>
+      <button id="btn-auto" class="toggle" data-t="ui.autopilot"></button>
+    </div>
+    <div class="game-body">
+      <div id="stage" class="stage">
+        <canvas id="panel"></canvas>
+        <div id="hint" class="hint"></div>
+        <div id="toast" class="toast" hidden></div>
+        <div id="pop" class="pop" hidden></div>
+        <div class="zoom"><button id="z-in" aria-label="Zoom +">+</button><button id="z-out" aria-label="Zoom −">−</button><button id="z-fit" aria-label="Fit">⤢</button></div>
+      </div>
+      <aside id="side" class="side">
+        <div class="tabs" role="tablist">
+          <button data-tab="trains" class="on" data-t="ui.tab_trains"></button>
+          <button data-tab="dep" data-t="ui.tab_dep"></button>
+          <button data-tab="arr" data-t="ui.tab_arr"></button>
+          <button data-tab="log" data-t="ui.tab_log"></button>
+        </div>
+        <div id="card" class="card" hidden></div>
+        <div class="tab" id="tab-trains"><ol id="trains" class="trains"></ol></div>
+        <div class="tab" id="tab-dep" hidden><canvas id="board-dep" class="dotboard"></canvas></div>
+        <div class="tab" id="tab-arr" hidden><canvas id="board-arr" class="dotboard"></canvas></div>
+        <div class="tab" id="tab-log" hidden><ol id="log" class="log"></ol></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <div class="end-wrap">
+      <h2 id="end-title"></h2>
+      <div id="end-stars" class="stars"></div>
+      <div id="end-score" class="end-score"></div>
+      <ul id="end-parts" class="end-parts"></ul>
+      <div id="end-xvi" class="xvi" hidden></div>
+      <div id="end-unlock" class="unlock"></div>
+      <table id="end-trains" class="end-trains"></table>
+      <div class="menu row">
+        <button id="btn-again" class="primary" data-t="ui.again"></button>
+        <button id="btn-end-career" data-t="ui.career"></button>
+        <button id="btn-save" class="small" data-t="ui.download_save"></button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<dialog id="dlg"><div id="dlg-body"></div><form method="dialog"><button class="small" data-t="ui.close"></button></form></dialog>
+<script type="module" src="js/install.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
