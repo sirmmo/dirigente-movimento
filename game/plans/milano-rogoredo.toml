@@ -1,0 +1,109 @@
+# Milano Rogoredo: where the high-speed line from Bologna, the lines from Piacenza and Pavia, the
+# belt line and the Passante's suburban trains meet. Generated.
+# L1 Milano Lambrate, L2 Bologna AV, L3 Passante (Porta Vittoria), L4 Piacenza / Bologna,
+# L5 Milano Centrale, L6 Pavia / Genova.
+[[service]]
+id = "av"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L5"
+to = "L2"
+every = 20
+offset = 3
+dwell = 2
+platforms = ["5", "6"]
+origin = "Milano Centrale"
+dest = "Roma Termini"
+numbers = [9511, 9599, 2]
+reverse = true
+offset_back = 14
+platforms_back = ["5", "6"]
+
+[[service]]
+id = "s1"
+cat = "SUB"
+brand = "Suburbano S1"
+from = "L3"
+to = "L4"
+every = 30
+offset = 7
+dwell = 1
+platforms = ["1", "2"]
+origin = "Saronno"
+dest = "Lodi"
+numbers = [24101, 24199, 2]
+reverse = true
+offset_back = 22
+platforms_back = ["1", "2"]
+
+[[service]]
+id = "s13"
+cat = "SUB"
+brand = "Suburbano S13"
+from = "L3"
+to = "L6"
+every = 30
+offset = 17
+dwell = 1
+platforms = ["3", "4"]
+origin = "Milano Bovisa"
+dest = "Pavia"
+numbers = [24301, 24399, 2]
+reverse = true
+offset_back = 2
+platforms_back = ["3", "4"]
+
+[[service]]
+id = "reg"
+cat = "REG"
+brand = "Regionale"
+from = "L1"
+to = "L4"
+every = 60
+offset = 26
+dwell = 1
+platforms = ["3", "4"]
+origin = "Milano Porta Garibaldi"
+dest = "Piacenza"
+numbers = [2601, 2699, 2]
+reverse = true
+offset_back = 39
+platforms_back = ["4", "3"]
+
+[[service]]
+id = "rv"
+cat = "REG"
+brand = "Regionale Veloce"
+from = "L5"
+to = "L6"
+every = 60
+offset = 44
+dwell = 1
+platforms = ["5", "6"]
+origin = "Milano Centrale"
+dest = "Genova Piazza Principe"
+numbers = [2101, 2199, 2]
+reverse = true
+offset_back = 31
+platforms_back = ["6", "5"]
+
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L1"
+to = "L2"
+every = 120
+offset = 51
+stop = false
+origin = "Milano Smistamento"
+dest = "Bologna San Donato"
+numbers = [50201, 50299, 2]
+reverse = true
+offset_back = 108
+
+[[connection]]
+from = "av-r"
+to = "s13"
+transfer = 4
+within = 15

@@ -1,0 +1,101 @@
+# Roma Tiburtina: the high-speed station of Rome's north-east, on the line to Florence, with the
+# FL1 trains to the airport and the line to Pescara. Generated.
+# L1 Firenze (Direttissima), L2 Roma Termini, L3 Fiumicino Aeroporto, L4 Pescara.
+[[service]]
+id = "av"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L1"
+to = "L2"
+every = 15
+offset = 5
+dwell = 2
+platforms = ["15", "16", "17"]
+origin = "Milano Centrale"
+dest = "Napoli Centrale"
+numbers = [9601, 9699, 2]
+reverse = true
+offset_back = 12
+platforms_back = ["16", "15", "17"]
+
+[[service]]
+id = "fl1"
+cat = "SUB"
+brand = "Suburbano FL1"
+from = "L1"
+to = "L3"
+every = 15
+offset = 2
+dwell = 1
+platforms = ["1", "2", "3", "4", "5"]
+origin = "Orte"
+dest = "Fiumicino Aeroporto"
+numbers = [21001, 21199, 2]
+reverse = true
+offset_back = 9
+platforms_back = ["2", "1", "3", "4", "5"]
+
+[[service]]
+id = "fl2"
+cat = "REG"
+brand = "Regionale FL2"
+from = "L4"
+every = 30
+offset = 11
+dwell = 3
+platforms = ["27", "28"]
+origin = "Tivoli"
+dest = "Roma Tiburtina"
+numbers = [7201, 7299, 2]
+turn = "fl2-out"
+turn_min = 10
+
+[[service]]
+id = "fl2-out"
+cat = "REG"
+brand = "Regionale FL2"
+to = "L4"
+every = 30
+offset = 25
+platforms = ["27", "28"]
+origin = "Roma Tiburtina"
+dest = "Tivoli"
+numbers = [7202, 7299, 2]
+
+[[service]]
+id = "ic"
+cat = "IC"
+brand = "Lampo Blu"
+from = "L1"
+to = "L2"
+every = 60
+offset = 32
+dwell = 2
+platforms = ["11", "12"]
+origin = "Ancona"
+dest = "Roma Termini"
+numbers = [531, 599, 2]
+reverse = true
+offset_back = 47
+platforms_back = ["12", "11"]
+
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L1"
+to = "L2"
+every = 120
+offset = 40
+stop = false
+origin = "Orte"
+dest = "Roma Smistamento"
+numbers = [50301, 50399, 2]
+reverse = true
+offset_back = 99
+
+[[connection]]
+from = "av"
+to = "fl1"
+transfer = 5
+within = 15

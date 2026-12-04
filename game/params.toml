@@ -1,0 +1,28 @@
+# Dirigente Movimento's numbers, used as $name in game.toml, the plans and the scripts. The
+# simulator (node vendor/opensignalbox/tools/simulate.mjs game --set name=value) overrides them.
+
+# The interlocking.
+point_time = 6            # seconds for points to move and lock
+release_delay = 60        # approach locking: seconds before a route a train is approaching is cancelled
+order_delay = 120         # seconds to dictate a written order to pass a signal at danger
+crank_delay = 300         # seconds for a technician to move failed points by hand
+overlap = 50              # metres beyond a destination signal kept clear
+
+# Scoring.
+per_minute = 1            # points lost per minute of delay the station adds (times the category's weight)
+punctual = 2              # points for a train that leaves without losing a minute here
+conn_kept = 12            # a connection kept
+conn_missed = -15         # a connection missed
+order = -20               # a written order (passing a signal at danger)
+short = -15               # a train longer than its platform
+skipped = -60             # a train that should have stopped and did not
+wrong_line = -50          # a train sent down the wrong line
+platform_change = -2      # a train at another platform than the timetable's
+
+# Disturbances.
+switch_fail = 0.25        # chance every half hour, on days with failures, that a switch fails
+signal_fail = 0.2         # same, for a signal
+fail_minutes = 20         # how long a failure lasts
+fog_speed = 0.6           # line and station speeds in fog
+peak_dwell = 1.6          # dwells on a summer peak day
+strike_share = 0.35       # share of regional trains cancelled on a strike day

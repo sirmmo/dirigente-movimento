@@ -1,0 +1,160 @@
+# Bologna Centrale: the surface station's through and bay platforms, and the underground
+# high-speed station (platforms 16 to 19), where Binario XVI is set. Generated.
+# L1 Firenze (Direttissima), L2 Ferrara / Padova, L3 Modena / Milano, L4 Verona, L5 Porretta
+# Terme, L6 Scalo Ravone, L7 Portomaggiore, L8 and L11 Scalo San Donato, L9 Milano AV, L10
+# Firenze AV, L12 Rimini / Ancona. The high-speed trains: 16 and 17 northbound, 18 and 19 south.
+[[service]]
+id = "av-sud"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L9"
+to = "L10"
+every = 15
+offset = 2
+dwell = 3
+platforms = ["18", "19"]
+origin = "Milano Centrale"
+dest = "Roma Termini"
+numbers = [9501, 9599, 2]
+
+[[service]]
+id = "av-nord"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L10"
+to = "L9"
+every = 15
+offset = 9
+dwell = 3
+platforms = ["16", "17"]
+origin = "Roma Termini"
+dest = "Milano Centrale"
+numbers = [9502, 9598, 2]
+
+[[service]]
+id = "av-napoli"
+cat = "AV"
+brand = "Saetta Argento"
+from = "L9"
+to = "L10"
+every = 60
+offset = 39
+dwell = 3
+platforms = ["19", "18"]
+origin = "Torino Porta Nuova"
+dest = "Napoli Centrale"
+numbers = [9401, 9499, 2]
+
+[[service]]
+id = "av-venezia"
+cat = "AV"
+brand = "Saetta Argento"
+from = "L10"
+to = "L9"
+every = 60
+offset = 46
+dwell = 3
+platforms = ["17", "16"]
+origin = "Firenze S.M.N."
+dest = "Venezia S. Lucia"
+numbers = [9402, 9498, 2]
+
+[[service]]
+id = "reg-rimini"
+cat = "REG"
+brand = "Regionale"
+from = "L3"
+to = "L12"
+every = 30
+offset = 13
+dwell = 2
+platforms = ["3", "4"]
+origin = "Piacenza"
+dest = "Rimini"
+numbers = [3901, 3999, 2]
+reverse = true
+offset_back = 27
+platforms_back = ["4", "3"]
+
+[[service]]
+id = "reg-porretta"
+cat = "REG"
+brand = "Regionale"
+from = "L5"
+every = 30
+offset = 21
+dwell = 3
+platforms = ["1 Ovest", "2 Ovest", "5 Ovest"]
+origin = "Porretta Terme"
+dest = "Bologna Centrale"
+numbers = [6101, 6199, 2]
+turn = "reg-porretta-out"
+turn_min = 8
+
+[[service]]
+id = "reg-porretta-out"
+cat = "REG"
+brand = "Regionale"
+to = "L5"
+every = 30
+offset = 7
+platforms = ["1 Ovest", "2 Ovest", "5 Ovest"]
+origin = "Bologna Centrale"
+dest = "Porretta Terme"
+numbers = [6102, 6198, 2]
+
+[[service]]
+id = "reg-ferrara"
+cat = "REG"
+brand = "Regionale"
+from = "L2"
+to = "L1"
+every = 60
+offset = 33
+dwell = 2
+platforms = ["7", "8"]
+origin = "Padova"
+dest = "Prato Centrale"
+numbers = [17001, 17099, 2]
+reverse = true
+offset_back = 55
+platforms_back = ["8", "7"]
+
+[[service]]
+id = "ic"
+cat = "IC"
+brand = "Lampo Blu"
+from = "L3"
+to = "L12"
+every = 60
+offset = 48
+dwell = 3
+platforms = ["3", "4"]
+origin = "Milano Centrale"
+dest = "Ancona"
+numbers = [601, 699, 2]
+reverse = true
+offset_back = 4
+platforms_back = ["4", "3"]
+
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L3"
+to = "L12"
+every = 120
+offset = 57
+stop = false
+origin = "Melzo Scalo"
+dest = "Bari Lamasinata"
+numbers = [50401, 50499, 2]
+reverse = true
+offset_back = 86
+
+# The regional to Porretta waits for passengers from the high-speed trains.
+[[connection]]
+from = "av-sud"
+to = "reg-porretta-out"
+transfer = 6
+within = 20

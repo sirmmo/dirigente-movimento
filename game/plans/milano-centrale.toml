@@ -1,0 +1,138 @@
+# Milano Centrale: a terminus of 24 platforms under the great iron roof. Every train comes in,
+# turns back, and leaves the way it came. Generated.
+# L1 Bologna AV (via Rogoredo), L2 Greco Pirelli, L3 Venezia (Lambrate), L4 Porta Garibaldi,
+# L5 Monza / Chiasso, L6 Lambrate (Cintura).
+[[service]]
+id = "av-in"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L1"
+every = 20
+offset = 4
+dwell = 5
+platforms = ["11", "12", "13", "14", "15", "16"]
+origin = "Roma Termini"
+dest = "Milano Centrale"
+numbers = [9502, 9598, 2]
+turn = "av-out"
+turn_min = 15
+
+[[service]]
+id = "av-out"
+cat = "AV"
+brand = "Saetta Rossa"
+to = "L1"
+every = 20
+offset = 15
+platforms = ["11", "12", "13", "14", "15", "16"]
+origin = "Milano Centrale"
+dest = "Roma Termini"
+numbers = [9501, 9599, 2]
+
+[[service]]
+id = "rv-in"
+cat = "REG"
+brand = "Regionale Veloce"
+from = "L3"
+every = 30
+offset = 12
+dwell = 4
+platforms = ["17", "18", "19", "20", "21"]
+origin = "Brescia"
+dest = "Milano Centrale"
+numbers = [2602, 2698, 2]
+turn = "rv-out"
+turn_min = 12
+
+[[service]]
+id = "rv-out"
+cat = "REG"
+brand = "Regionale Veloce"
+to = "L3"
+every = 30
+offset = 27
+platforms = ["17", "18", "19", "20", "21"]
+origin = "Milano Centrale"
+dest = "Brescia"
+numbers = [2601, 2699, 2]
+
+[[service]]
+id = "reg-in"
+cat = "REG"
+brand = "Regionale"
+from = "L5"
+every = 30
+offset = 20
+dwell = 4
+platforms = ["1", "2", "3", "4", "5"]
+origin = "Chiasso"
+dest = "Milano Centrale"
+numbers = [25002, 25098, 2]
+turn = "reg-out"
+turn_min = 10
+
+[[service]]
+id = "reg-out"
+cat = "REG"
+brand = "Regionale"
+to = "L5"
+every = 30
+offset = 6
+platforms = ["1", "2", "3", "4", "5"]
+origin = "Milano Centrale"
+dest = "Chiasso"
+numbers = [25001, 25099, 2]
+
+[[service]]
+id = "ic-in"
+cat = "IC"
+brand = "Lampo Blu"
+from = "L6"
+every = 60
+offset = 35
+dwell = 5
+platforms = ["7", "8", "9", "10"]
+origin = "Genova Piazza Principe"
+dest = "Milano Centrale"
+numbers = [652, 698, 2]
+turn = "ic-out"
+turn_min = 15
+
+[[service]]
+id = "ic-out"
+cat = "IC"
+brand = "Lampo Blu"
+to = "L6"
+every = 60
+offset = 50
+platforms = ["7", "8", "9", "10"]
+origin = "Milano Centrale"
+dest = "Genova Piazza Principe"
+numbers = [651, 699, 2]
+
+[[service]]
+id = "malpensa-in"
+cat = "SUB"
+brand = "Navetta Aeroporto"
+from = "L4"
+every = 30
+offset = 25
+dwell = 3
+platforms = ["22", "23", "24"]
+origin = "Malpensa Aeroporto"
+dest = "Milano Centrale"
+numbers = [8002, 8098, 2]
+turn = "malpensa-out"
+turn_min = 8
+
+[[service]]
+id = "malpensa-out"
+cat = "SUB"
+brand = "Navetta Aeroporto"
+to = "L4"
+every = 30
+offset = 10
+platforms = ["22", "23", "24"]
+origin = "Milano Centrale"
+dest = "Malpensa Aeroporto"
+numbers = [8001, 8099, 2]

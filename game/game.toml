@@ -1,0 +1,188 @@
+# Dirigente Movimento: the station master who runs a station's traffic from the signal box. A game
+# on OpenSignalbox (vendor/opensignalbox). The stations are real, from OpenStreetMap (stations/,
+# (c) OpenStreetMap contributors, ODbL); the Italian timetables are generated from each station's
+# service plan (game/plans/); New York's come from the operators' open GTFS (data/gtfs/).
+#
+#   game.toml      this: the simulation's numbers, the categories, the stations, scoring
+#   career.toml    the career: levels and their days (shifts)
+#   params.toml    the numbers, as $name
+#   station.gbx    GlassBox: passengers on the platforms
+#   disturbances.sbx, career.sbx   events: failures, fog, strikes, peaks, bonuses
+#   i18n/it.toml, i18n/en.toml     the texts
+id = "dirigente-movimento"
+name = "Dirigente Movimento"
+version = "0.1.0"
+languages = ["it", "en"]
+default_language = "it"
+scripts = ["station.gbx", "disturbances.sbx", "career.sbx"]
+include = ["career.toml"]
+
+[sim]
+approach = 1500
+run_in = 90
+point_time = $point_time
+release_delay = $release_delay
+order_delay = $order_delay
+crank_delay = $crank_delay
+overlap = $overlap
+grace_wait = 40
+turn_min = 420
+bot_every = 5
+bot_max_hold = 6
+
+[score]
+per_minute = $per_minute
+punctual = $punctual
+conn_kept = $conn_kept
+conn_missed = $conn_missed
+order = $order
+short = $short
+skipped = $skipped
+wrong_line = $wrong_line
+platform_change = $platform_change
+
+[speeds]
+main = 80
+siding = 30
+crossover = 40
+diverging = 30
+line = 140
+
+[[map]]
+id = "Crowd"
+decay = 0.04
+diffuse = 0.05
+
+# Train categories. Italian trains carry fictional brands; New York's keep their operators' names
+# (the MTA and NJ TRANSIT allow it, with no claim of endorsement).
+[[category]]
+id = "AV"
+len = 200
+vmax = 250
+acc = 0.5
+brake = 0.7
+dwell = 120
+weight = 2
+on_time = 0.55
+mean = 6
+
+[[category]]
+id = "IC"
+len = 300
+vmax = 160
+acc = 0.35
+brake = 0.6
+dwell = 150
+weight = 1.5
+on_time = 0.5
+mean = 7
+
+[[category]]
+id = "REG"
+len = 150
+vmax = 140
+acc = 0.6
+brake = 0.7
+dwell = 60
+weight = 1
+on_time = 0.6
+mean = 4
+
+[[category]]
+id = "SUB"
+len = 120
+vmax = 120
+acc = 0.7
+brake = 0.8
+dwell = 45
+weight = 1
+on_time = 0.65
+mean = 3
+
+[[category]]
+id = "MERCI"
+len = 550
+vmax = 100
+acc = 0.15
+brake = 0.4
+dwell = 0
+weight = 0.5
+on_time = 0.25
+mean = 15
+early = true
+
+[[category]]
+id = "COM"
+len = 250
+vmax = 130
+acc = 0.6
+brake = 0.7
+dwell = 120
+weight = 1
+on_time = 0.7
+mean = 3
+
+# The stations: their bundles (built by tools/build-stations.mjs) and their timetables.
+[[station]]
+id = "pianoro"
+bundle = "../stations/pianoro.json"
+plan = "plans/pianoro.toml"
+
+[[station]]
+id = "san-ruffillo"
+bundle = "../stations/san-ruffillo.json"
+plan = "plans/san-ruffillo.toml"
+
+[[station]]
+id = "milano-rogoredo"
+bundle = "../stations/milano-rogoredo.json"
+plan = "plans/milano-rogoredo.toml"
+
+[[station]]
+id = "roma-tiburtina"
+bundle = "../stations/roma-tiburtina.json"
+plan = "plans/roma-tiburtina.toml"
+
+[[station]]
+id = "bologna-centrale"
+bundle = "../stations/bologna-centrale.json"
+plan = "plans/bologna-centrale.toml"
+crossover = "binario-xvi"
+
+[[station]]
+id = "milano-centrale"
+bundle = "../stations/milano-centrale.json"
+plan = "plans/milano-centrale.toml"
+
+[[station]]
+id = "ny-penn"
+bundle = "../stations/ny-penn.json"
+date = "20261209"
+
+# Every LIRR train comes and goes by the East River tunnels; every NJ TRANSIT train by the North
+# River tunnels. Rows unchanged from the operators' feeds (tools/build-gtfs.py, DATA.md).
+[[station.feed]]
+dir = "../data/gtfs/lirr-penn/"
+stops = ["237"]
+line = "L4"
+cat = "COM"
+operator = "LIRR"
+
+[[station.feed]]
+dir = "../data/gtfs/njt-penn/"
+stops = ["105"]
+line = "L1"
+cat = "COM"
+operator = "NJ TRANSIT"
+
+[[station]]
+id = "grand-central"
+bundle = "../stations/grand-central.json"
+date = "20261209"
+
+[[station.feed]]
+dir = "../data/gtfs/mnr-gct/"
+stops = ["1"]
+line = "L2"
+cat = "COM"
+operator = "Metro-North"

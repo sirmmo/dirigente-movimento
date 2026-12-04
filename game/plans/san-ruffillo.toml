@@ -1,0 +1,63 @@
+# Bologna San Ruffillo: the junction where the high-speed line to Florence meets the Direttissima.
+# L1 Bologna Centrale, L2 Firenze AV, L3 Bologna AV, L4 Firenze (Direttissima). Generated.
+# Only the southbound high-speed track runs through the station's area here: the northbound one
+# is in its own tunnel, so high-speed trains pass one way.
+[[service]]
+id = "reg"
+cat = "REG"
+brand = "Regionale"
+from = "L1"
+to = "L4"
+every = 30
+offset = 4
+dwell = 1
+platforms = ["2", "3"]
+platforms_back = ["3", "2"]
+origin = "Bologna Centrale"
+dest = "Prato Centrale"
+numbers = [17501, 17599, 2]
+reverse = true
+offset_back = 19
+
+[[service]]
+id = "av"
+cat = "AV"
+brand = "Saetta Rossa"
+from = "L3"
+to = "L2"
+every = 15
+offset = 9
+stop = false
+origin = "Milano Centrale"
+dest = "Roma Termini"
+numbers = [9501, 9599, 2]
+
+[[service]]
+id = "ic"
+cat = "IC"
+brand = "Lampo Blu"
+from = "L1"
+to = "L4"
+every = 60
+offset = 37
+stop = false
+origin = "Milano Centrale"
+dest = "Firenze S.M.N."
+numbers = [581, 599, 2]
+reverse = true
+offset_back = 52
+
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L1"
+to = "L4"
+every = 60
+offset = 48
+stop = false
+origin = "Bologna San Donato"
+dest = "Livorno"
+numbers = [50101, 50199, 2]
+reverse = true
+offset_back = 26

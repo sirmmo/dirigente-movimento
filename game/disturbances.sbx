@@ -1,0 +1,76 @@
+# The disturbances of a day, switched on by the day's flags (career.toml).
+
+# Points and signals that fail now and then, on days with failures.
+event switch-failure
+    every 30 jitter 10
+    if day.failures is 1
+    chance $switch_fail
+    do fail points random for $fail_minutes
+    do message points-failed
+end
+
+event signal-failure
+    every 30 jitter 10
+    if day.failures is 1
+    chance $signal_fail
+    do fail signal random for $fail_minutes
+    do message signal-failed
+end
+
+# A broken switch, for certain, twenty minutes into the shift.
+event broken-switch
+    at +20
+    if day.points_at is 1
+    do fail points random for 30
+    do message points-failed
+end
+
+# A home signal that will not clear: trains must be let in with written orders.
+event broken-signal
+    at +15
+    if day.signal_at is 1
+    do fail signal home for 25
+    do message signal-failed
+end
+
+# Fog: everything runs slower, and trains come in late; it lifts after three quarters of an hour.
+event fog
+    at +0
+    if day.fog is 1
+    do speed set $fog_speed
+    do delay add 4
+    do message fog
+end
+
+event fog-lifts
+    at +45
+    if day.fog is 1
+    do speed set 0.9
+    do message fog-lifts
+end
+
+# A strike: many regional and suburban trains do not run.
+event strike
+    at +0
+    if day.strike is 1
+    do cancel share $strike_share cat REG
+    do cancel share $strike_share cat SUB
+    do message strike
+end
+
+# Ferragosto: the trains are full, dwells are long, the platforms crowded.
+event peak
+    at +0
+    if day.peak is 1
+    do dwell set $peak_dwell
+    do crowd add 150
+    do message peak
+end
+
+# A freight train comes in very late, at the worst moment.
+event late-freight
+    at +5
+    if day.late_freight is 1
+    do delay add 25 cat MERCI
+    do message late-freight
+end

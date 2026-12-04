@@ -1,0 +1,48 @@
+# Pianoro, on the Direttissima from Bologna to Florence: a small station with four platforms.
+# L1 Firenze (Direttissima), L2 Bologna Centrale. A generated timetable (see DATA.md).
+[[service]]
+id = "reg"
+cat = "REG"
+brand = "Regionale"
+from = "L2"
+to = "L1"
+every = 30
+offset = 6
+dwell = 1
+platforms = ["2", "3"]
+platforms_back = ["3", "2"]
+origin = "Bologna Centrale"
+dest = "Prato Centrale"
+numbers = [17401, 17499, 2]
+reverse = true
+offset_back = 18
+
+[[service]]
+id = "rv"
+cat = "REG"
+brand = "Regionale Veloce"
+from = "L2"
+to = "L1"
+every = 60
+offset = 41
+stop = false
+origin = "Bologna Centrale"
+dest = "Firenze S.M.N."
+numbers = [2201, 2299, 2]
+reverse = true
+offset_back = 53
+
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L2"
+to = "L1"
+every = 60
+offset = 28
+stop = false
+origin = "Bologna San Donato"
+dest = "Livorno Calambrone"
+numbers = [53101, 53199, 2]
+reverse = true
+offset_back = 47

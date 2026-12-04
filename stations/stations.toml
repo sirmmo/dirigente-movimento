@@ -1,0 +1,258 @@
+# The curated stations: where each one is, how much of the network around it the game takes, and
+# what the lines are called at its edges. tools/build-stations.mjs reads this, fetches each
+# station from Overpass once (cached in data/osm/, not in git) and writes stations/<id>.json.
+# Every bundle is derived from OpenStreetMap: (c) OpenStreetMap contributors, ODbL 1.0 (see DATA.md).
+#
+#   radius   metres around (lat, lon) asked of Overpass
+#   reach    metres along the tracks from the platforms kept as the station area
+#   platform_radius   which platforms are the station's
+#   [[station.line]]  names for the lines: match a bearing range, a point, or an OSM line name
+
+[[station]]
+id = "casalecchio"
+osm = "casalecchio"
+name = "Casalecchio di Reno"
+city = "Casalecchio di Reno"
+country = "IT"
+lat = 44.4743616
+lon = 11.2762664
+radius = 900
+reach = 600
+platform_radius = 300
+[[station.line]]
+match = { bearing = [300, 360] }
+dest = "Bologna Centrale"
+[[station.line]]
+match = { bearing = [150, 220] }
+dest = "Porretta Terme"
+
+[[station]]
+id = "san-ruffillo"
+osm = "san-ruffillo"
+name = "Bologna San Ruffillo"
+city = "Bologna"
+country = "IT"
+lat = 44.4626716
+lon = 11.3730831
+radius = 900
+reach = 600
+[[station.line]]
+match = { name = "alta", bearing = [0, 60] }
+dest = "Bologna AV"
+[[station.line]]
+match = { name = "alta", bearing = [150, 240] }
+dest = "Firenze AV"
+[[station.line]]
+match = { name = "Linea", bearing = [0, 60] }
+dest = "Bologna Centrale"
+[[station.line]]
+match = { name = "Linea", bearing = [150, 240] }
+dest = "Firenze (Direttissima)"
+
+[[station]]
+id = "pianoro"
+osm = "pianoro"
+name = "Pianoro"
+city = "Pianoro"
+country = "IT"
+lat = 44.3805968
+lon = 11.3407395
+radius = 900
+reach = 600
+[[station.line]]
+match = { bearing = [150, 240] }
+dest = "Firenze (Direttissima)"
+[[station.line]]
+match = { bearing = [300, 360] }
+dest = "Bologna Centrale"
+
+[[station]]
+id = "milano-rogoredo"
+osm = "milano-rogoredo"
+name = "Milano Rogoredo"
+city = "Milano"
+country = "IT"
+lat = 45.4335948
+lon = 9.2386007
+radius = 2000
+reach = 700
+[[station.line]]
+match = { name = "Passante" }
+dest = "Passante (Porta Vittoria)"
+[[station.line]]
+match = { name = "alta", bearing = [100, 200] }
+dest = "Bologna AV"
+[[station.line]]
+match = { name = "AV/AC", bearing = [100, 200] }
+dest = "Bologna AV"
+[[station.line]]
+match = { name = "Genova", bearing = [100, 200] }
+dest = "Pavia / Genova"
+[[station.line]]
+match = { name = "Bologna", bearing = [100, 200] }
+dest = "Piacenza / Bologna"
+[[station.line]]
+match = { name = "Genova", bearing = [300, 360] }
+dest = "Milano Centrale"
+[[station.line]]
+match = { name = "Cintura", bearing = [300, 360] }
+dest = "Milano Lambrate"
+
+[[station]]
+id = "roma-tiburtina"
+osm = "roma-tiburtina"
+name = "Roma Tiburtina"
+city = "Roma"
+country = "IT"
+lat = 41.91119
+lon = 12.5315602
+radius = 2300
+reach = 750
+platform_radius = 600
+[[station.line]]
+match = { name = "Direttissima", bearing = [300, 360] }
+dest = "Firenze (Direttissima)"
+[[station.line]]
+match = { compass = "N" }
+dest = "Firenze (Direttissima)"
+[[station.line]]
+match = { name = "Roma Firenze", bearing = [300, 360] }
+dest = "Orte (linea lenta)"
+[[station.line]]
+match = { name = "Fiumicino" }
+dest = "Fiumicino Aeroporto"
+[[station.line]]
+match = { name = "Pescara" }
+dest = "Pescara"
+[[station.line]]
+match = { bearing = [180, 230] }
+dest = "Roma Termini"
+
+[[station]]
+id = "bologna-centrale"
+osm = "bologna-centrale"
+name = "Bologna Centrale"
+city = "Bologna"
+country = "IT"
+lat = 44.5058779
+lon = 11.3433433
+radius = 2300
+reach = 650
+platform_radius = 600
+[[station.line]]
+match = { name = "TAV" }
+dest = "Firenze AV"
+[[station.line]]
+match = { name = "Verona" }
+dest = "Verona"
+[[station.line]]
+match = { name = "Ferrara" }
+dest = "Ferrara / Padova"
+[[station.line]]
+match = { name = "Porrettana" }
+dest = "Porretta Terme"
+[[station.line]]
+match = { name = "alta velocit", bearing = [250, 310] }
+dest = "Milano AV"
+[[station.line]]
+match = { name = "Linea Bologna-Firenze" }
+dest = "Firenze (Direttissima)"
+[[station.line]]
+match = { name = "Ancona" }
+dest = "Rimini / Ancona"
+[[station.line]]
+match = { name = "Portomaggiore" }
+dest = "Portomaggiore"
+[[station.line]]
+match = { name = "Milano-Bologna" }
+dest = "Modena / Milano"
+[[station.line]]
+match = { compass = "W" }
+dest = "Scalo Ravone"
+[[station.line]]
+match = { compass = "SE" }
+dest = "Scalo San Donato"
+
+[[station]]
+id = "milano-centrale"
+osm = "milano-centrale"
+name = "Milano Centrale"
+city = "Milano"
+country = "IT"
+lat = 45.4858786
+lon = 9.2042617
+radius = 2800
+reach = 650
+platform_radius = 700
+[[station.line]]
+match = { name = "alta" }
+dest = "Bologna AV (Rogoredo)"
+[[station.line]]
+match = { name = "Passante" }
+dest = "Porta Garibaldi"
+[[station.line]]
+match = { name = "Chiasso" }
+dest = "Monza / Chiasso"
+[[station.line]]
+match = { name = "Venezia" }
+dest = "Venezia (Lambrate)"
+[[station.line]]
+match = { name = "Genova" }
+dest = "Genova (Lambrate)"
+[[station.line]]
+match = { name = "Cintura" }
+dest = "Lambrate (Cintura)"
+[[station.line]]
+match = { compass = "NE" }
+dest = "Greco Pirelli"
+
+[[station]]
+id = "ny-penn"
+osm = "ny-penn"
+name = "New York Penn Station"
+city = "New York"
+country = "US"
+running = "right"
+lat = 40.7506
+lon = -73.9935
+radius = 2000
+reach = 650
+platform_radius = 500
+[[station.line]]
+match = { name = "Hudson" }
+dest = "Empire Connection"
+[[station.line]]
+match = { name = "LIRR" }
+dest = "Long Island (East River)"
+[[station.line]]
+match = { name = "Northeast", bearing = [250, 340] }
+dest = "New Jersey (North River)"
+[[station.line]]
+match = { name = "Northeast", bearing = [60, 160] }
+dest = "Sunnyside / New England"
+
+[[station]]
+id = "grand-central"
+osm = "grand-central"
+name = "Grand Central"
+city = "New York"
+country = "US"
+running = "right"
+lat = 40.7527
+lon = -73.9772
+radius = 2000
+reach = 600
+platform_radius = 500
+[[station.line]]
+match = { name = "LIRR" }
+dest = "Long Island (63rd St)"
+[[station.line]]
+match = { name = "Hudson" }
+dest = "Park Avenue Tunnel"
+[[station.line]]
+match = { name = "Grand Central", bearing = [0, 60] }
+dest = "Park Avenue Tunnel"
+[[station.line]]
+match = { bearing = [180, 240] }
+dest = "Loop tracks"
+

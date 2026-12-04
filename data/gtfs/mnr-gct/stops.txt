@@ -1,0 +1,41 @@
+stop_id,stop_code,stop_name,stop_desc,stop_lat,stop_lon,zone_id,stop_url,location_type,parent_station,wheelchair_boarding
+1,0NY,Grand Central,,40.752998,-73.977056,,https://new.mta.info/stations/grand-central-terminal,0,,1
+4,0HL,Harlem-125 St,,40.805157,-73.939149,,https://new.mta.info/stations/harlem-125-street,0,,1
+18,0YK,Yonkers,,40.935795,-73.902668,,https://new.mta.info/stations/yonkers,0,,1
+20,0GY,Greystone,,40.972705,-73.889069,,https://new.mta.info/stations/greystone,0,,1
+25,0IV,Irvington,,41.039993,-73.873083,,https://new.mta.info/stations/irvington,0,,1
+27,0TT,Tarrytown,,41.076473,-73.864563,,https://new.mta.info/stations/tarrytown,0,,1
+33,0HM,Croton-Harmon,,41.189903,-73.882394,,https://new.mta.info/stations/croton-harmon,0,,1
+46,0BC,Beacon,,41.504007,-73.984528,,https://new.mta.info/stations/beacon,0,,1
+51,0PO,Poughkeepsie,,41.705839,-73.937946,,https://new.mta.info/stations/poughkeepsie,0,,1
+62,1MW,Mt Vernon West,,40.912142,-73.851129,,https://new.mta.info/stations/mt-vernon-west,0,,1
+64,1FW,Fleetwood,,40.92699,-73.83948,,https://new.mta.info/stations/fleetwood,0,,1
+68,1CW,Crestwood,,40.958997,-73.820564,,https://new.mta.info/stations/crestwood,0,,1
+71,1SC,Scarsdale,,40.989168,-73.808634,,https://new.mta.info/stations/scarsdale,0,,1
+72,1HA,Hartsdale,,41.010333,-73.796407,,https://new.mta.info/stations/hartsdale,0,,1
+74,1WP,White Plains,,41.032589,-73.775208,,https://new.mta.info/stations/white-plains,0,,1
+76,1NW,North White Plains,,41.049806,-73.773142,,https://new.mta.info/stations/north-white-plains,0,,1
+83,1CQ,Chappaqua,,41.158015,-73.774885,,https://new.mta.info/stations/chappaqua,0,,1
+84,1MK,Mt Kisco,,41.208242,-73.729778,,https://new.mta.info/stations/mount-kisco,0,,1
+91,1BW,Brewster,,41.39447,-73.619802,,https://new.mta.info/stations/brewster,0,,1
+94,1BR,Southeast,,41.413203,-73.623787,,https://new.mta.info/stations/southeast,0,,1
+177,1WA,Wassaic,,41.814722,-73.562197,,https://new.mta.info/stations/wassaic,0,,1
+105,2ME,Mt Vernon East ,,40.912161,-73.832185,,https://new.mta.info/stations/mt-vernon-east,0,,1
+108,2NR,New Rochelle,,40.911605,-73.783807,,https://new.mta.info/stations/new-rochelle,0,,1
+110,2LA,Larchmont,,40.933394,-73.759792,,https://new.mta.info/stations/larchmont,0,,1
+112,2HS,Harrison,,40.969432,-73.712964,,https://new.mta.info/stations/harrison,0,,1
+114,2RY,Rye,,40.985922,-73.682553,,https://new.mta.info/stations/rye,0,,1
+116,2GN,Greenwich,,41.021277,-73.624621,,https://new.mta.info/stations/greenwich,0,,1
+121,2OG,Old Greenwich,,41.033817,-73.565859,,https://new.mta.info/stations/old-greenwich,0,,1
+124,2SM,Stamford,,41.046611,-73.542846,,https://new.mta.info/stations/stamford,0,,1
+153,3GB,Glenbrook,,41.070547,-73.520021,,https://new.mta.info/stations/glenbrook,0,,1
+157,3NC,New Canaan,,41.146305,-73.495626,,https://new.mta.info/stations/new-canaan,0,,1
+127,2NO,Noroton Heights,,41.069041,-73.49788,,https://new.mta.info/stations/noroton-heights,0,,1
+131,2SN,South Norwalk,,41.09673,-73.421132,,https://new.mta.info/stations/south-norwalk,0,,1
+165,4DN,Danbury,,41.396146,-73.44879,,https://new.mta.info/stations/danbury,0,,1
+133,2EN,East Norwalk,,41.103996,-73.404588,,https://new.mta.info/stations/east-norwalk,0,,2
+138,2FF,Fairfield,,41.143077,-73.257742,,https://new.mta.info/stations/fairfield,0,,1
+188,2FM,Fairfield-Black Rock,,41.161,-73.234336,,https://new.mta.info/stations/fairfield-black-rock,0,,1
+140,2BP,Bridgeport,,41.178677,-73.187076,,https://new.mta.info/stations/bridgeport,0,,1
+149,2NH,New Haven,,41.296501,-72.92829,,https://new.mta.info/stations/new-haven,0,,1
+151,2SS,New Haven-State St,,41.304979,-72.921747,,https://new.mta.info/stations/new-haven-state-street,0,,1

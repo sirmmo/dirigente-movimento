@@ -1,0 +1,12 @@
+# GlassBox on the station: every platform is a place, side by side, all joined to the concourse.
+# Passengers gather on the platforms (the Crowd map) and spill over to the next ones and the
+# concourse; a train calling takes them away (the engine empties its platform's Crowd as it
+# arrives). A crowded platform makes dwells longer ([sim] crowd_dwell), so a late train with many
+# passengers waiting loses more time still.
+unitRule platform
+    map Crowd out 6
+end
+
+unitRule concourse
+    map Crowd out 3
+end

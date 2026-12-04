@@ -1,0 +1,167 @@
+# The career: from a small station on the line to Florence up to the great stations, and then an
+# exchange in New York. Each level is a station and its shifts (days); a level opens when the one
+# before has earned enough stars. Days set flags the scripts read (disturbances.sbx): fog, strike,
+# failures, a summer peak. Star thresholds come from the simulator (docs: the bot's scores).
+
+[[level]]
+id = "pianoro"
+rank = "apprendista"
+station = "pianoro"
+days = ["pianoro-mattina", "pianoro-nebbia"]
+unlock = 0
+
+[[level]]
+id = "san-ruffillo"
+rank = "dirigente"
+station = "san-ruffillo"
+days = ["san-ruffillo-mattina", "san-ruffillo-guasto"]
+unlock = 3
+
+[[level]]
+id = "rogoredo"
+rank = "dirigente"
+station = "milano-rogoredo"
+days = ["rogoredo-punta", "rogoredo-nebbia"]
+unlock = 3
+
+[[level]]
+id = "tiburtina"
+rank = "dirigente-superiore"
+station = "roma-tiburtina"
+days = ["tiburtina-pomeriggio", "tiburtina-sciopero"]
+unlock = 3
+
+[[level]]
+id = "bologna"
+rank = "dirigente-superiore"
+station = "bologna-centrale"
+days = ["bologna-mattina", "bologna-ferragosto", "bologna-segnale"]
+unlock = 3
+
+[[level]]
+id = "centrale"
+rank = "capo-impianto"
+station = "milano-centrale"
+days = ["centrale-sera", "centrale-merci"]
+unlock = 4
+
+[[level]]
+id = "newyork"
+rank = "scambio"
+station = "ny-penn"
+days = ["penn-mattina", "gct-sera"]
+unlock = 3
+
+[[day]]
+id = "pianoro-mattina"
+station = "pianoro"
+start = "07:00"
+hours = 1
+flags = { tutorial = 1 }
+stars = [-30, 0, 15]
+
+[[day]]
+id = "pianoro-nebbia"
+station = "pianoro"
+start = "06:00"
+hours = 1
+flags = { fog = 1 }
+stars = [-60, -20, 5]
+
+[[day]]
+id = "san-ruffillo-mattina"
+station = "san-ruffillo"
+start = "07:30"
+hours = 1
+stars = [-30, 0, 20]
+
+[[day]]
+id = "san-ruffillo-guasto"
+station = "san-ruffillo"
+start = "17:00"
+hours = 1
+flags = { points_at = 1, late_freight = 1 }
+stars = [-80, -30, 0]
+
+[[day]]
+id = "rogoredo-punta"
+station = "milano-rogoredo"
+start = "07:30"
+hours = 1
+stars = [-60, -20, 10]
+
+[[day]]
+id = "rogoredo-nebbia"
+station = "milano-rogoredo"
+start = "06:30"
+hours = 1
+flags = { fog = 1, failures = 1 }
+stars = [-150, -70, -20]
+
+[[day]]
+id = "tiburtina-pomeriggio"
+station = "roma-tiburtina"
+start = "15:00"
+hours = 1
+stars = [-80, -30, 0]
+
+[[day]]
+id = "tiburtina-sciopero"
+station = "roma-tiburtina"
+start = "09:00"
+hours = 1
+flags = { strike = 1 }
+stars = [-80, -30, 0]
+
+[[day]]
+id = "bologna-mattina"
+station = "bologna-centrale"
+start = "08:00"
+hours = 1
+stars = [-120, -50, 0]
+
+[[day]]
+id = "bologna-ferragosto"
+station = "bologna-centrale"
+start = "10:00"
+hours = 1
+flags = { peak = 1 }
+delay_factor = 1.6
+stars = [-200, -100, -30]
+
+[[day]]
+id = "bologna-segnale"
+station = "bologna-centrale"
+start = "18:00"
+hours = 1
+flags = { signal_at = 1, failures = 1 }
+stars = [-200, -100, -30]
+
+[[day]]
+id = "centrale-sera"
+station = "milano-centrale"
+start = "18:00"
+hours = 1
+stars = [-150, -60, 0]
+
+[[day]]
+id = "centrale-merci"
+station = "milano-centrale"
+start = "06:00"
+hours = 1
+flags = { fog = 1, points_at = 1 }
+stars = [-200, -100, -30]
+
+[[day]]
+id = "penn-mattina"
+station = "ny-penn"
+start = "10:00"
+hours = 1
+stars = [-150, -60, 0]
+
+[[day]]
+id = "gct-sera"
+station = "grand-central"
+start = "19:00"
+hours = 1
+stars = [-150, -60, 0]
