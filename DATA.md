@@ -55,7 +55,7 @@ operators' open GTFS feeds for Wednesday 9 December 2026, made by `tools/build-g
 |---|---|---|
 | `lirr-penn` | MTA Long Island Rail Road, `https://rrgtfsfeeds.s3.amazonaws.com/gtfslirr.zip` | [MTA data feeds terms](https://www.mta.info/developers/terms-and-conditions) |
 | `mnr-gct` | MTA Metro-North Railroad, `https://rrgtfsfeeds.s3.amazonaws.com/gtfsmnr.zip` | same |
-| `njt-penn` | NJ TRANSIT rail, `https://www.njtransit.com/rail_data.zip` | [NJ TRANSIT developer terms](https://developer.njtransit.com/terms/) |
+| `njt-penn` | NJ TRANSIT rail, `https://www.njtransit.com/rail_data.zip` | [NJ TRANSIT developer terms](https://developer.njtransit.com/terms/): **not shipped yet**; it returns once the terms are accepted with a developer account (`tools/build-gtfs.py`, then the feed block in `game/game.toml`) |
 
 Both sets of terms allow an app to host the data on its own server and to use some but not all
 of it, and forbid modifying it: the extracts are **subsets of rows copied unchanged** (the trips

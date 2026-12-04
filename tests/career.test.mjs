@@ -63,6 +63,6 @@ test('New York runs on the real GTFS timetables, with the operators named', asyn
   const { opts } = await dayOf('penn-mattina');
   assert.ok(opts.trains.length > 300);
   const ops = new Set(opts.trains.map((t) => t.brand));
-  assert.deepEqual([...ops].sort(), ['LIRR', 'NJ TRANSIT']);
+  assert.deepEqual([...ops].sort(), ['LIRR']);
   assert.ok(opts.trains.every((t) => t.src === 'gtfs'));
 });

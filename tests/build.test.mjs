@@ -40,7 +40,6 @@ test('the credits name OpenStreetMap, the ODbL and the timetables\' sources', as
     assert.match(c, /OpenStreetMap contributors/);
     assert.match(c, /ODbL/);
     assert.match(c, /MTA/);
-    assert.match(c, /NJ TRANSIT/);
   }
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
   assert.match(readme, /OpenStreetMap contributors/);

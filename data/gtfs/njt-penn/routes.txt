@@ -1,7 +1,0 @@
-route_id,agency_id,route_short_name,route_long_name,route_type,route_url,route_color
-3,"NJT","BNTNM","Montclair-Boonton Line",2,"",E66859
-7,"NJT","MNE","Morris & Essex Line",2,"",08A652
-8,"NJT","MNEG","Gladstone Branch",2,"",A4C9AA
-10,"NJT","NEC","Northeast Corridor",2,"",DD3439
-11,"NJT","NJCL","North Jersey Coast Line",2,"",03A3DF
-16,"NJT","RARV","Raritan Valley Line",2,"",F2A537

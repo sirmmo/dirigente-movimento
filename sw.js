@@ -19,7 +19,7 @@ const GAME = ['game.toml', 'params.toml', 'career.toml', 'station.gbx', 'disturb
   'plans/milano-centrale.toml'].map((f) => `game/${f}`);
 const STATIONS = ['index', 'pianoro', 'san-ruffillo', 'milano-rogoredo', 'roma-tiburtina', 'bologna-centrale', 'milano-centrale', 'ny-penn',
   'grand-central', 'casalecchio'].map((s) => `stations/${s}.json`);
-const GTFS = ['lirr-penn', 'njt-penn', 'mnr-gct'].flatMap((d) => ['agency', 'stops', 'routes', 'trips', 'stop_times', 'calendar', 'calendar_dates']
+const GTFS = ['lirr-penn', 'mnr-gct'].flatMap((d) => ['agency', 'stops', 'routes', 'trips', 'stop_times', 'calendar', 'calendar_dates']
   .map((f) => `data/gtfs/${d}/${f}.txt`));
 const ACHIEVEMENTS = ['primo-turno', 'tre-stelle', 'promosso', 'coincidenze', 'nebbia', 'ferragosto', 'sciopero', 'senza-ordini', 'puntuale',
   'tutto-a-mano', 'new-york', 'binario-xvi', 'capo-impianto', 'sandbox'].map((a) => `icons/achievements/${a}.png`);

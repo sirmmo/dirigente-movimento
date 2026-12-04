@@ -168,12 +168,14 @@ line = "L4"
 cat = "COM"
 operator = "LIRR"
 
-[[station.feed]]
-dir = "../data/gtfs/njt-penn/"
-stops = ["105"]
-line = "L1"
-cat = "COM"
-operator = "NJ TRANSIT"
+# NJ TRANSIT's trains (line L1, the North River tunnels) come back when its developer terms have
+# been accepted: tools/build-gtfs.py njt-penn, then this block (DATA.md).
+# [[station.feed]]
+# dir = "../data/gtfs/njt-penn/"
+# stops = ["105"]
+# line = "L1"
+# cat = "COM"
+# operator = "NJ TRANSIT"
 
 [[station]]
 id = "grand-central"
