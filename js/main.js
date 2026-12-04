@@ -324,6 +324,8 @@ async function startShift(pre, seed, saved = null) {
   const r = createRenderer($('#panel'), net, { label: (tr) => tr.num, names: lineNames(net) });
   S = { day, station, net, st, r, opts, sandbox, mode: 'panel', paused: false };
   ui.origin = null; ui.dests = new Set(); ui.selected = null; seenLog = st.nlog || 0;
+  $('#log').replaceChildren();
+  $('#card').hidden = true;
   ach.reset();
   show('game');
   S.paused = false;
