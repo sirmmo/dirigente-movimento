@@ -6,15 +6,15 @@ game's builds (`tools/wavedash.sh` and `tools/itch.sh` copy only the game's own 
 
 | File | Size | What it shows |
 |---|---|---|
-| `cover.png` | 1920 × 1080 (16:9) | The title over Bologna Centrale's panel in play: the underground high-speed platforms 16-19, trains coming in from Milano AV, a train standing at 18, signals and route buttons. |
+| `cover.png` | 1920 × 1080 (16:9) | The title over Milano Centrale at night in the station view: the train shed and its platforms lit, high-speed trains in the throat with their headlights, the city around. |
 | `itch-cover.png` | 630 × 500 | The same, closer. |
-| `itch-banner.png` | 1920 × 600 (960 × 300 at 2×) | The title over the panel. `itch-banner-960.png` is the same at 960 × 300. |
-| `preview.webm` | 1280 × 720, about 35 s, VP8, no sound | The title (the bot running San Ruffillo behind the logo), a route set by hand at Bologna Centrale (tap the home signal, tap the platform's signal), the station at speed with the autopilot, the map view, the departures board, the end of the shift with its stars and the code for Binario XVI. |
+| `itch-banner.png` | 1920 × 600 (960 × 300 at 2×) | The title over the station view. `itch-banner-960.png` is the same at 960 × 300. |
+| `preview.webm` | 1280 × 720, about 35 s, VP8, no sound | The title (the bot running San Ruffillo behind the logo), a route set by hand at Bologna Centrale (tap the home signal, tap the platform's signal), the station at speed with the autopilot, the old map view (recorded before the station view; not refreshed), the departures board, the end of the shift with its stars and the code for Binario XVI. |
 | `screenshot-1-title.png` | 1920 × 1080 | The title. |
-| `screenshot-2-bologna.png` | 1920 × 1080 | Bologna Centrale's whole panel in play, the train list. |
-| `screenshot-3-map-board.png` | 1920 × 1080 | The map view of the real geometry from OpenStreetMap, the departures board. |
-| `screenshot-4-penn.png` | 1920 × 1080 | New York Penn Station on the LIRR's real timetable, the arrivals board. |
-| `screenshot-5-phone.png` | 1920 × 1080 | Three phone screens (390 × 844 at 2×, touch): San Ruffillo's panel, the career, Bologna's board. |
+| `screenshot-2-bologna.png` | 1920 × 1080 | Bologna Centrale: the station view above (the surface station, the underground high-speed platforms in their cutaway band) and the whole panel below, the train list, the announcer's subtitle. |
+| `screenshot-3-station-board.png` | 1920 × 1080 | Milano Centrale's platforms close up in the station view at dusk: trains of their real length, passengers, signals, the departures board. |
+| `screenshot-4-penn.png` | 1920 × 1080 | New York Penn Station in the station view on the LIRR's real timetable, the arrivals board. |
+| `screenshot-5-phone.png` | 1920 × 1080 | Three phone screens (390 × 844 at 2×, touch): San Ruffillo's panel, Bologna's platforms in the station view with the announcer, Bologna's board. |
 | `listing.md` | | The store text in Italian and English: title, tagline, short and long description, credits and licences, and the classification for each store. |
 
 ## Where each goes

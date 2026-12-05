@@ -32,6 +32,13 @@ dell'alta velocità (binari 16-19), Milano Centrale con i suoi ventiquattro bina
 trasferta, Penn Station e Grand Central a New York con gli orari veri dei pendolari. Oppure
 qualsiasi stazione del mondo, importata al volo.
 
+**La stazione viva.** Accanto al banco, la stazione vista dall'alto com'è davvero: binari,
+deviatoi, marciapiedi con i numeri, pensiline, fabbricato viaggiatori, la città attorno. I treni
+hanno la loro lunghezza e i loro colori e scorrono sul binario vero; i viaggiatori si radunano
+prima delle partenze, scendono dai treni in arrivo e cambiano marciapiede quando cambi binario;
+l'annunciatore di Binario XVI legge arrivi, partenze e ritardi. Di notte si accendono le luci,
+con la nebbia non si vede la fine dei marciapiedi.
+
 **Turni, carriera, stazione libera.** I turni sono scenari rigiocabili, con punti e stelle: il
 ritardo che la stazione aggiunge, le coincidenze salvate, la sicurezza. La carriera ti porta da
 allievo a capo impianto, con la nebbia in pianura, lo sciopero, l'esodo di Ferragosto, un
@@ -57,6 +64,13 @@ Ruffillo junction, Milano Rogoredo, Roma Tiburtina, Bologna Centrale with its un
 high-speed station (platforms 16-19), Milano Centrale's twenty-four terminal tracks. And, on an
 exchange, New York's Penn Station and Grand Central on the commuter railroads' real timetables.
 Or any station in the world, imported on the spot.
+
+**The living station.** Beside the panel, the station seen from above as it really is: tracks,
+points, platforms with their numbers, canopies, the station building, the city around. Trains run
+at their real length and in their colours along the real track; passengers gather before
+departures, pour off arrivals and change platforms when you change a train's; Binario XVI's
+announcer reads arrivals, departures and delays. At night the lights come on; in fog you cannot
+see the end of the platforms.
 
 **Shifts, a career, any station.** Shifts are replayable scenarios scored on the delay the station
 added, the connections kept and safety, with up to three stars. The career takes you from trainee
