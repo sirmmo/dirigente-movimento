@@ -16,15 +16,23 @@ the [Open Database Licence (ODbL 1.0)](https://opendatacommons.org/licenses/odbl
   share and adapt them, crediting "© OpenStreetMap contributors" and keeping them under the ODbL.
   The code that makes them is in this repository and in OpenSignalbox, so anyone can rebuild them
   from OpenStreetMap (`node tools/build-stations.mjs --fetch`).
+- Each bundle carries a **scene** for the station view: the platforms' areas, the station
+  buildings, the buildings, canopies, shelters and train sheds around (`building`,
+  `building:part`, `roof:shape`, `building:levels`, `man_made=canopy`, `amenity=shelter`), the
+  roads and squares in front (`highway`, `area:highway`, `place=square`), and the levels below
+  ground (`layer`, `level`, `tunnel`, `covered`), clipped to the station and simplified (20 to 80 KB
+  a station). They come from a second Overpass query per station (the surroundings, 700 m around
+  it), cached in `data/osm/<id>.around.json`; the track answer is kept apart, so redrawing a
+  station never changes the network its shifts run on.
 - `stations/stations.toml` says what was asked for each station (one Overpass query per station,
   around its node) and how its lines are named; `stations/index.json` lists the bundles with the
   date of the OSM data and a report on its quality.
 - The raw Overpass answers are cached in `data/osm/` and kept out of git (they are rebuilt from
   OSM with `--fetch`).
 - Stations imported live in the sandbox are asked of the [Overpass API](https://overpass-api.de/)
-  by the player's browser (one query to find the station, one for its tracks), built in the
-  browser and kept in its local storage only.
-- The game credits OpenStreetMap on its title screen, in the credits, on the map view and here.
+  by the player's browser (one query to find the station, one for its tracks and surroundings),
+  built in the browser and kept in its local storage only.
+- The game credits OpenStreetMap on its title screen, in the credits, on the station view and here.
 
 ### The stations and their data
 
@@ -92,7 +100,10 @@ The sandbox generates a timetable the same way for any station, from the lines i
   Authors), SIL Open Font License 1.1 (`fonts/`).
 - The dot-matrix board's 5×7 font and drawing code come from
   [Binario XVI](https://github.com/sirmmo/binario-xvi), by the same author (GPL-3.0-or-later).
-- Icons and the panel's art are drawn in code (`tools/build-icons.mjs`, the engine's renderer).
+- Icons, the panel's art and the station view (buildings, tracks, trains, people) are drawn in
+  code (`tools/build-icons.mjs`, the engine's renderers); no map tiles or images of other parties.
+- The announcement chime and the announcer (`js/xvi-sound.js`) come from Binario XVI (GPL-3.0-or-later),
+  made with WebAudio and the browser's speech synthesis: no recordings.
 
 ## No affiliation
 
