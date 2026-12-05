@@ -7,9 +7,10 @@ the signal box. On a panel lit like a classic Italian relay interlocking (ACEI) 
 from signal to signal, give trains their platforms, keep the high-speed trains moving, hold a
 regional for a late connection, and get around a failed switch or a signal that will not clear.
 Every station is real, taken from OpenStreetMap: Pianoro on the line to Florence, Bologna San
-Ruffillo, Milano Rogoredo, Roma Tiburtina, Bologna Centrale with its underground high-speed
-station, Milano Centrale, and, on an exchange, New York's Penn Station and Grand Central with
-their real timetables. Or any station in the world, imported live.
+Ruffillo, Monterotondo-Mentana and Fara Sabina-Montelibretti on Rome's FL1, Milano Rogoredo, Roma
+Tiburtina, Bologna Centrale with its underground high-speed station, Milano Centrale, and, on an
+exchange, New York's Penn Station and Grand Central with their real timetables. Or any station in
+the world, imported live.
 
 Play: https://ingmmo.com/dirigente-movimento/ · Italian by default, English selectable. Desktop
 (mouse and keys) and phone (touch). Installable, and playable offline.
@@ -64,9 +65,11 @@ Built on [OpenSignalbox](https://github.com/sirmmo/opensignalbox), an engine mad
   station added, the connections kept and safety (written orders, short platforms, skipped stops),
   with one to three stars. A shift has a seed: the same seed, the same trains and delays.
 - **The career** starts at Pianoro as a trainee and moves up station by station (stars at one open
-  the next): San Ruffillo, Rogoredo, Tiburtina, Bologna Centrale, Milano Centrale, and an exchange
-  in New York. Harder days come along: fog on the plain, a strike, the Ferragosto exodus, a
-  broken switch, a home signal that will not clear, a freight train running very late.
+  the next): San Ruffillo, the FL1 line north of Rome (Monterotondo-Mentana, and Fara
+  Sabina-Montelibretti, where half the trains turn back), Rogoredo, Tiburtina, Bologna Centrale,
+  Milano Centrale, and an exchange in New York. Harder days come along: fog on the plain, a
+  strike, the Ferragosto exodus, a broken switch, a home signal that will not clear, a freight
+  train running very late.
 - **The sandbox** plays any bundled station, or any station in the world imported live from
   OpenStreetMap by name or by a tap on the map, with a timetable generated for its lines and a
   clear note on how good OSM's data is there.

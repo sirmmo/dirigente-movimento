@@ -46,6 +46,8 @@ the [Open Database Licence (ODbL 1.0)](https://opendatacommons.org/licenses/odbl
 | Milano Centrale | 25 | 203 | 84 (2) | 6 | A | one platform without a ref, numbered by the importer |
 | New York Penn Station | 23 | 150 | 58 (0) | 4 | A | tracks numbered by their `railway:track_ref` |
 | Grand Central | 67 | 135 | 111 (0) | 2 | A | upper and lower levels and Grand Central Madison, each a band |
+| Monterotondo-Mentana | 4 | 10 | 15 (0) | 2 | A | the historic line Roma-Orte; the freight yard's dead-end tracks are left out |
+| Fara Sabina-Montelibretti | 4 | 4 | 12 (0) | 2 | A | OSM maps no crossover between the two main tracks here (two switch nodes 900 m north have no track between them), so tracks 1-2 and 3-4 are two separate pairs |
 | Casalecchio di Reno | 1 | 1 | 5 (0) | 2 | D | an example of thin data (not in the career) |
 
 The grade (A to D) is the importer's rough measure of how playable the data is (platforms found
@@ -89,6 +91,18 @@ service comes from and goes to, its frequency, its dwell, its platforms, its tra
 delays drawn from each category's distribution. They follow the typical pattern of each line but
 are **not the real timetables**, and the game says so on each briefing. The trains carry fictional
 brands (Saetta Rossa, Saetta Argento, Lampo Blu, Regionale...), never real ones.
+
+The plans say where their pattern comes from. For the FL1 north of Rome (`monterotondo-mentana.toml`,
+`fara-sabina-montelibretti.toml`) it is public descriptions of the service, consulted in December
+2026: Wikipedia's pages on [Monterotondo-Mentana](https://it.wikipedia.org/wiki/Stazione_di_Monterotondo-Mentana)
+and [Fara Sabina-Montelibretti](https://it.wikipedia.org/wiki/Stazione_di_Fara_Sabina-Montelibretti)
+stations, on the [FL1](https://en.wikipedia.org/wiki/FL1_(Lazio_regional_railways)) and on the
+[Florence-Rome railway](https://it.wikipedia.org/wiki/Ferrovia_Firenze-Roma) (CC BY-SA; facts only,
+no text copied): on weekdays an FL1 every 15 minutes between Fiumicino Aeroporto and Fara Sabina,
+every 30 on to Poggio Mirteto, every 60 on to Orte; at Fara Sabina the trains to Rome leave from
+tracks 1 and 3 and those going north from track 2; the high-speed and intercity trains run on the
+Direttissima, outside both stations' areas. The fast regional trains and the freight trains on the
+historic line, and every train's minute, are the game's own.
 
 The sandbox generates a timetable the same way for any station, from the lines it finds.
 

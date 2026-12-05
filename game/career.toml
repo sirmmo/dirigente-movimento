@@ -20,6 +20,14 @@ days = ["san-ruffillo-mattina", "san-ruffillo-guasto"]
 unlock = 3
 
 [[level]]
+id = "fl1"
+rank = "dirigente"
+station = "monterotondo-mentana"
+stations = ["monterotondo-mentana", "fara-sabina-montelibretti"]
+days = ["monterotondo-punta", "monterotondo-guasto", "fara-sabina-mattina", "fara-sabina-nebbia"]
+unlock = 3
+
+[[level]]
 id = "rogoredo"
 rank = "dirigente"
 station = "milano-rogoredo"
@@ -84,6 +92,36 @@ start = "17:00"
 hours = 1
 flags = { points_at = 1, late_freight = 1 }
 stars = [-50, -4, 23]
+
+[[day]]
+id = "monterotondo-punta"
+station = "monterotondo-mentana"
+start = "07:30"
+hours = 1
+stars = [-45, 5, 35]
+
+[[day]]
+id = "monterotondo-guasto"
+station = "monterotondo-mentana"
+start = "17:30"
+hours = 1
+flags = { points_at = 1, late_freight = 1 }
+stars = [-46, 4, 34]
+
+[[day]]
+id = "fara-sabina-mattina"
+station = "fara-sabina-montelibretti"
+start = "07:15"
+hours = 1
+stars = [-35, 15, 45]
+
+[[day]]
+id = "fara-sabina-nebbia"
+station = "fara-sabina-montelibretti"
+start = "06:45"
+hours = 1
+flags = { fog = 1 }
+stars = [-31, 19, 49]
 
 [[day]]
 id = "rogoredo-punta"

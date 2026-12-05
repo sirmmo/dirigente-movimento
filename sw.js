@@ -16,9 +16,9 @@ const ENGINE = ['index.js', 'sim.js', 'network.js', 'interlocking.js', 'trains.j
   'fingerprint.js', 'i18n.js', 'scene.js', 'station.js', 'consist.js', 'crowd.js'].map((f) => `vendor/opensignalbox/src/${f}`);
 const GAME = ['game.toml', 'params.toml', 'career.toml', 'station.gbx', 'disturbances.sbx', 'career.sbx', 'i18n/it.toml', 'i18n/en.toml',
   'plans/pianoro.toml', 'plans/san-ruffillo.toml', 'plans/milano-rogoredo.toml', 'plans/roma-tiburtina.toml', 'plans/bologna-centrale.toml',
-  'plans/milano-centrale.toml'].map((f) => `game/${f}`);
+  'plans/milano-centrale.toml', 'plans/monterotondo-mentana.toml', 'plans/fara-sabina-montelibretti.toml'].map((f) => `game/${f}`);
 const STATIONS = ['index', 'pianoro', 'san-ruffillo', 'milano-rogoredo', 'roma-tiburtina', 'bologna-centrale', 'milano-centrale', 'ny-penn',
-  'grand-central', 'casalecchio'].map((s) => `stations/${s}.json`);
+  'grand-central', 'casalecchio', 'monterotondo-mentana', 'fara-sabina-montelibretti'].map((s) => `stations/${s}.json`);
 const GTFS = ['lirr-penn', 'mnr-gct'].flatMap((d) => ['agency', 'stops', 'routes', 'trips', 'stop_times', 'calendar', 'calendar_dates']
   .map((f) => `data/gtfs/${d}/${f}.txt`));
 const ACHIEVEMENTS = ['primo-turno', 'tre-stelle', 'promosso', 'coincidenze', 'nebbia', 'ferragosto', 'sciopero', 'senza-ordini', 'puntuale',

@@ -1,0 +1,132 @@
+# Fara Sabina-Montelibretti, at Passo Corese on the historic line from Rome to Orte, where half the
+# FL1 trains end and turn back to Rome: four platform tracks, 1 and 2 on the line from Rome, 3 and
+# 4 on the line to it. Generated (see DATA.md): the typical pattern of the line, not the real
+# timetable.
+# L1 Roma Tiburtina, L2 Orte.
+#
+# Sources for the pattern (consulted December 2026):
+#   - it.wikipedia.org/wiki/Stazione_di_Fara_Sabina-Montelibretti: four tracks and three platforms;
+#     since 14 April 2019 the trains to Rome leave from tracks 1 and 3, those to Poggio Mirteto and
+#     Orte from track 2, and track 4 is out of use; on weekdays the FL1 every 15 minutes towards
+#     Fiumicino, every 30 towards Poggio Mirteto, one an hour on to Orte. Named Fara Sabina-
+#     Montelibretti since 1924; part of the station is in Montelibretti.
+#   - en.wikipedia.org/wiki/FL1_(Lazio_regional_railways): Fara Sabina-Fiumicino every 15 minutes,
+#     Fara Sabina-Poggio Mirteto every 30, Poggio Mirteto-Orte every 60; some trains start or end
+#     at Fara Sabina.
+#   - it.wikipedia.org/wiki/Ferrovia_Firenze-Roma: the high-speed trains and the intercities run on
+#     the Direttissima, outside the station's area.
+# OpenStreetMap has no crossover between the two main lines here: a train turning back leaves
+# from track 1 on the track it came in by. The fast regional and the freight trains are the
+# game's assumption; their times are made up.
+
+# No train comes in on the other track, against the traffic: with the two main tracks not joined it
+# could only meet another train head on.
+wrong_track = false
+
+# The FL1 from Rome that ends here, and goes back as the next train to Fiumicino, from track 1.
+[[service]]
+id = "fl1-arr"
+cat = "SUB"
+brand = "Suburbano FL1"
+from = "L1"
+every = 30
+offset = 3
+dwell = 1
+platforms = ["1", "2"]
+origin = "Fiumicino Aeroporto"
+dest = "Fara Sabina-Montelibretti"
+numbers = [21201, 21299, 2]
+turn = "fl1-dep"
+turn_min = 5
+
+[[service]]
+id = "fl1-dep"
+cat = "SUB"
+brand = "Suburbano FL1"
+to = "L1"
+every = 30
+offset = 10
+platforms = ["1", "2"]
+origin = "Fara Sabina-Montelibretti"
+dest = "Fiumicino Aeroporto"
+numbers = [21202, 21298, 2]
+
+# The FL1 that runs on: one an hour to Poggio Mirteto, one to Orte.
+[[service]]
+id = "fl1-poggio"
+cat = "SUB"
+brand = "Suburbano FL1"
+from = "L1"
+to = "L2"
+every = 60
+offset = 18
+dwell = 1
+platforms = ["2", "1"]
+origin = "Fiumicino Aeroporto"
+dest = "Poggio Mirteto"
+numbers = [21301, 21399, 2]
+reverse = true
+offset_back = 25
+platforms_back = ["3", "4"]
+
+[[service]]
+id = "fl1-orte"
+cat = "SUB"
+brand = "Suburbano FL1"
+from = "L1"
+to = "L2"
+every = 60
+offset = 48
+dwell = 1
+platforms = ["2", "1"]
+origin = "Fiumicino Aeroporto"
+dest = "Orte"
+numbers = [21101, 21199, 2]
+reverse = true
+offset_back = 55
+platforms_back = ["3", "4"]
+
+# A fast regional between Rome and Terni, through without stopping (assumed).
+[[service]]
+id = "rv"
+cat = "REG"
+brand = "Regionale Veloce"
+from = "L1"
+to = "L2"
+every = 60
+offset = 25
+stop = false
+origin = "Roma Termini"
+dest = "Terni"
+numbers = [4101, 4199, 2]
+reverse = true
+offset_back = 36
+
+# Freight between the yards of Rome and Orte (assumed).
+[[service]]
+id = "merci"
+cat = "MERCI"
+brand = "Merci"
+from = "L1"
+to = "L2"
+every = 120
+offset = 115
+stop = false
+origin = "Roma Smistamento"
+dest = "Orte"
+numbers = [50401, 50499, 2]
+reverse = true
+offset_back = 105
+
+# Passengers for Poggio Mirteto and Orte on a train that ends here change to the next one north.
+[[connection]]
+from = "fl1-arr"
+to = "fl1-poggio"
+transfer = 3
+within = 20
+
+[[connection]]
+from = "fl1-arr"
+to = "fl1-orte"
+transfer = 3
+within = 20

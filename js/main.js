@@ -44,7 +44,7 @@ async function boot() {
   settings = { lang: 'it', speed: 5, announcer: true, ...store.get(KEYS.settings, {}) };
   if (params.get('lang')) settings.lang = params.get('lang');
   speed = settings.speed ?? 5;
-  career = { best: {}, ...store.get(KEYS.career, {}) };
+  career = migrateCareer({ best: {}, ...store.get(KEYS.career, {}) });
   const set = Object.fromEntries((params.get('set') || '').split(',').filter(Boolean).map((kv) => { const [k, v] = kv.split('='); return [k, Number.isFinite(Number(v)) ? Number(v) : v]; }));
   const [game, idx] = await Promise.all([
     loadGame(async (name) => { const r = await fetch(new URL(name, GAME_BASE)); if (!r.ok) throw new Error(`${name}: ${r.status} (ENOENT)`); return r.text(); }, { params: set }),
@@ -170,10 +170,27 @@ async function startAttract() {
 // The career
 
 function levelStars(L) { return L.days.reduce((s, d) => s + (career.best[d]?.stars || 0), 0); }
+// A level is open once the one before has earned its stars; or once any of its days has been
+// played (so a level added to the career later never locks what a player has already reached).
 function levelOpen(i) {
   if (params.has('unlock')) return true;
   if (i === 0) return true;
+  if (G.levels[i].days.some((d) => career.best[d])) return true;
   return levelStars(G.levels[i - 1]) >= (G.levels[i].unlock || 0) && levelOpen(i - 1);
+}
+// A level's name: its own (a line of several stations), or its station's.
+function levelTitle(L) { return t.has(`level_name.${L.id}`) ? t(`level_name.${L.id}`) : stationName(L.station); }
+// The promotions already announced were once kept by the level's place in the career; they are
+// kept by its id now, so a level added in between does not take another's.
+function migrateCareer(c) {
+  const before = ['pianoro', 'san-ruffillo', 'rogoredo', 'tiburtina', 'bologna', 'centrale', 'newyork'];
+  for (const k of Object.keys(c)) {
+    const m = /^seen-(\d+)$/.exec(k);
+    if (!m) continue;
+    if (before[Number(m[1])]) c[`seen-${before[Number(m[1])]}`] = true;
+    delete c[k];
+  }
+  return c;
 }
 function currentRank() {
   let rank = G.levels[0].rank;
@@ -189,8 +206,8 @@ function buildCareer() {
     const open = levelOpen(i);
     const el = document.createElement('div');
     el.className = `level${open ? '' : ' locked'}`;
-    const need = open ? '' : `<p>${esc(t('ui.unlock_need', { stars: L.unlock, prev: stationName(G.levels[i - 1].station) }))}</p>`;
-    el.innerHTML = `<h3>${esc(stationName(L.station))} <small>${esc(t(`rank.${L.rank}`))}</small></h3><p>${esc(t(`level.${L.id}`))}</p>${need}<div class="days"></div>`;
+    const need = open ? '' : `<p>${esc(t('ui.unlock_need', { stars: L.unlock, prev: levelTitle(G.levels[i - 1]) }))}</p>`;
+    el.innerHTML = `<h3>${esc(levelTitle(L))} <small>${esc(t(`rank.${L.rank}`))}</small></h3><p>${esc(t(`level.${L.id}`))}</p>${need}<div class="days"></div>`;
     for (const d of L.days) {
       const day = G.days.find((x) => x.id === d);
       const b = document.createElement('button');
@@ -255,7 +272,8 @@ async function drawCareerMap() {
     if (!s) return null;
     return s.lon < 0 ? PN(s.lon, s.lat) : P(s.lon, s.lat);
   };
-  const pts = G.levels.map((L) => [L, pos(L.station)]).filter(([, p]) => p);
+  // A level along a line (the FL1) has a dot for each of its stations, with the level's number.
+  const pts = G.levels.flatMap((L, li) => (L.stations || [L.station]).map((sid) => [L, pos(sid), sid, li])).filter(([, p]) => p);
 
   // Stations a few kilometres apart (Pianoro, San Ruffillo, Bologna) fan out from where they
   // are, on a leader line, so every one can be read.
@@ -278,15 +296,20 @@ async function drawCareerMap() {
     ctx.strokeStyle = '#0b100e'; ctx.lineWidth = 2 * dpr;
     ctx.beginPath(); ctx.arc(p[0], p[1], 8 * dpr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#0b100e'; ctx.font = `700 ${11 * dpr}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(String(i + 1), p[0], p[1] + 0.5);
-    // Labels: right of the dot, nudged down when two would touch.
+    ctx.fillText(String(pts[i][3] + 1), p[0], p[1] + 0.5);
+    // Labels: right of the dot (or left, at the edge), nudged down when two would touch.
     void p0;
     let ly = p[1];
     for (const q of placed) if (Math.abs(q[0] - p[0]) < 140 * dpr && Math.abs(q[1] - ly) < 18 * dpr) ly = q[1] + 18 * dpr;
     placed.push([p[0], ly]);
     ctx.fillStyle = open ? '#ece6d2' : '#7d8b7d'; ctx.textAlign = 'left'; ctx.font = `600 ${16 * dpr}px "Barlow Condensed", sans-serif`;
-    const stars = levelStars(L);
-    ctx.fillText(`${stationName(L.station)}${stars ? `  ${'★'.repeat(Math.min(stars, 9))}` : ''}`, p[0] + 13 * dpr, ly);
+    const sid = pts[i][2];
+    const stars = L.days.reduce((s, d) => s + (G.days.find((x) => x.id === d)?.station === sid ? career.best[d]?.stars || 0 : 0), 0);
+    const label = `${stationName(sid)}${stars ? `  ${'★'.repeat(Math.min(stars, 9))}` : ''}`;
+    // Left of the dot when it would run off the map's right edge (a narrow phone).
+    const left = p[0] + 13 * dpr + ctx.measureText(label).width > W - 4 * dpr && p[0] - 13 * dpr - ctx.measureText(label).width > 0;
+    ctx.textAlign = left ? 'right' : 'left';
+    ctx.fillText(label, left ? p[0] - 13 * dpr : p[0] + 13 * dpr, ly);
   });
   ctx.fillStyle = '#7d8b7d'; ctx.font = `${12 * dpr}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
   ctx.fillText('Natural Earth · © OpenStreetMap contributors', W - 6 * dpr, H - 6 * dpr);
@@ -347,6 +370,7 @@ async function startShift(pre, seed, saved = null) {
   S.paused = false;
   $('#g-station').textContent = sandbox ? station.name : stationName(station.id);
   $('#g-day').textContent = sandbox ? t('ui.sandbox') : t(`day.${day.id}.name`);
+  $('#g-score').textContent = Math.round(st.score.total);
   // The whole station on screen to start with (and again on resize, until the player moves it).
   if (phone() && S.mode === 'split') S.mode = 'panel';
   layoutViews(true);
@@ -922,9 +946,10 @@ function endShift() {
   un.textContent = '';
   if (!S.sandbox) {
     const i = G.levels.findIndex((L) => L.days.includes(day.id));
-    if (i >= 0 && i + 1 < G.levels.length && levelOpen(i + 1) && !career[`seen-${i + 1}`]) {
-      career[`seen-${i + 1}`] = true; saveCareer();
-      un.textContent = t('end.promoted', { rank: t(`rank.${G.levels[i + 1].rank}`), station: stationName(G.levels[i + 1].station) });
+    const next = G.levels[i + 1];
+    if (i >= 0 && next && levelOpen(i + 1) && !career[`seen-${next.id}`]) {
+      career[`seen-${next.id}`] = true; saveCareer();
+      un.textContent = t('end.promoted', { rank: t(`rank.${next.rank}`), station: levelTitle(next) });
     }
   }
   const worst = [...st.done].sort((a, b) => b.added - a.added).slice(0, 10);

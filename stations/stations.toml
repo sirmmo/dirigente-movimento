@@ -259,3 +259,44 @@ dest = "Park Avenue Tunnel"
 match = { bearing = [180, 240] }
 dest = "Loop tracks"
 
+
+# The FL1 north of Rome, on the historic line to Florence and Orte (the "linea lenta"; the
+# Direttissima runs a few kilometres away and is not in either area).
+[[station]]
+id = "monterotondo-mentana"
+osm = "monterotondo-mentana"
+name = "Monterotondo-Mentana"
+city = "Monterotondo"
+country = "IT"
+lat = 42.0640937
+lon = 12.5958448
+radius = 1300
+reach = 650
+platform_radius = 300
+[[station.line]]
+match = { bearing = [180, 260] }
+dest = "Roma Tiburtina"
+[[station.line]]
+match = { bearing = [0, 80] }
+dest = "Orte"
+
+[[station]]
+id = "fara-sabina-montelibretti"
+osm = "fara-sabina-montelibretti"
+name = "Fara Sabina-Montelibretti"
+city = "Fara in Sabina"
+country = "IT"
+lat = 42.1556138
+lon = 12.6483893
+radius = 1300
+reach = 650
+platform_radius = 300
+[[station.line]]
+match = { bearing = [150, 250] }
+dest = "Roma Tiburtina"
+[[station.line]]
+match = { bearing = [300, 360] }
+dest = "Orte"
+[[station.line]]
+match = { bearing = [0, 40] }
+dest = "Orte"

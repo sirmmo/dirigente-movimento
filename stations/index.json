@@ -413,5 +413,63 @@
    "grade": "A"
   },
   "timestamp": "2026-12-04T12:25:35Z"
+ },
+ {
+  "id": "monterotondo-mentana",
+  "name": "Monterotondo-Mentana",
+  "city": "Monterotondo",
+  "country": "IT",
+  "lat": 42.0640937,
+  "lon": 12.5958448,
+  "platforms": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "quality": {
+   "platforms": 4,
+   "platformsAuto": 0,
+   "trackRefs": 0,
+   "points": 10,
+   "pointsTagged": 6,
+   "signals": 15,
+   "signalsReal": 0,
+   "signalsInferred": 15,
+   "lines": 2,
+   "portals": 4,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-05T20:42:33Z"
+ },
+ {
+  "id": "fara-sabina-montelibretti",
+  "name": "Fara Sabina-Montelibretti",
+  "city": "Fara in Sabina",
+  "country": "IT",
+  "lat": 42.1556138,
+  "lon": 12.6483893,
+  "platforms": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "quality": {
+   "platforms": 4,
+   "platformsAuto": 0,
+   "trackRefs": 0,
+   "points": 4,
+   "pointsTagged": 4,
+   "signals": 12,
+   "signalsReal": 0,
+   "signalsInferred": 12,
+   "lines": 2,
+   "portals": 4,
+   "notes": [],
+   "grade": "A"
+  },
+  "timestamp": "2026-12-05T20:44:35Z"
  }
 ]

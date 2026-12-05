@@ -68,7 +68,7 @@ test('the levels below ground are cutaway bands: Bologna 16-19, Grand Central\'s
 
 test('the panels are tidy: no lines drawn over each other, few crossings', () => {
   const before = { 'bologna-centrale': 215, 'milano-centrale': 736, 'ny-penn': 325 };
-  for (const id of [...BIG, 'roma-tiburtina', 'milano-rogoredo', 'san-ruffillo', 'pianoro']) {
+  for (const id of [...BIG, 'roma-tiburtina', 'milano-rogoredo', 'san-ruffillo', 'pianoro', 'monterotondo-mentana', 'fara-sabina-montelibretti']) {
     const q = overlaps(bundle(id));
     assert.equal(q.overlaps, 0, `${id}: ${q.overlaps} overlaps`);
     if (before[id]) assert.ok(q.crossings < before[id] / 5, `${id}: ${q.crossings} crossings`);
@@ -78,7 +78,7 @@ test('the panels are tidy: no lines drawn over each other, few crossings', () =>
 test('trains of their real types, exactly as long as the simulation\'s, in their liveries', async () => {
   const { G } = await game();
   const brands = new Set();
-  for (const f of ['pianoro', 'san-ruffillo', 'milano-rogoredo', 'roma-tiburtina', 'bologna-centrale', 'milano-centrale']) {
+  for (const f of ['pianoro', 'san-ruffillo', 'milano-rogoredo', 'roma-tiburtina', 'bologna-centrale', 'milano-centrale', 'monterotondo-mentana', 'fara-sabina-montelibretti']) {
     for (const m of read(`plans/${f}.toml`).matchAll(/^cat = "(\w+)"\s*\nbrand = "([^"]+)"/gm)) brands.add(`${m[1]}|${m[2]}`);
   }
   assert.ok(brands.size >= 8);

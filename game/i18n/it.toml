@@ -94,6 +94,10 @@ tiburtina = "La stazione dell'alta velocità di Roma, con i treni per l'aeroport
 bologna = "Il nodo d'Italia: la stazione di superficie e quella sotterranea dell'alta velocità, binari 16-19."
 centrale = "Ventiquattro binari tronchi sotto la grande tettoia: ogni treno entra, gira e riparte."
 newyork = "Uno scambio con New York: Penn Station e Grand Central, con gli orari veri dei pendolari."
+fl1 = "La FL1 a nord di Roma, sulla linea lenta per Orte: Monterotondo-Mentana, poi Fara Sabina-Montelibretti, dove metà dei treni finisce la corsa e torna a Roma."
+
+[level_name]
+fl1 = "Linea FL1"
 
 [day.pianoro-mattina]
 name = "Pianoro, primo turno"
@@ -119,6 +123,32 @@ A San Ruffillo i treni ad alta velocità per Firenze passano sul loro binario se
 name = "San Ruffillo, deviatoio guasto"
 brief = """
 Ora di punta della sera. Dopo venti minuti un deviatoio si guasta: chi lo deve attraversare deve aspettare il tecnico, o fare un'altra strada. E c'è un merci in grande ritardo.
+"""
+
+[day.monterotondo-punta]
+name = "Monterotondo, ora di punta"
+brief = """
+Ora di punta del mattino a Monterotondo-Mentana, sulla linea lenta tra Roma e Orte. I suburbani FL1 passano ogni quarto d'ora per verso e si fermano tutti: verso Fara Sabina, Poggio Mirteto e Orte al binario 2, verso Roma Tiburtina e Fiumicino Aeroporto al binario 3. I binari 1 e 4 sono di precedenza: servono quando un regionale veloce o un merci deve superare un FL1 fermo. L'alta velocità corre sulla Direttissima, lontana da qui.
+"""
+
+[day.monterotondo-guasto]
+name = "Monterotondo, deviatoio guasto"
+brief = """
+Sera, i pendolari tornano da Roma. Dopo venti minuti un deviatoio si guasta, e il merci per Orte arriva con mezz'ora di ritardo. I binari di precedenza ti danno un'altra strada: usali.
+"""
+
+[day.fara-sabina-mattina]
+name = "Fara Sabina, capolinea FL1"
+brief = """
+A Fara Sabina-Montelibretti, a Passo Corese, metà dei suburbani FL1 da Roma finisce la corsa: entra al binario 1 o 2, scende tutti e dopo pochi minuti riparte per Fiumicino Aeroporto come un altro treno. Gli altri proseguono per Poggio Mirteto e Orte; verso Roma si parte dal binario 3.
+
+Qui i due binari di corsa non sono collegati: il treno che torna a Roma esce sul binario da cui arrivano i treni da Roma. Scegli bene il momento. Chi va a Poggio Mirteto o a Orte cambia treno: se il treno che arriva è in ritardo, trattieni quello che parte.
+"""
+
+[day.fara-sabina-nebbia]
+name = "Fara Sabina, nebbia sul Tevere"
+brief = """
+Alba di nebbia nella valle del Tevere: i treni vanno piano e arrivano già in ritardo. Il treno che torna a Roma e quello che arriva da Roma usano lo stesso binario: con i ritardi, decidi tu chi passa prima.
 """
 
 [day.rogoredo-punta]

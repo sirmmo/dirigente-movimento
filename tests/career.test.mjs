@@ -66,3 +66,18 @@ test('New York runs on the real GTFS timetables, with the operators named', asyn
   assert.deepEqual([...ops].sort(), ['LIRR']);
   assert.ok(opts.trains.every((t) => t.src === 'gtfs'));
 });
+
+test('the FL1 line: Monterotondo-Mentana and Fara Sabina-Montelibretti, where half the FL1 trains turn back', async () => {
+  const { G } = await game();
+  const L = G.levels.find((x) => x.id === 'fl1');
+  assert.ok(L && G.levels.indexOf(L) === G.levels.findIndex((x) => x.id === 'san-ruffillo') + 1, 'after San Ruffillo');
+  for (const d of L.days) assert.ok(L.stations.includes(G.days.find((x) => x.id === d).station), d);
+  const { E, net, opts } = await dayOf('fara-sabina-mattina');
+  const st = E.newShift(net, { seed: 'fl1', ...opts });
+  st.auto = true;
+  E.run(net, st, st.t1 - st.t0 + 1);
+  const turned = st.done.filter((r) => r.how === 'turned');
+  assert.ok(turned.length >= 2, `${turned.length} turned`);
+  assert.ok(turned.every((r) => r.dest === 'Fara Sabina-Montelibretti'));
+  assert.ok(st.done.some((r) => r.origin === 'Fara Sabina-Montelibretti' && r.departed !== null), 'a turned train left for Fiumicino');
+});

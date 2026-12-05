@@ -94,6 +94,10 @@ tiburtina = "Rome's high-speed station, with trains to the airport and to Pescar
 bologna = "The knot of Italy: the surface station and the underground high-speed one, platforms 16-19."
 centrale = "Twenty-four terminal tracks under the great roof: every train comes in, turns round and leaves."
 newyork = "An exchange with New York: Penn Station and Grand Central, with the commuter railroads' real timetables."
+fl1 = "The FL1 north of Rome, on the old line to Orte: Monterotondo-Mentana, then Fara Sabina-Montelibretti, where half the trains end their run and go back to Rome."
+
+[level_name]
+fl1 = "FL1 line"
 
 [day.pianoro-mattina]
 name = "Pianoro, first shift"
@@ -119,6 +123,32 @@ At San Ruffillo the high-speed trains to Florence pass on their own track withou
 name = "San Ruffillo, failed points"
 brief = """
 The evening peak. After twenty minutes a set of points fails: trains that must cross it wait for the technician, or go another way. And a freight train is running very late.
+"""
+
+[day.monterotondo-punta]
+name = "Monterotondo, rush hour"
+brief = """
+The morning rush at Monterotondo-Mentana, on the old line between Rome and Orte. FL1 suburban trains every quarter of an hour each way, and all of them stop: towards Fara Sabina, Poggio Mirteto and Orte at platform 2, towards Roma Tiburtina and Fiumicino Aeroporto at platform 3. Tracks 1 and 4 are loops: use them when a fast regional or a freight train has to overtake an FL1 standing at the platform. The high-speed trains run on the Direttissima, far from here.
+"""
+
+[day.monterotondo-guasto]
+name = "Monterotondo, failed points"
+brief = """
+Evening, the commuters coming home from Rome. After twenty minutes a set of points fails, and the freight train to Orte comes in half an hour late. The loops give you another way round: use them.
+"""
+
+[day.fara-sabina-mattina]
+name = "Fara Sabina, end of the FL1"
+brief = """
+At Fara Sabina-Montelibretti, in Passo Corese, half the FL1 trains from Rome end their run: they come in at platform 1 or 2, everyone gets off, and a few minutes later they leave for Fiumicino Aeroporto as another train. The others go on to Poggio Mirteto and Orte; trains to Rome leave from platform 3.
+
+Here the two main tracks are not joined: a train going back to Rome leaves on the track the trains from Rome come in on. Pick your moment. Passengers for Poggio Mirteto or Orte change trains: if the train bringing them is late, hold the one that leaves.
+"""
+
+[day.fara-sabina-nebbia]
+name = "Fara Sabina, fog on the Tiber"
+brief = """
+A foggy dawn in the Tiber valley: trains run slowly and come in late already. The train going back to Rome and the one coming from Rome share a track: with the delays, you decide which goes first.
 """
 
 [day.rogoredo-punta]

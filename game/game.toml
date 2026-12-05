@@ -134,6 +134,16 @@ bundle = "../stations/san-ruffillo.json"
 plan = "plans/san-ruffillo.toml"
 
 [[station]]
+id = "fara-sabina-montelibretti"
+bundle = "../stations/fara-sabina-montelibretti.json"
+plan = "plans/fara-sabina-montelibretti.toml"
+
+[[station]]
+id = "monterotondo-mentana"
+bundle = "../stations/monterotondo-mentana.json"
+plan = "plans/monterotondo-mentana.toml"
+
+[[station]]
 id = "milano-rogoredo"
 bundle = "../stations/milano-rogoredo.json"
 plan = "plans/milano-rogoredo.toml"
