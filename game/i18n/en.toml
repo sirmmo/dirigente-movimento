@@ -21,6 +21,9 @@ start = "Take over"
 score = "Score"
 view_map = "Map"
 view_panel = "Panel"
+view_station = "Station"
+view_split = "Side by side"
+announcer = "Announcer"
 autopilot = "Autopilot"
 tab_trains = "Trains"
 tab_dep = "Departures"
@@ -30,7 +33,7 @@ again = "Play again"
 download_save = "Download the shift"
 close = "Close"
 ach_unlocked = "Achievement unlocked"
-keys_hint = "Keys: space pause · 1-4 speed · M map · A autopilot · B board · T trains · F fit · + − zoom · arrows to move · Esc cancels."
+keys_hint = "Keys: space pause · 1-4 speed · M panel or station · V announcer · A autopilot · B board · T trains · F fit · + − zoom · arrows to move · Esc cancels."
 unlock_need = "{stars} stars at {prev} earn you a transfer here."
 line = "line"
 buffer = "buffer stop"
@@ -59,6 +62,8 @@ Trains come in from the lines on their timetable. Bring them into a free platfor
 You may hold a departing train for a late connection: a connection kept earns points, the delay costs some. If points fail, send a technician to crank them by hand; if a signal will not clear, a written order lets the train pass it (at a price).
 
 The autopilot runs the trains for you in quiet moments; switch it off to take the panel back. Time runs faster than real time: choose the speed at the top, or pause.
+
+The station view (the Station button, or beside the panel on wide screens) shows it from above as it really is, from OpenStreetMap: the tracks, the platforms with their numbers, the canopies, the station building and the city around it. Trains have their real length and colours; passengers gather on the platforms before departures, pour off arriving trains and move across when you give a train another platform. There too, tap a signal and then a destination to set a route, or a train for its card. At night the lights come on; in fog you see little. Binario XVI's announcer reads the arrivals, departures, delays and platform changes (the Announcer button).
 """
 
 [credits]
@@ -401,3 +406,20 @@ desc = "At least one star at Milano Centrale."
 [ach.SANDBOX]
 title = "Cartographer"
 desc = "Import a station from OpenStreetMap."
+
+[announce]
+approach = "The {train} {number} of {time} to {dest} is arriving at platform {platform}. Attention! Stand back from the yellow line."
+approach_end = "The {train} {number} from {origin} is arriving at platform {platform}. Attention! Stand back from the yellow line."
+departure = "The {train} {number} of {time} to {dest} is departing from platform {platform}."
+delay = "Passengers are advised that the {train} {number} of {time} to {dest} is {delay} minutes late. We apologise for the inconvenience."
+platform = "Passengers are advised that the {train} {number} of {time} to {dest} will depart from platform {platform} instead of platform {old_platform}. We apologise for the inconvenience."
+platform_arr = "Passengers are advised that the {train} {number} from {origin} will arrive at platform {platform} instead of platform {old_platform}. We apologise for the inconvenience."
+us_approach = "Now arriving on track {platform}, the {time} train to {dest}."
+us_approach_end = "Now arriving on track {platform}, the train from {origin}."
+us_departure = "The {time} train to {dest} is now departing from track {platform}."
+us_delay = "The {time} train to {dest} is running approximately {delay} minutes late."
+us_platform = "Track change. The {time} train to {dest} will now depart from track {platform}, not track {old_platform}."
+us_platform_arr = "Track change. The train from {origin} will now arrive on track {platform}, not track {old_platform}."
+level = "Level {layer} · underground"
+announcer_off = "Announcer off"
+announcer_on = "Announcer on"

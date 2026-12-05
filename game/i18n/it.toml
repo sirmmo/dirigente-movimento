@@ -21,6 +21,9 @@ start = "Prendi servizio"
 score = "Punti"
 view_map = "Mappa"
 view_panel = "Banco"
+view_station = "Stazione"
+view_split = "Affianca"
+announcer = "Annunci"
 autopilot = "Automatico"
 tab_trains = "Treni"
 tab_dep = "Partenze"
@@ -30,7 +33,7 @@ again = "Rifai il turno"
 download_save = "Scarica il turno"
 close = "Chiudi"
 ach_unlocked = "Traguardo raggiunto"
-keys_hint = "Tasti: spazio pausa · 1-4 velocità · M mappa · A automatico · B tabellone · T treni · F inquadra · + − zoom · frecce per spostarti · Esc annulla."
+keys_hint = "Tasti: spazio pausa · 1-4 velocità · M banco o stazione · V annunci · A automatico · B tabellone · T treni · F inquadra · + − zoom · frecce per spostarti · Esc annulla."
 unlock_need = "Servono {stars} stelle a {prev} per essere trasferito qui."
 line = "linea"
 buffer = "paraurti"
@@ -59,6 +62,8 @@ I treni arrivano dalle linee secondo l'orario. Falli entrare in un binario liber
 Puoi trattenere un treno in partenza per aspettare una coincidenza in ritardo: la coincidenza salvata vale punti, il ritardo ne costa. Se un deviatoio si guasta, manda un tecnico a manovrarlo a mano; se un segnale non si apre, puoi far passare il treno con una prescrizione scritta (ma costa).
 
 L'automatico regola i treni al posto tuo nei momenti tranquilli; spegnilo quando vuoi riprendere il banco. Il tempo scorre più veloce del vero: scegli la velocità in alto, o metti in pausa.
+
+La vista della stazione (il pulsante Stazione, o affiancata al banco sugli schermi larghi) la mostra dall'alto com'è davvero, da OpenStreetMap: i binari, i marciapiedi con i loro numeri, le pensiline, il fabbricato viaggiatori e la città attorno. I treni hanno la loro lunghezza e i loro colori; i passeggeri si radunano sui marciapiedi prima delle partenze, scendono dai treni in arrivo e si spostano quando cambi binario a un treno. Anche qui tocchi un segnale e poi la destinazione per formare un itinerario, o un treno per la sua scheda. Di notte si accendono le luci; con la nebbia si vede poco. L'annunciatore di Binario XVI legge arrivi, partenze, ritardi e cambi di binario (pulsante Annunci).
 """
 
 [credits]
@@ -401,3 +406,20 @@ desc = "Almeno una stella a Milano Centrale."
 [ach.SANDBOX]
 title = "Cartografo"
 desc = "Importa una stazione da OpenStreetMap."
+
+[announce]
+approach = "Il treno {train} {number} delle ore {time} per {dest} è in arrivo al binario {platform}. Attenzione! Allontanarsi dalla linea gialla."
+approach_end = "Il treno {train} {number} proveniente da {origin} è in arrivo al binario {platform}. Attenzione! Allontanarsi dalla linea gialla."
+departure = "Il treno {train} {number} delle ore {time} per {dest} è in partenza dal binario {platform}."
+delay = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest} è in ritardo di {delay} minuti. Ci scusiamo per il disagio."
+platform = "Si avvisano i signori passeggeri che il treno {train} {number} delle ore {time} per {dest}, anziché dal binario {old_platform}, partirà dal binario {platform}. Ci scusiamo per il disagio."
+platform_arr = "Si avvisano i signori passeggeri che il treno {train} {number} proveniente da {origin}, anziché al binario {old_platform}, arriverà al binario {platform}. Ci scusiamo per il disagio."
+us_approach = "In arrivo al binario {platform} il treno delle {time} per {dest}."
+us_approach_end = "In arrivo al binario {platform} il treno da {origin}."
+us_departure = "Il treno delle {time} per {dest} sta partendo dal binario {platform}."
+us_delay = "Il treno delle {time} per {dest} viaggia con circa {delay} minuti di ritardo."
+us_platform = "Cambio di binario: il treno delle {time} per {dest} partirà dal binario {platform} anziché dal {old_platform}."
+us_platform_arr = "Cambio di binario: il treno da {origin} arriverà al binario {platform} anziché al {old_platform}."
+level = "Livello {layer} · sotterraneo"
+announcer_off = "Annunci spenti"
+announcer_on = "Annunci accesi"
