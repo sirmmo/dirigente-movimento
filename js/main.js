@@ -4,12 +4,17 @@
 // engine (vendor/opensignalbox); this file shows a shift and sends it the player's commands.
 import { loadGame, createEngine, buildStation } from '../vendor/opensignalbox/src/index.js';
 import { createRenderer, CAT_COLORS } from '../vendor/opensignalbox/src/render.js';
+import { createStationView } from '../vendor/opensignalbox/src/station.js';
 import { autoPlan, hhmm } from '../vendor/opensignalbox/src/timetable.js';
 import { lookAhead } from '../vendor/opensignalbox/src/trains.js';
 import { overpass, stationSearchQuery, stationsAroundQuery, stationQuery, stationsFrom } from '../vendor/opensignalbox/src/osm.js';
 import { drawBoard, drawDots } from './board.js';
 import { encode as xviEncode, shiftDelays } from './xvi.js';
 import { earned, trackAchievements } from './achievements.js';
+import { livery } from './liveries.js';
+import { createAnnouncer } from './announcer.js';
+import * as snd from './xvi-sound.js';
+import { sunLight } from './daylight.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -36,7 +41,7 @@ let attract = null;  // the title screen's panel, played by the bot
 
 async function boot() {
   window.WavedashHook?.progress(0.1);
-  settings = { lang: 'it', speed: 5, ...store.get(KEYS.settings, {}) };
+  settings = { lang: 'it', speed: 5, announcer: true, ...store.get(KEYS.settings, {}) };
   if (params.get('lang')) settings.lang = params.get('lang');
   speed = settings.speed ?? 5;
   career = { best: {}, ...store.get(KEYS.career, {}) };
@@ -72,7 +77,7 @@ function applyLang() {
   for (const el of $$('[data-t]')) el.textContent = t(el.dataset.t);
   $('#btn-lang').textContent = settings.lang === 'it' ? 'English' : 'Italiano';
   $('#sb-q').placeholder = t('ui.search_ph');
-  if (S) { refreshSide(true); setHint(); }
+  if (S) { refreshSide(true); setHint(); viewButton(); }
   if (!$('#career').hidden) buildCareer();
   if (!$('#sandbox').hidden) buildSandbox();
 }
@@ -102,16 +107,18 @@ function bindUi() {
   $('#btn-save').onclick = () => downloadSave();
   $('#btn-menu').onclick = () => openMenu();
   $('#btn-view').onclick = () => toggleView();
+  $('#btn-voice').onclick = () => setAnnouncer(!settings.announcer);
   $('#btn-auto').onclick = () => S && cmd({ t: 'auto', on: !S.st.auto });
   for (const b of $$('[data-speed]')) b.onclick = () => setSpeed(Number(b.dataset.speed));
   for (const b of $$('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);
-  $('#z-in').onclick = () => { if (S) { S.r.zoomAt(1.4, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2); } };
-  $('#z-out').onclick = () => { if (S) { S.r.zoomAt(1 / 1.4, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2); } };
-  $('#z-fit').onclick = () => { if (S) { S.r.fit(phone() ? 12 : 40); S.moved = false; } };
+  $('#z-in').onclick = () => { if (S) { const r = activeView(); r.zoomAt(1.4, r.canvas.clientWidth / 2, r.canvas.clientHeight / 2); } };
+  $('#z-out').onclick = () => { if (S) { const r = activeView(); r.zoomAt(1 / 1.4, r.canvas.clientWidth / 2, r.canvas.clientHeight / 2); } };
+  $('#z-fit').onclick = () => { if (S) { fitViews(); S.moved = false; } };
   $('#sb-search').onsubmit = (e) => { e.preventDefault(); searchStations($('#sb-q').value.trim()); };
-  bindPanel();
+  bindView($('#panel'), () => S?.r);
+  bindView($('#station'), () => S?.sv);
   addEventListener('keydown', onKey);
-  addEventListener('resize', () => { if (!S?.r) return; S.r.resize(); if (!S.moved) S.r.fit(phone() ? 12 : 40); });
+  addEventListener('resize', () => { if (!S?.r) return; layoutViews(); });
 }
 
 const paras = (s) => String(s).trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('');
@@ -322,7 +329,16 @@ async function startShift(pre, seed, saved = null) {
   const st = saved ? E.load(net, saved, opts) : E.newShift(net, { seed, ...opts });
   if (S?.r) S.r.canvas.onpointerdown = null;
   const r = createRenderer($('#panel'), net, { label: (tr) => tr.num, names: lineNames(net) });
-  S = { day, station, net, st, r, opts, sandbox, mode: 'panel', paused: false };
+  const sv = createStationView($('#station'), net, {
+    label: (tr) => tr.num, tagColor: (tr) => catColor(tr.cat), font: '"Barlow Condensed", ui-sans-serif, sans-serif',
+    liveries: (tr, row) => livery(tr, row), levelLabel: (L) => t('announce.level', { layer: L.layer }),
+    crowdLevel: (ref, s) => crowdLevel(ref, s),
+  });
+  S = { day, station, net, st, r, sv, opts, sandbox, mode: settings.view || (wide() ? 'split' : 'panel'), paused: false, active: 'panel' };
+  S.english = (net.bundle.country || station.country || '') === 'US' || net.bundle.running === 'right';
+  S.announcer = createAnnouncer({ english: S.english });
+  // Announce nothing about what happened before the player sat down.
+  S.announcer.check(st, sv.crowd.expected(st));
   ui.origin = null; ui.dests = new Set(); ui.selected = null; seenLog = st.nlog || 0;
   $('#log').replaceChildren();
   $('#card').hidden = true;
@@ -332,10 +348,13 @@ async function startShift(pre, seed, saved = null) {
   $('#g-station').textContent = sandbox ? station.name : stationName(station.id);
   $('#g-day').textContent = sandbox ? t('ui.sandbox') : t(`day.${day.id}.name`);
   // The whole station on screen to start with (and again on resize, until the player moves it).
-  requestAnimationFrame(() => r.fit(phone() ? 12 : 40));
+  if (phone() && S.mode === 'split') S.mode = 'panel';
+  layoutViews(true);
+  requestAnimationFrame(() => fitViews());
   setSpeed(speed);
   setTab(phone() ? 'trains' : ui.tab || 'trains');
-  $('#btn-view').textContent = t('ui.view_map');
+  setAnnouncer(settings.announcer, true);
+  $('#subtitle').hidden = true;
   setHint();
   refreshSide(true);
   saveShift();
@@ -391,7 +410,9 @@ function frame(now) {
     }
   }
   if (S && !$('#game').hidden) {
-    S.r.draw(S.st, { ...ui, names: lineNames(S.net) });
+    const look = { ...ui, names: lineNames(S.net), frac: S.paused || speed === 0 ? 1 : Math.min(1, acc), light: daylight(S), fog: fogLevel(S), crowd: true };
+    if (S.mode !== 'station') S.r.draw(S.st, look);
+    if (S.mode !== 'panel') S.sv.draw(S.st, look);
     drawDots($('#clock'), phone() ? clockText(S.st.t).slice(0, 5) : clockText(S.st.t));
     if (now - lastSave > 5000) { lastSave = now; saveShift(); refreshSide(); }
   }
@@ -421,6 +442,7 @@ function afterRun() {
   $('#btn-auto').setAttribute('aria-pressed', String(!!st.auto));
   if (++sideTick % 4 === 0) refreshSide();
   ach.after(st);
+  if (S.sv && S.announcer) for (const a of S.announcer.check(st, S.sv.crowd.expected(st))) queueAnnouncement(a);
   if (st.end) endShift();
 }
 
@@ -506,8 +528,7 @@ function setHint() {
   else h.textContent = S.st.t - S.st.t0 < 240 ? t('hint.start') : '';
 }
 
-function bindPanel() {
-  const c = $('#panel');
+function bindView(c, getR) {
   const pts = new Map();
   let drag = null; let pinch = null;
   c.addEventListener('pointerdown', (e) => {
@@ -522,14 +543,14 @@ function bindPanel() {
       p.x = e.offsetX; p.y = e.offsetY;
       const [a, b] = [...pts.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (pinch.d > 0) { S.r.zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); S.moved = true; }
+      if (pinch.d > 0) { getR().zoomAt(d / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); S.moved = true; }
       pinch.d = d;
       return;
     }
     if (drag) {
       const dx = e.offsetX - drag.x; const dy = e.offsetY - drag.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
-      if (drag.moved > 6) { S.r.pan(dx, dy); S.moved = true; }
+      if (drag.moved > 6) { getR().pan(dx, dy); S.moved = true; }
       drag.x = e.offsetX; drag.y = e.offsetY;
     }
   });
@@ -537,18 +558,21 @@ function bindPanel() {
     if (!pts.has(e.pointerId)) return;
     pts.delete(e.pointerId);
     if (pts.size < 2) pinch = null;
-    if (drag && drag.moved <= 6 && pts.size === 0) tap(e.offsetX, e.offsetY);
+    if (S) S.active = getR() === S.sv ? 'station' : 'panel';
+    if (drag && drag.moved <= 6 && pts.size === 0) tap(e.offsetX, e.offsetY, getR());
     if (pts.size === 0) drag = null;
   };
   c.addEventListener('pointerup', up);
   c.addEventListener('pointercancel', (e) => { pts.delete(e.pointerId); drag = null; pinch = null; });
-  c.addEventListener('wheel', (e) => { if (!S) return; e.preventDefault(); S.r.zoomAt(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); S.moved = true; }, { passive: false });
+  c.addEventListener('wheel', (e) => { if (!S) return; e.preventDefault(); S.active = getR() === S.sv ? 'station' : 'panel'; getR().zoomAt(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); S.moved = true; }, { passive: false });
 }
 
-function tap(x, y) {
+function tap(x, y, r = S?.r) {
   if (!S) return;
   hidePop();
-  const h = S.r.hit(x, y, ui, S.st);
+  const h = r.hit(x, y, ui, S.st);
+  // Pop-ups sit on the stage: the tapped view may be the lower half of it.
+  x += r.canvas.offsetLeft; y += r.canvas.offsetTop;
   if (!h) { if (ui.origin) { selectOrigin(null); } return; }
   const key = `${h.kind}:${h.id}`;
   if (ui.origin && ui.dests.has(key)) { setRoute(ui.chains.get(key)); return; }
@@ -718,14 +742,110 @@ function trainCard() {
 function centreOn(sid) {
   const s = S.net.sigById.get(sid);
   const p = S.r.vpos(s.v);
-  if (p) { S.r.cam.x = p[0]; S.r.cam.y = p[1]; if (S.r.cam.z < 1.5) S.r.cam.z = 1.8; }
+  if (p && S.mode !== 'station') { S.r.cam.x = p[0]; S.r.cam.y = p[1]; if (S.r.cam.z < 1.5) S.r.cam.z = 1.8; }
+  const q = S.sv.vpos(s.v);
+  if (q && S.mode !== 'panel') S.sv.centreOn(q[0], q[1], 1.2);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The views: the panel, the station seen from above, or both (on wide screens)
+
+const wide = () => matchMedia('(min-width: 1100px) and (min-height: 640px)').matches;
+const activeView = () => (S.mode === 'station' || (S.mode === 'split' && S.active === 'station') ? S.sv : S.r);
+
+function layoutViews(force = false) {
+  if (!S) return;
+  if (S.mode === 'split' && !wide()) S.mode = 'panel';
+  $('#views').classList.toggle('split', S.mode === 'split');
+  $('#station').hidden = S.mode === 'panel';
+  $('#panel').hidden = S.mode === 'station';
+  viewButton();
+  if (S.mode !== 'station') S.r.resize();
+  if (S.mode !== 'panel') S.sv.resize();
+  if (force || !S.moved) fitViews();
+}
+
+function viewButton() {
+  const next = S.mode === 'panel' ? 'ui.view_station' : S.mode === 'station' ? (wide() ? 'ui.view_split' : 'ui.view_panel') : 'ui.view_panel';
+  $('#btn-view').textContent = t(next);
+  $('#btn-view').setAttribute('aria-pressed', String(S.mode !== 'panel'));
+}
+
+function fitViews() {
+  if (!S) return;
+  if (S.mode !== 'station') S.r.fit(phone() ? 12 : 40);
+  if (S.mode !== 'panel') S.sv.fit(phone() ? 6 : 16);
 }
 
 function toggleView() {
   if (!S) return;
-  S.mode = S.mode === 'panel' ? 'map' : 'panel';
-  S.r.setMode(S.mode);
-  $('#btn-view').textContent = t(S.mode === 'panel' ? 'ui.view_map' : 'ui.view_panel');
+  // Panel -> station -> side by side (wide screens) -> panel.
+  S.mode = S.mode === 'panel' ? 'station' : S.mode === 'station' && wide() ? 'split' : 'panel';
+  S.active = S.mode === 'panel' ? 'panel' : 'station';
+  settings.view = S.mode; saveSettings();
+  requestAnimationFrame(() => layoutViews(true));
+  layoutViews(true);
+}
+
+// The day: New York's timetable date; Ferragosto in August; an October day otherwise.
+function daylight(s) {
+  if (params.get('light')) return Number(params.get('light'));
+  const [lat, lon] = s.net.bundle.centre || [44.5, 11.3];
+  const date = s.station.date || (s.st.flags?.peak ? '20260815' : '20261020');
+  return sunLight(lat, lon, date, s.st.t);
+}
+// Fog: thick while the day's fog lasts, lifting over five minutes when it goes.
+function fogLevel(s) {
+  if (!s.st.flags?.fog) return 0;
+  const lifted = s.st.ev?.['fog-lifts']?.n > 0;
+  if (!lifted) return 1;
+  if (s.fogLift === undefined) s.fogLift = s.st.t;
+  return Math.max(0, 1 - (s.st.t - s.fogLift) / 300);
+}
+// How busy a platform is: the GlassBox crowd on it (an ordinary day is about 1).
+function crowdLevel(ref, st) {
+  const m = G.gb.map('Crowd');
+  const i = st.places?.indexOf(String(ref)) ?? -1;
+  if (m === null || i < 0) return 1;
+  return 0.8 + Math.min(1.2, (st.gb.maps[m][i] || 0) / 160);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The announcer: Binario XVI's chime and voice (js/xvi-sound.js), subtitles on the stage
+
+const voiceQ = []; let voiceBusy = false; let subTimer = 0;
+function setAnnouncer(on, quiet = false) {
+  settings.announcer = on; saveSettings();
+  snd.setSound(on); snd.setVoice(on);
+  $('#btn-voice').setAttribute('aria-pressed', String(on));
+  $('#btn-voice').title = t('ui.announcer');
+  if (!on) { voiceQ.length = 0; $('#subtitle').hidden = true; }
+  if (!quiet) toast(t(on ? 'announce.announcer_on' : 'announce.announcer_off'), 'info');
+}
+function queueAnnouncement(a) {
+  if (!settings.announcer) return;
+  a.at = S.st.t;
+  voiceQ.push(a);
+  // At high speed the station talks less: only the latest few, and none gone stale.
+  while (voiceQ.length > 3) voiceQ.shift();
+  if (!voiceBusy) nextAnnouncement();
+}
+function nextAnnouncement() {
+  const a = voiceQ.shift();
+  if (!a || !S) { voiceBusy = false; return; }
+  if (S.st.t - a.at > 240) { nextAnnouncement(); return; }
+  voiceBusy = true;
+  const spokenLang = S.english ? 'en' : 'it';
+  const spoken = E.texts(spokenLang)(a.key, a.args);
+  const sub = $('#subtitle');
+  const local = settings.lang !== spokenLang ? t(a.key, a.args) : '';
+  sub.innerHTML = local ? `<span class="it">${esc(spoken)}</span>${esc(local)}` : esc(spoken);
+  sub.hidden = false;
+  const wait = snd.chime();
+  snd.announce(spoken, wait, spokenLang);
+  clearTimeout(subTimer);
+  const len = Math.max(5500, Math.min(12000, spoken.length * 70));
+  subTimer = setTimeout(() => { sub.hidden = true; setTimeout(nextAnnouncement, 600); }, len);
 }
 
 function openMenu() {
@@ -749,14 +869,15 @@ function onKey(e) {
   if (k === ' ') { e.preventDefault(); setSpeed(speed === 0 ? (settings.lastSpeed || 5) : (settings.lastSpeed = speed, 0)); }
   else if (k === '1') setSpeed(1); else if (k === '2') setSpeed(5); else if (k === '3') setSpeed(15); else if (k === '4') setSpeed(60);
   else if (k === 'm' || k === 'M') toggleView();
+  else if (k === 'v' || k === 'V') setAnnouncer(!settings.announcer);
   else if (k === 'a' || k === 'A') cmd({ t: 'auto', on: !S.st.auto });
   else if (k === 'Escape') { selectOrigin(null); hidePop(); }
-  else if (k === '+' || k === '=') S.r.zoomAt(1.25, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2);
-  else if (k === '-') S.r.zoomAt(0.8, S.r.canvas.clientWidth / 2, S.r.canvas.clientHeight / 2);
-  else if (k === 'f' || k === 'F') S.r.fit(40);
+  else if (k === '+' || k === '=') activeView().zoomAt(1.25, activeView().canvas.clientWidth / 2, activeView().canvas.clientHeight / 2);
+  else if (k === '-') activeView().zoomAt(0.8, activeView().canvas.clientWidth / 2, activeView().canvas.clientHeight / 2);
+  else if (k === 'f' || k === 'F') fitViews();
   else if (k === 'b' || k === 'B') setTab(ui.tab === 'dep' ? 'arr' : 'dep');
   else if (k === 't' || k === 'T') setTab('trains');
-  else if (k.startsWith('Arrow')) { const d = 60; S.r.pan(k === 'ArrowLeft' ? d : k === 'ArrowRight' ? -d : 0, k === 'ArrowUp' ? d : k === 'ArrowDown' ? -d : 0); }
+  else if (k.startsWith('Arrow')) { const d = 60; activeView().pan(k === 'ArrowLeft' ? d : k === 'ArrowRight' ? -d : 0, k === 'ArrowUp' ? d : k === 'ArrowDown' ? -d : 0); }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -949,7 +1070,8 @@ const runningAt = (lat, lon) => (LEFT_RUNNING.some(([a, b, c, d]) => lon >= a &&
 async function importStation(s) {
   status(t('sb.importing', { name: s.name }));
   try {
-    const json = await overpass(stationQuery(s.lat, s.lon, 1500), { retries: 4, wait: 4000, onRetry: () => status(t('sb.busy')) });
+    // One query: the tracks, and the surroundings the station view draws (buildings, roofs, roads).
+    const json = await overpass(stationQuery(s.lat, s.lon, 1500, { around: 550 }), { retries: 4, wait: 4000, onRetry: () => status(t('sb.busy')) });
     const spec = { id: `osm-${s.id}`, name: s.name, lat: s.lat, lon: s.lon, radius: 1500, reach: 650, platformRadius: 450, running: runningAt(s.lat, s.lon) };
     const bundle = buildStation(json, spec);
     const q = bundle.quality;
@@ -978,6 +1100,8 @@ function exposeHook() {
     screen: (sid) => { const s = S.net.sigById.get(sid); const p = S.r.signalPos(s); const [x, y] = S.r.toScreen(p.x + -p.dy * 9 + p.dx * 4, p.y + p.dx * 9 + p.dy * 4); return [x / S.r.dpr, y / S.r.dpr]; },
     destinations: (sid) => [...destinations(sid).entries()],
     selectOrigin, setTab, toggleView, centreOn, earned: () => earned(S.st, { day: S.day }, true),
+    setView: (m) => { S.mode = m; layoutViews(true); }, layoutViews, fitViews, daylight: () => daylight(S), fog: () => fogLevel(S),
+    tapAt: (x, y, which) => tap(x, y, which === 'station' ? S.sv : S.r), announce: queueAnnouncement, voiceQ,
     career: () => career, setCareer: (c) => { career = c; saveCareer(); },
     importStation, searchStations, endNow: () => { E.run(S.net, S.st, S.st.t1 - S.st.t + 1); afterRun(); },
   };

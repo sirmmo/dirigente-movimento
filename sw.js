@@ -13,7 +13,7 @@ const PREFIX = 'dirigente-movimento-';
 const CACHE = `${PREFIX}${BUILD}`;
 const ENGINE = ['index.js', 'sim.js', 'network.js', 'interlocking.js', 'trains.js', 'bot.js', 'timetable.js', 'gtfs.js', 'game.js', 'script.js',
   'render.js', 'bundle.js', 'graph.js', 'signals.js', 'schematic.js', 'osm.js', 'geo.js', 'glassbox.js', 'toml.js', 'params.js', 'rng.js',
-  'fingerprint.js', 'i18n.js'].map((f) => `vendor/opensignalbox/src/${f}`);
+  'fingerprint.js', 'i18n.js', 'scene.js', 'station.js', 'consist.js', 'crowd.js'].map((f) => `vendor/opensignalbox/src/${f}`);
 const GAME = ['game.toml', 'params.toml', 'career.toml', 'station.gbx', 'disturbances.sbx', 'career.sbx', 'i18n/it.toml', 'i18n/en.toml',
   'plans/pianoro.toml', 'plans/san-ruffillo.toml', 'plans/milano-rogoredo.toml', 'plans/roma-tiburtina.toml', 'plans/bologna-centrale.toml',
   'plans/milano-centrale.toml'].map((f) => `game/${f}`);
@@ -26,6 +26,7 @@ const ACHIEVEMENTS = ['primo-turno', 'tre-stelle', 'promosso', 'coincidenze', 'n
 const CORE = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'achievements.json',
   'js/main.js', 'js/board.js', 'js/xvi.js', 'js/achievements.js', 'js/install.js', 'js/wavedash.js',
+  'js/liveries.js', 'js/announcer.js', 'js/xvi-sound.js', 'js/daylight.js',
   'fonts/barlow-condensed-500.woff2', 'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-700.woff2', 'fonts/vt323.woff2',
   'data/world/world-110m.json', 'data/world/career-50m.json',
   'vendor/openachievements/openachievements.js', 'vendor/openachievements/openachievements.wasm',

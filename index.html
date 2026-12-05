@@ -108,13 +108,18 @@
         <button data-speed="60">60×</button>
       </div>
       <div class="score"><span data-t="ui.score"></span> <b id="g-score">0</b></div>
-      <button id="btn-view" class="toggle" data-t="ui.view_map"></button>
+      <button id="btn-view" class="toggle" data-t="ui.view_station"></button>
+      <button id="btn-voice" class="toggle icon-t" aria-label="Annunci" title="Annunci">♪</button>
       <button id="btn-auto" class="toggle" data-t="ui.autopilot"></button>
     </div>
     <div class="game-body">
       <div id="stage" class="stage">
-        <canvas id="panel"></canvas>
+        <div id="views" class="views">
+          <canvas id="station" class="view-station" hidden></canvas>
+          <canvas id="panel"></canvas>
+        </div>
         <div id="hint" class="hint"></div>
+        <div id="subtitle" class="subtitle-bar" hidden aria-live="polite"></div>
         <div id="toast" class="toast" hidden></div>
         <div id="pop" class="pop" hidden></div>
         <div class="zoom"><button id="z-in" aria-label="Zoom +">+</button><button id="z-out" aria-label="Zoom −">−</button><button id="z-fit" aria-label="Fit">⤢</button></div>
