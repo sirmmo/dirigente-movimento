@@ -73,7 +73,7 @@ button.toggle[aria-pressed="true"] { background: linear-gradient(#5fe08a, #2fb86
 .day { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; text-align: left; text-transform: none; font-size: 18px; padding: 8px 12px; }
 .day .st { color: var(--amber); letter-spacing: 2px; font-size: 18px; }
 .day .tag { font-size: 14px; color: var(--muted); }
-@media (max-width: 760px) { .career-body { grid-template-columns: 1fr; } .career-map { aspect-ratio: 1 / 1; } }
+@media (max-width: 760px) { .career-body { grid-template-columns: 1fr; } .career-map { aspect-ratio: 4 / 5; } }
 
 /* ---- Sandbox */
 .sandbox-body { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 16px; max-width: 1280px; margin: 0 auto; }

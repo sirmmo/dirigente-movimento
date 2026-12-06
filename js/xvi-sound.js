@@ -1,7 +1,8 @@
 // Vendored from Binario XVI (https://github.com/sirmmo/binario-xvi, js/sound.js at commit eba8a52,
 // GPL-3.0-or-later, by the same author): its announcement chime and its announcer's voice, so
 // Dirigente Movimento's station sounds like Binario XVI's. Changes here: announce() takes the
-// language to speak (Italian for the Italian stations, English for New York's); the doors' beeps,
+// language to speak (Italian for the Italian stations, English for New York's and London's,
+// French for Paris, German for Berlin) and picks that language's voice; the doors' beeps,
 // the hiss and the loot sounds are kept as they are, unused.
 //
 // Sounds, all made with WebAudio (no recordings): the announcement chime (an original three-note
@@ -99,27 +100,53 @@ let voiceOn = true;
 export function setVoice(on) { voiceOn = on; if (!on) try { speechSynthesis.cancel(); } catch { /* none */ } }
 export const voiceEnabled = () => voiceOn;
 
-function italianVoice(lang = 'it') {
+// The voices by language: the speech-synthesis tag, the voice wanted (the country's own first),
+// and how a time is read. Italian reads "18:42" "18 e 42"; the other announcers' texts already say
+// their times their own way (js/announcer.js).
+const VOICES = {
+  it: { tag: 'it-IT', want: [/^it[-_]IT/i, /^it/i], prefer: /female|alice|elsa|federica|paola/i },
+  en: { tag: 'en-US', want: [/^en[-_]US/i, /^en/i] },
+  'en-US': { tag: 'en-US', want: [/^en[-_]US/i, /^en/i] },
+  'en-GB': { tag: 'en-GB', want: [/^en[-_]GB/i, /^en[-_](IE|AU|NZ)/i, /^en/i] },
+  fr: { tag: 'fr-FR', want: [/^fr[-_]FR/i, /^fr/i] },
+  'fr-FR': { tag: 'fr-FR', want: [/^fr[-_]FR/i, /^fr/i] },
+  de: { tag: 'de-DE', want: [/^de[-_]DE/i, /^de/i] },
+  'de-DE': { tag: 'de-DE', want: [/^de[-_]DE/i, /^de/i] },
+};
+
+/** The best voice for a language, or null; `none` true when the browser has voices but none of that language. */
+export function voiceFor(lang = 'it') {
+  const V = VOICES[lang] || VOICES.it;
   try {
     const vs = speechSynthesis.getVoices();
-    if (lang === 'en') return vs.find((v) => /^en[-_]US/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
-    return vs.find((v) => /^it[-_]IT/i.test(v.lang) && /female|alice|elsa|federica|paola/i.test(v.name))
-      || vs.find((v) => /^it/i.test(v.lang)) || null;
-  } catch { return null; }
+    if (!vs.length) return { voice: null, none: false, tag: V.tag };
+    for (const re of V.want) {
+      const of = vs.filter((v) => re.test(v.lang));
+      if (of.length) return { voice: (V.prefer && of.find((v) => V.prefer.test(v.name))) || of[0], none: false, tag: V.tag };
+    }
+    return { voice: null, none: true, tag: V.tag };
+  } catch { return { voice: null, none: true, tag: V.tag }; }
 }
 
-/** Speaks an announcement (after the chime): Italian, "18:42" read "18 e 42"; or English (lang 'en'). */
+/**
+ * Speaks an announcement (after the chime) in `lang`: 'it' (the default), 'en' (New York), 'en-GB'
+ * (London), 'fr' (Paris), 'de' (Berlin). When the browser has voices but none for the language, it
+ * stays silent rather than read French with an Italian voice: the subtitles say it. Returns false
+ * then.
+ */
 export function announce(text, delayMs = 0, lang = 'it') {
-  if (!voiceOn || !('speechSynthesis' in window)) return;
-  const spoken = lang === 'en' ? text : text.replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => (m === '00' ? `${h}` : `${h} e ${Number(m)}`));
+  if (!voiceOn || !('speechSynthesis' in window)) return false;
+  const { voice, none, tag } = voiceFor(lang);
+  if (none) return false;
+  const spoken = lang === 'it' ? text.replace(/(\d{1,2}):(\d{2})/g, (_, h, m) => (m === '00' ? `${h}` : `${h} e ${Number(m)}`)) : text;
   setTimeout(() => {
     try {
       const u = new SpeechSynthesisUtterance(spoken);
-      u.lang = lang === 'en' ? 'en-US' : 'it-IT';
-      const v = italianVoice(lang);
-      if (v) u.voice = v;
+      u.lang = tag;
+      if (voice) u.voice = voice;
       u.rate = 0.92; u.pitch = 1.0;
       speechSynthesis.speak(u);
     } catch { /* no voice */ }
   }, delayMs);
+  return true;
 }

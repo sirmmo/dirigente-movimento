@@ -12,7 +12,7 @@ import { drawBoard, drawDots } from './board.js';
 import { encode as xviEncode, shiftDelays } from './xvi.js';
 import { earned, trackAchievements } from './achievements.js';
 import { livery } from './liveries.js';
-import { createAnnouncer } from './announcer.js';
+import { createAnnouncer, announcerLang, VOICE_LANG } from './announcer.js';
 import * as snd from './xvi-sound.js';
 import { sunLight } from './daylight.js';
 
@@ -224,7 +224,7 @@ function buildCareer() {
   drawCareerMap();
 }
 
-let careerMap = null;
+let careerMap = null; let worldRings = null;
 async function drawCareerMap() {
   const c = $('#career-map');
   if (!careerMap) careerMap = await fetch('data/world/career-50m.json').then((r) => r.json()).catch(() => ({ countries: {} }));
@@ -234,10 +234,13 @@ async function drawCareerMap() {
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#0f1715'; ctx.fillRect(0, 0, W, H);
   // Italy in the frame; New York in an inset at the top left.
+  // With Europe's capitals in the career, Italy takes the upper part and Europe a band below it.
+  const europe = G.levels.some((L) => L.city);
+  const HI = europe ? Math.round(H * 0.7) : H;
   const it = { lon0: 7.0, lon1: 15.2, lat0: 40.6, lat1: 46.6 };
   const kx = Math.cos(42 * Math.PI / 180);
-  const sc = Math.min(W / ((it.lon1 - it.lon0) * kx), H / (it.lat1 - it.lat0)) * 0.98;
-  const ox = (W - (it.lon1 - it.lon0) * kx * sc) / 2; const oy = (H - (it.lat1 - it.lat0) * sc) / 2;
+  const sc = Math.min(W / ((it.lon1 - it.lon0) * kx), HI / (it.lat1 - it.lat0)) * 0.98;
+  const ox = (W - (it.lon1 - it.lon0) * kx * sc) / 2; const oy = (HI - (it.lat1 - it.lat0) * sc) / 2;
   const P = (lon, lat) => [ox + (lon - it.lon0) * kx * sc, oy + (it.lat1 - lat) * sc];
   const drawLand = (proj, filter) => {
     for (const [name, rings] of Object.entries(careerMap.countries || {})) {
@@ -253,7 +256,7 @@ async function drawCareerMap() {
   };
   drawLand(P, (n) => n !== 'United States of America' && n !== 'Canada');
   // The inset: New York.
-  const iw = W * 0.34; const ih = H * 0.22; const ix = W * 0.62; const iy = H * 0.03;
+  const iw = W * 0.34; const ih = HI * 0.22 / (europe ? 0.85 : 1); const ix = W * 0.62; const iy = HI * 0.03;
   ctx.save();
   ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
   ctx.fillStyle = '#101a18'; ctx.fillRect(ix, iy, iw, ih);
@@ -266,14 +269,44 @@ async function drawCareerMap() {
   ctx.strokeStyle = '#4a5f54'; ctx.lineWidth = 2 * dpr; ctx.strokeRect(ix, iy, iw, ih);
   ctx.fillStyle = '#9fae9f'; ctx.font = `${13 * dpr}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'left';
   ctx.fillText('NEW YORK', ix + 6 * dpr, iy + ih - 6 * dpr);
+  // The band below: Europe's capitals (London, Paris, Berlin), on the 1:110m map (the shipped
+  // 1:50m one has only Italy's neighbours).
+  const ex = W * 0.02; const ew = W * 0.96; const ey = HI + 4 * dpr; const eh = H - ey - 18 * dpr;
+  const eu = { lon0: -3.2, lon1: 15.6, lat0: 47.2, lat1: 54.6 };
+  const ke = Math.cos(51 * Math.PI / 180);
+  const se = Math.min(ew / ((eu.lon1 - eu.lon0) * ke), eh / (eu.lat1 - eu.lat0));
+  const oex = ex + (ew - (eu.lon1 - eu.lon0) * ke * se) / 2;
+  const PE = (lon, lat) => [oex + (lon - eu.lon0) * ke * se, ey + (eu.lat1 - lat) * se];
+  if (europe) {
+    if (!worldRings) worldRings = await fetch('data/world/world-110m.json').then((r) => r.json()).then((j) => j.rings).catch(() => []);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(ex, ey, ew, eh); ctx.clip();
+    ctx.fillStyle = '#101a18'; ctx.fillRect(ex, ey, ew, eh);
+    ctx.fillStyle = '#26352e'; ctx.strokeStyle = '#3a4c43'; ctx.lineWidth = dpr;
+    for (const r of worldRings) {
+      let inside = false;
+      for (let i = 0; i < r.length && !inside; i += 2) if (r[i] > eu.lon0 - 8 && r[i] < eu.lon1 + 8 && r[i + 1] > eu.lat0 - 6 && r[i + 1] < eu.lat1 + 6) inside = true;
+      if (!inside) continue;
+      ctx.beginPath();
+      for (let i = 0; i < r.length; i += 2) { const [x, y] = PE(r[i], r[i + 1]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.strokeStyle = '#4a5f54'; ctx.lineWidth = 2 * dpr; ctx.strokeRect(ex, ey, ew, eh);
+    ctx.fillStyle = '#9fae9f'; ctx.font = `${13 * dpr}px "Barlow Condensed", sans-serif`; ctx.textAlign = 'right';
+    ctx.fillText(t('ui.europe').toUpperCase(), ex + ew - 6 * dpr, ey + eh - 6 * dpr);
+    ctx.textAlign = 'left';
+  }
   // The career's stations, joined in order like a line on a route map.
   const pos = (sid) => {
     const s = index.find((x) => x.id === sid);
     if (!s) return null;
+    if (s.lat > 47 && s.lon > -11 && s.lon < 20) return PE(s.lon, s.lat);
     return s.lon < 0 ? PN(s.lon, s.lat) : P(s.lon, s.lat);
   };
-  // A level along a line (the FL1) has a dot for each of its stations, with the level's number.
-  const pts = G.levels.flatMap((L, li) => (L.stations || [L.station]).map((sid) => [L, pos(sid), sid, li])).filter(([, p]) => p);
+  // A level along a line (the FL1) has a dot for each of its stations, with the level's number;
+  // a city's level (Paris, London, Berlin: its `city`) one dot, at its first station.
+  const pts = G.levels.flatMap((L, li) => (L.city ? [L.station] : L.stations || [L.station]).map((sid) => [L, pos(sid), sid, li])).filter(([, p]) => p);
 
   // Stations a few kilometres apart (Pianoro, San Ruffillo, Bologna) fan out from where they
   // are, on a leader line, so every one can be read.
@@ -304,8 +337,8 @@ async function drawCareerMap() {
     placed.push([p[0], ly]);
     ctx.fillStyle = open ? '#ece6d2' : '#7d8b7d'; ctx.textAlign = 'left'; ctx.font = `600 ${16 * dpr}px "Barlow Condensed", sans-serif`;
     const sid = pts[i][2];
-    const stars = L.days.reduce((s, d) => s + (G.days.find((x) => x.id === d)?.station === sid ? career.best[d]?.stars || 0 : 0), 0);
-    const label = `${stationName(sid)}${stars ? `  ${'★'.repeat(Math.min(stars, 9))}` : ''}`;
+    const stars = L.city ? levelStars(L) : L.days.reduce((s, d) => s + (G.days.find((x) => x.id === d)?.station === sid ? career.best[d]?.stars || 0 : 0), 0);
+    const label = `${L.city ? levelTitle(L) : stationName(sid)}${stars ? `  ${'★'.repeat(Math.min(stars, 9))}` : ''}`;
     // Left of the dot when it would run off the map's right edge (a narrow phone).
     const left = p[0] + 13 * dpr + ctx.measureText(label).width > W - 4 * dpr && p[0] - 13 * dpr - ctx.measureText(label).width > 0;
     ctx.textAlign = left ? 'right' : 'left';
@@ -358,8 +391,12 @@ async function startShift(pre, seed, saved = null) {
     crowdLevel: (ref, s) => crowdLevel(ref, s),
   });
   S = { day, station, net, st, r, sv, opts, sandbox, mode: settings.view || (wide() ? 'split' : 'panel'), paused: false, active: 'panel' };
-  S.english = (net.bundle.country || station.country || '') === 'US' || net.bundle.running === 'right';
-  S.announcer = createAnnouncer({ english: S.english });
+  // The announcer speaks the station's language: Italian, English (New York, London), French, German.
+  S.voice = announcerLang(net.bundle.country || station.country || '', net.bundle.running);
+  S.english = S.voice === 'us' || S.voice === 'gb';
+  S.announcer = createAnnouncer({ lang: S.voice });
+  // Nothing left over from the last station's announcer.
+  voiceQ.length = 0; clearTimeout(subTimer); voiceBusy = false;
   // Announce nothing about what happened before the player sat down.
   S.announcer.check(st, sv.crowd.expected(st));
   ui.origin = null; ui.dests = new Set(); ui.selected = null; seenLog = st.nlog || 0;
@@ -670,11 +707,23 @@ function setTab(tab) {
 }
 
 const catColor = (c) => CAT_COLORS[c] || '#567';
+const SHORT = { 'TGV INOUI': 'TGV', OUIGO: 'OUI', 'Intercités': 'IC', 'Intercités de nuit': 'ICN', 'S-Bahn': 'S', FlixTrain: 'FLX', Nightjet: 'NJ', Lyria: 'TGV',
+  International: 'INT', 'High Speed': 'HS', 'Airport Express': 'AX', Thameslink: 'TL', Regional: 'REG' };
 const brandShort = (b, cat) => {
   if (!b) return cat;
   if (/^(LIRR|NJ TRANSIT|Metro-North)$/.test(b)) return b === 'NJ TRANSIT' ? 'NJT' : b === 'Metro-North' ? 'MNR' : 'LIRR';
+  if (SHORT[b]) return SHORT[b];
+  // A service's own short name (ICE, TER, RE) as it is; a Transilien line by its letter.
+  if (/^[A-Z]{2,4}$/.test(b)) return b;
+  const line = /^Transilien ([A-Z])$/.exec(b);
+  if (line) return line[1];
+  if (/^Intercity /.test(b)) return 'IC';
+  if (/^Suburban/.test(b)) return 'SUB';
   return b.split(/\s+/).map((w) => w[0]).join('').toUpperCase().slice(0, 3);
 };
+// A train on the boards: its brand and number ("TGV 7104"), or its number alone when it names its
+// line already (Berlin's "RE3 0812").
+const trainLabel = (x) => (/^[A-Za-z]/.test(String(x.num)) ? String(x.num) : `${brandShort(x.brand, x.cat)} ${x.num}`);
 
 function trainStatus(tr) {
   const x = S.st.tt.find((y) => y.id === tr.tt) || {};
@@ -727,7 +776,7 @@ function boardRows(kind) {
     else if (kind === 'arr' && x.arrived !== undefined) info = t('board.arrived');
     else if (kind === 'dep' && x.arrived !== undefined) info = t('board.boarding');
     else if (m >= 5) info = t('board.late');
-    return { time: hhmm(x[key]), train: `${brandShort(x.brand, x.cat)} ${x.num}`, place: kind === 'dep' ? x.dest : x.origin, delay: m > 0 && x.state !== 'cancelled' ? `+${m}` : '', platform: x.state === 'cancelled' ? '' : String(plat), info, changed: x.platform !== undefined && x.plat?.length && String(x.platform) !== String(x.plat[0]), infoHot: x.arrived !== undefined && x.departed === undefined };
+    return { time: hhmm(x[key]), train: trainLabel(x), place: kind === 'dep' ? x.dest : x.origin, delay: m > 0 && x.state !== 'cancelled' ? `+${m}` : '', platform: x.state === 'cancelled' ? '' : String(plat), info, changed: x.platform !== undefined && x.plat?.length && String(x.platform) !== String(x.plat[0]), infoHot: x.arrived !== undefined && x.departed === undefined };
   });
 }
 
@@ -859,14 +908,16 @@ function nextAnnouncement() {
   if (!a || !S) { voiceBusy = false; return; }
   if (S.st.t - a.at > 240) { nextAnnouncement(); return; }
   voiceBusy = true;
-  const spokenLang = S.english ? 'en' : 'it';
-  const spoken = E.texts(spokenLang)(a.key, a.args);
+  // Spoken in the station's language; subtitled in the player's when it is another.
+  const textLang = S.english ? 'en' : 'it';
+  const tidy = (x) => String(x).replace(/\s{2,}/g, ' ').replace(/ ([,.])/g, '$1');
+  const spoken = tidy(a.voice ? t(a.voice, a.args) : E.texts(textLang)(a.key, a.args));
   const sub = $('#subtitle');
-  const local = settings.lang !== spokenLang ? t(a.key, a.args) : '';
+  const local = a.voice || settings.lang !== textLang ? tidy(t(a.key, a.args)) : '';
   sub.innerHTML = local ? `<span class="it">${esc(spoken)}</span>${esc(local)}` : esc(spoken);
   sub.hidden = false;
   const wait = snd.chime();
-  snd.announce(spoken, wait, spokenLang);
+  snd.announce(spoken, wait, S.voice === 'us' ? 'en' : VOICE_LANG[S.voice] && S.voice !== 'it' ? VOICE_LANG[S.voice] : 'it');
   clearTimeout(subTimer);
   const len = Math.max(5500, Math.min(12000, spoken.length * 70));
   subTimer = setTimeout(() => { sub.hidden = true; setTimeout(nextAnnouncement, 600); }, len);

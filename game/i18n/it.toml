@@ -50,6 +50,7 @@ menu = "Menù"
 resume = "Riprendi"
 end_now = "Chiudi il turno ora"
 quit = "Esci (il turno resta salvato)"
+europe = "Europa"
 
 [how]
 text = """
@@ -74,9 +75,11 @@ Stazioni e binari: © OpenStreetMap contributors, con licenza Open Database Lice
 
 Orari di New York: dati ottenuti da MTA (Long Island Rail Road, Metro-North) e da NJ TRANSIT, dai loro feed GTFS aperti; non sono garantiti esatti, completi o aggiornati, e il gioco non è approvato né autorizzato da MTA o NJ TRANSIT. Gli orari italiani sono generati dal gioco, sul modello tipico di ogni linea; i marchi dei treni italiani (Saetta Rossa, Lampo Blu...) sono di fantasia.
 
+Orario di Berlin Hauptbahnhof: gtfs.de, dai dati di DELFI e.V., con licenza CC BY 4.0. Quelli dei capolinea di Parigi: gli orari aperti di SNCF Voyageurs (TGV, Intercités, TER) e del Transilien (transport.data.gouv.fr), con licenza ODbL. I loro treni hanno i nomi che i dati danno loro (TGV INOUI, ICE, RE, S-Bahn...), in testo semplice: nessun logo, e colori generici. Gli orari di Londra sono generati dal gioco (gli orari britannici aperti richiedono un account), con descrizioni generiche dei treni.
+
 Mappe del mondo: Natural Earth (pubblico dominio). Carattere: Barlow Condensed (SIL Open Font License); il tabellone usa il carattere a punti di Binario XVI. Traguardi: openachievements.
 
-Nessun legame con RFI, Trenitalia, Italo, Trenord, Amtrak, MTA, NJ TRANSIT o altri gestori e imprese ferroviarie.
+Nessun legame con RFI, Trenitalia, Italo, Trenord, Amtrak, MTA, NJ TRANSIT, SNCF, Île-de-France Mobilités, Deutsche Bahn, S-Bahn Berlin, DELFI, Network Rail, Eurostar o altri gestori e imprese ferroviarie.
 """
 
 [rank]
@@ -85,6 +88,7 @@ dirigente = "Dirigente movimento"
 dirigente-superiore = "Dirigente movimento superiore"
 capo-impianto = "Capo impianto"
 scambio = "In trasferta a New York"
+europa = "In trasferta in Europa"
 
 [level]
 pianoro = "Quattro binari sulla Direttissima, tra Bologna e Firenze. Qui impari il banco."
@@ -95,9 +99,15 @@ bologna = "Il nodo d'Italia: la stazione di superficie e quella sotterranea dell
 centrale = "Ventiquattro binari tronchi sotto la grande tettoia: ogni treno entra, gira e riparte."
 newyork = "Uno scambio con New York: Penn Station e Grand Central, con gli orari veri dei pendolari."
 fl1 = "La FL1 a nord di Roma, sulla linea lenta per Orte: Monterotondo-Mentana, poi Fara Sabina-Montelibretti, dove metà dei treni finisce la corsa e torna a Roma."
+parigi = "Sei capolinea, una città: la Gare du Nord, la più trafficata d'Europa, la Gare de l'Est, la Gare de Lyon, Austerlitz, Montparnasse e Saint-Lazare, con gli orari veri della SNCF e del Transilien. In Francia si circola a sinistra, come in Italia."
+londra = "I grandi capolinea di Londra: King's Cross, St Pancras, Euston, Paddington, Waterloo, Liverpool Street e Victoria. Orari generati sul modello dei servizi, si circola a sinistra."
+berlino = "Berlin Hauptbahnhof: due stazioni che si incrociano, la Stadtbahn in alto da est a ovest, con la S-Bahn, e la galleria nord-sud sotto. Orari veri (gtfs.de, DELFI); in Germania si circola a destra."
 
 [level_name]
 fl1 = "Linea FL1"
+parigi = "Parigi"
+londra = "Londra"
+berlino = "Berlino"
 
 [day.pianoro-mattina]
 name = "Pianoro, primo turno"
@@ -453,3 +463,98 @@ us_platform_arr = "Cambio di binario: il treno da {origin} arriverà al binario 
 level = "Livello {layer} · sotterraneo"
 announcer_off = "Annunci spenti"
 announcer_on = "Annunci accesi"
+gb_approach = "In arrivo al binario {platform} il treno delle {time} per {dest}. Allontanarsi dal bordo del marciapiede."
+gb_approach_end = "In arrivo al binario {platform} il treno da {origin}. Il treno termina la corsa."
+gb_departure = "Il treno delle {time} per {dest} è pronto a partire dal binario {platform}. Allontanarsi dalle porte."
+gb_delay = "Ci scusiamo: il treno delle {time} per {dest} viaggia con circa {delay} minuti di ritardo."
+gb_platform = "Cambio di binario: il treno delle {time} per {dest} partirà dal binario {platform} anziché dal {old_platform}."
+gb_platform_arr = "Cambio di binario: il treno da {origin} arriverà al binario {platform} anziché al {old_platform}."
+fr_approach = "Il treno {train} {number} delle {clock} per {dest} è in arrivo al binario {platform}. Allontanarsi dal bordo del marciapiede."
+fr_approach_end = "Il treno {train} {number} proveniente da {origin} è in arrivo al binario {platform}. Il treno termina la corsa."
+fr_departure = "Il treno {train} {number} delle {clock} per {dest} è in partenza dal binario {platform}. Attenzione alla chiusura delle porte."
+fr_delay = "Il treno {train} {number} delle {clock} per {dest} viaggia con circa {delay} minuti di ritardo. Ci scusiamo per il disagio."
+fr_platform = "Cambio di binario: il treno {train} {number} delle {clock} per {dest} partirà dal binario {platform} anziché dal {old_platform}."
+fr_platform_arr = "Cambio di binario: il treno {train} {number} da {origin} arriverà al binario {platform} anziché al {old_platform}."
+de_approach = "Binario {platform}: in arrivo il {train} {number} per {dest}, partenza alle {clock}. Attenzione al treno in arrivo."
+de_approach_end = "Binario {platform}: in arrivo il {train} {number} da {origin}. Il treno termina qui: non salire."
+de_departure = "Binario {platform}: il {train} {number} per {dest}, partenza alle {clock}. Salire e chiudere le porte."
+de_delay = "Il {train} {number} per {dest}, partenza alle {clock}, oggi viaggia con circa {delay} minuti di ritardo. Ci scusiamo."
+de_platform = "Cambio di binario: il {train} {number} per {dest}, partenza alle {clock}, oggi parte dal binario {platform} anziché dal {old_platform}."
+de_platform_arr = "Cambio di binario: il {train} {number} da {origin} oggi arriva al binario {platform} anziché al {old_platform}."
+
+# The announcers who do not speak the player's language: their own words, spoken (the same in
+# both files); the subtitles are announce.fr_* and announce.de_*. Paris in the SNCF's manner,
+# Berlin in Deutsche Bahn's, plain text.
+[voice]
+fr_approach = "Le train {train} numéro {number}, de {time}, à destination de {dest}, va entrer en gare voie {platform}. Éloignez-vous de la bordure du quai, s'il vous plaît."
+fr_approach_end = "Le train {train} numéro {number}, en provenance de {origin}, va entrer en gare voie {platform}. Ce train est terminus. Éloignez-vous de la bordure du quai, s'il vous plaît."
+fr_departure = "Le train {train} numéro {number}, de {time}, à destination de {dest}, va partir voie {platform}. Attention à la fermeture des portes. Attention au départ."
+fr_delay = "Le train {train} numéro {number}, de {time}, à destination de {dest}, est annoncé avec un retard d'environ {delay} minutes. Nous vous prions de nous excuser pour la gêne occasionnée."
+fr_platform = "Changement de voie. Le train {train} numéro {number}, de {time}, à destination de {dest}, partira voie {platform}, et non voie {old_platform}."
+fr_platform_arr = "Changement de voie. Le train {train} numéro {number}, en provenance de {origin}, arrivera voie {platform}, et non voie {old_platform}."
+de_approach = "Gleis {platform}, Einfahrt {train} {number} nach {dest}, Abfahrt {time}. Bitte Vorsicht bei der Einfahrt."
+de_approach_end = "Gleis {platform}, Einfahrt {train} {number} aus {origin}. Dieser Zug endet hier. Bitte nicht einsteigen."
+de_departure = "Gleis {platform}, {train} {number} nach {dest}, Abfahrt {time}. Bitte einsteigen und Türen schließen. Vorsicht bei der Abfahrt."
+de_delay = "Information zu {train} {number} nach {dest}, Abfahrt {time}: heute etwa {delay} Minuten später. Wir bitten um Entschuldigung."
+de_platform = "Gleiswechsel: {train} {number} nach {dest}, Abfahrt {time}, fährt heute von Gleis {platform}, nicht von Gleis {old_platform}."
+de_platform_arr = "Gleiswechsel: {train} {number} aus {origin} fährt heute auf Gleis {platform} ein, nicht auf Gleis {old_platform}."
+
+[day.lyon-mattina]
+name = "Gare de Lyon, mattino"
+brief = """
+Le otto alla Gare de Lyon di Parigi: i TGV INOUI e OUIGO per Lione, Marsiglia e le Alpi e i Lyria per la Svizzera arrivano dalla linea ad alta velocità sui binari della Hall 1, segnati con le lettere dalla A alla N, e su quelli numerati della Hall 2; i Transilien R vanno a Melun e Montereau. L'orario è quello vero della SNCF (dati aperti, mercoledì 16 dicembre 2026).
+
+In Francia si circola a sinistra. La RER, sotto la stazione, è un'altra ferrovia: non è tua.
+"""
+
+[day.saint-lazare-punta]
+name = "Saint-Lazare, ora di punta"
+brief = """
+La stazione dei pendolari di Parigi: Transilien L e J ogni paio di minuti su una ventina di binari tronchi, da cinque gruppi di linee, e i TER dalla Normandia. Ogni gruppo ha i suoi binari fino in stazione: dai a ogni treno un binario che il suo gruppo raggiunge, e liberalo presto, perché il treno riparte come un altro. Orario vero (SNCF, Transilien).
+"""
+
+[day.nord-sera]
+name = "Gare du Nord, sera"
+brief = """
+La stazione più trafficata d'Europa all'ora di punta della sera: i TGV da Lille e dalla LGV Nord sui binari a ovest, i TER da Amiens e da Creil, i Transilien H e K sui binari 30-36 a est. I treni Eurostar non sono nell'orario aperto: i loro binari 3-6 sono più tranquilli del vero. La RER B e D, di sotto, non sono tue. Orario vero (SNCF, Transilien).
+"""
+
+[day.nord-sciopero]
+name = "Gare du Nord, sciopero"
+brief = """
+Giornata di sciopero: molti Transilien e TER oggi non circolano, e quelli che restano sono pieni. I TGV viaggiano. L'orario è quello vero; le soppressioni le decide il gioco.
+"""
+
+[day.berlin-mattina]
+name = "Berlin Hauptbahnhof, mattino"
+brief = """
+Due stazioni che si incrociano. In alto, sul viadotto della Stadtbahn da est a ovest, i binari 11-14 per i treni a lunga percorrenza e regionali e i 15-16 per la S-Bahn; sotto, nella galleria nord-sud, i binari 1-8, in una fascia a parte sul banco. ICE, RE e RB, il FEX per l'aeroporto, le S5 e S7. In Germania si circola a destra.
+
+Orario vero (gtfs.de, dati DELFI). La S3 e la S9 qui non ci sono: i lunghi blocchi del banco non reggerebbero una S-Bahn ogni due minuti.
+"""
+
+[day.berlin-sciopero]
+name = "Berlin Hauptbahnhof, sciopero"
+brief = """
+Sciopero dei macchinisti: molti treni regionali e della S-Bahn oggi non circolano. I treni a lunga percorrenza che restano sono pieni.
+"""
+
+[day.kings-cross-guasto]
+name = "King's Cross, guasto a un deviatoio"
+brief = """
+Sera a King's Cross, sotto le due grandi volte: i treni intercity della East Coast per York, Leeds, Newcastle ed Edimburgo dai binari 0-8, i regionali per Peterborough, Cambridge e King's Lynn. Dopo venti minuti un deviatoio della radice si guasta: manda il tecnico o trova un'altra strada.
+
+Orario generato dal gioco sul modello dei servizi (gli orari britannici aperti richiedono un account); i treni hanno descrizioni generiche, non i nomi delle imprese. Si circola a sinistra.
+"""
+
+[day.waterloo-punta]
+name = "Waterloo, ora di punta"
+brief = """
+La stazione più trafficata della Gran Bretagna, la mattina: suburbani ogni pochi minuti dalle linee di Windsor e dalle linee principali, regionali per Guildford e Reading, intercity per Southampton e Portsmouth sui binari lunghi. Ventiquattro binari tronchi: ogni treno entra, si svuota e riparte. Orario generato.
+"""
+
+[day.paddington-nebbia]
+name = "Paddington, nebbia"
+brief = """
+Alba nebbiosa sotto la triplice volta di Paddington: gli intercity per Bristol, Cardiff e Oxford, il treno espresso per Heathrow ogni quarto d'ora, i regionali per Reading. I treni arrivano piano e già in ritardo. Orario generato.
+"""

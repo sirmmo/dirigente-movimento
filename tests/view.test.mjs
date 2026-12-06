@@ -73,6 +73,14 @@ test('the panels are tidy: no lines drawn over each other, few crossings', () =>
     assert.equal(q.overlaps, 0, `${id}: ${q.overlaps} overlaps`);
     if (before[id]) assert.ok(q.crossings < before[id] / 5, `${id}: ${q.crossings} crossings`);
   }
+  // Europe's capitals: none drawn over another; at St Pancras three stubs of a metre or two at
+  // High Speed 1's signals touch end to end (nothing to see on the panel).
+  const index = JSON.parse(readFileSync(join(ROOT, 'stations/index.json'), 'utf8'));
+  for (const id of index.map((x) => x.id).filter((x) => /^(paris|london|berlin)-/.test(x))) {
+    const q = overlaps(bundle(id));
+    assert.ok(q.overlaps <= (id === 'london-st-pancras' ? 3 : 0), `${id}: ${q.overlaps} overlaps`);
+    assert.ok(q.crossings <= 60, `${id}: ${q.crossings} crossings`);
+  }
 });
 
 test('trains of their real types, exactly as long as the simulation\'s, in their liveries', async () => {

@@ -24,7 +24,9 @@ for (const s of index) {
     assert.match(b.osm.attribution, /OpenStreetMap contributors/);
     const net = makeNetwork(b, { approach: 1500 });
     assert.ok(net.platforms.length >= 1);
-    assert.ok(net.lines.length >= 2 || s.id === 'casalecchio');
+    // Two lines at least; or one, at a terminus whose every platform ends at a buffer (Euston).
+    const terminus = b.platforms.every((p) => p.ends.some((v) => b.vertices.find((x) => x.id === v)?.buffer));
+    assert.ok(net.lines.length >= 2 || s.id === 'casalecchio' || (terminus && net.lines.length === 1), `${s.id}: ${net.lines.length} lines`);
     assert.ok(net.routes.length >= 4);
     // Every line leads somewhere: a platform, or straight through.
     for (const L of net.lines) assert.ok(net.reach.toPlatforms.get(L.id).size + net.reach.through.get(L.id).size > 0 || L.dest === 'Loop tracks', `${s.id} ${L.id}`);

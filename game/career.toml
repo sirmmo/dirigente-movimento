@@ -206,3 +206,103 @@ station = "grand-central"
 start = "19:00"
 hours = 1
 stars = [-800, -545, -338]
+
+# Europe's capitals, after New York: Paris, London, Berlin, each a level with its stations (one dot
+# on the career map, in the Europe inset: `city`). Paris and Berlin on their real timetables
+# (open GTFS), London on generated ones. Every station is in the sandbox too. Stars from the bot
+# as for the others (tools/simulate.mjs, 5 runs): three at its mean. At Berlin Hauptbahnhof and
+# Saint-Lazare the bot is weak (it keeps trains to their timetabled platforms a quarter of an hour
+# before trying another, and Berlin's S-Bahn and two levels keep it busy), so their thresholds are
+# as low as its scores: a player who uses the free platforms earns them easily.
+[[level]]
+id = "parigi"
+rank = "europa"
+city = "Paris"
+station = "paris-nord"
+stations = ["paris-nord", "paris-est", "paris-lyon", "paris-austerlitz", "paris-montparnasse", "paris-saint-lazare"]
+days = ["lyon-mattina", "saint-lazare-punta", "nord-sera", "nord-sciopero"]
+unlock = 3
+
+[[day]]
+id = "lyon-mattina"
+station = "paris-lyon"
+start = "08:00"
+hours = 1
+stars = [-40, 10, 40]
+
+[[day]]
+id = "saint-lazare-punta"
+station = "paris-saint-lazare"
+start = "08:00"
+hours = 1
+stars = [-314, -210, -131]
+
+[[day]]
+id = "nord-sera"
+station = "paris-nord"
+start = "17:30"
+hours = 1
+stars = [-96, -46, -16]
+
+[[day]]
+id = "nord-sciopero"
+station = "paris-nord"
+start = "07:30"
+hours = 1
+flags = { strike = 1 }
+stars = [-154, -102, -64]
+
+[[level]]
+id = "londra"
+rank = "europa"
+city = "London"
+station = "london-waterloo"
+stations = ["london-kings-cross", "london-st-pancras", "london-euston", "london-paddington", "london-waterloo", "london-liverpool-street", "london-victoria"]
+days = ["kings-cross-guasto", "waterloo-punta", "paddington-nebbia"]
+unlock = 4
+
+[[level]]
+id = "berlino"
+rank = "europa"
+city = "Berlin"
+station = "berlin-hbf"
+days = ["berlin-mattina", "berlin-sciopero"]
+unlock = 3
+
+[[day]]
+id = "waterloo-punta"
+station = "london-waterloo"
+start = "08:00"
+hours = 1
+stars = [-101, -51, -21]
+
+[[day]]
+id = "kings-cross-guasto"
+station = "london-kings-cross"
+start = "17:00"
+hours = 1
+flags = { points_at = 1 }
+stars = [-40, 10, 40]
+
+[[day]]
+id = "paddington-nebbia"
+station = "london-paddington"
+start = "07:00"
+hours = 1
+flags = { fog = 1 }
+stars = [-115, -65, -35]
+
+[[day]]
+id = "berlin-mattina"
+station = "berlin-hbf"
+start = "08:00"
+hours = 1
+stars = [-1260, -840, -525]
+
+[[day]]
+id = "berlin-sciopero"
+station = "berlin-hbf"
+start = "16:00"
+hours = 1
+flags = { strike = 1 }
+stars = [-1253, -835, -522]
