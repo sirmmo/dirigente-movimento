@@ -300,3 +300,399 @@ dest = "Orte"
 [[station.line]]
 match = { bearing = [0, 40] }
 dest = "Orte"
+
+# Europe's capitals. Their own languages for the names; left-hand running in France and Great
+# Britain, right-hand in Germany. Only the mainline station's tracks are in each area (and, at
+# Berlin, the S-Bahn on the Stadtbahn viaduct, which shares the upper level): the RER, the
+# Underground, the U-Bahn and the S-Bahn tunnels are left out (DATA.md says why, station by station).
+[[station]]
+id = "berlin-hbf"
+osm = "berlin-hbf"
+name = "Berlin Hauptbahnhof"
+city = "Berlin"
+country = "DE"
+running = "right"
+lat = 52.5251
+lon = 13.3694
+radius = 2300
+reach = 700
+platform_radius = 450
+# Two levels: the Stadtbahn on its viaduct, east to west (platforms 11-14, and the S-Bahn's 15-16,
+# mapped as light rail in OSM and taken in for them), and the north-south main line in its tunnel
+# below (platforms 1-8, a band of their own). The S-Bahn's new tunnel (the S21, platform 22, deeper
+# still) and the U-Bahn are left out.
+light_rail = true
+drop = [{ railway = "light_rail", tunnel = "yes" }, { railway = "platform_edge", ref = "22" }, { railway = "platform", ref = "22" }]
+[[station.line]]
+match = { light = true, bearing = [60, 160] }
+dest = "S-Bahn: Friedrichstraße"
+[[station.line]]
+match = { light = true, bearing = [200, 300] }
+dest = "S-Bahn: Bellevue / Zoo"
+[[station.line]]
+match = { bearing = [60, 160] }
+dest = "Ostbahnhof (Stadtbahn)"
+[[station.line]]
+match = { bearing = [200, 300] }
+dest = "Spandau / Zoo (Stadtbahn)"
+[[station.line]]
+match = { bearing = [300, 360] }
+dest = "Gesundbrunnen / Nordring"
+[[station.line]]
+match = { bearing = [140, 200] }
+dest = "Südkreuz"
+
+[[station]]
+id = "paris-nord"
+osm = "paris-nord"
+name = "Paris Gare du Nord"
+city = "Paris"
+country = "FR"
+lat = 48.8825
+lon = 2.3557
+radius = 2500
+reach = 700
+platform_radius = 600
+# The RER B and D's underground station (voies 41-44) and their tunnels are left out; so are
+# the platforms OSM draws a level below the hall (an old cadastre outline over voies 5-8).
+drop = [{ tunnel = "yes", layer = "~^-[3-9]" }, { railway = "platform", name = "~^Voies 4[1-4]" }, { railway = "platform", layer = "-1" }]
+# Gare de l'Est, 300 m east, is joined to this throat: its platform tracks are left out.
+drop_near = [[48.8778, 2.3604, 130], [48.8793, 2.3607, 130], [48.8807, 2.3610, 120]]
+track_dir = { out = "^D", in = "^R" }
+# The throat's tracks by their own refs in OSM (D… outbound, R… inbound), read as the game reads
+# them: the main pairs to Lille and the LGV, to Creil and Amiens, to Saint-Denis and Ermont, to
+# Aulnay and the K line, and the links to Le Landy's depot.
+[[station.line]]
+match = { track = "^(DCO|RCO)$" }
+dest = "Lille (LGV Nord)"
+[[station.line]]
+match = { track = "^(DCE|RCE)$" }
+dest = "Creil / Amiens"
+[[station.line]]
+match = { track = "^(DV|RV|DM|RM)$" }
+dest = "Saint-Denis / Ermont"
+[[station.line]]
+match = { track = "^(DA|RA)$" }
+dest = "Aulnay / Crépy"
+[[station.line]]
+match = { track = "^(DLO|VRD|VRC|LC1|LC2|VMO|J0010A)$" }
+dest = "Le Landy (dépôt)"
+[[station.line]]
+match = { compass = "N" }
+dest = "Le Landy (dépôt)"
+
+[[station]]
+id = "paris-est"
+osm = "paris-est"
+name = "Paris Gare de l'Est"
+city = "Paris"
+country = "FR"
+lat = 48.8790
+lon = 2.3600
+radius = 2500
+reach = 700
+platform_radius = 450
+# Voie 1 and its kin leave Paris, voie 2 comes in (and D… and R…, as at the Nord).
+track_dir = { out = "^(D|1)", in = "^(R|2)" }
+platform_refs = "^\\d+$"
+[[station.line]]
+match = { track = "^(1bis|2bis|2ter|J0011D|J0011E)$" }
+dest = "Strasbourg / LGV Est"
+[[station.line]]
+match = { track = "^(1|2)$" }
+dest = "Troyes / Mulhouse"
+[[station.line]]
+match = { track = "^(K|L|M|1V|2V)$" }
+dest = "Faisceau de l'Ourcq (garage)"
+
+[[station]]
+id = "paris-lyon"
+osm = "paris-lyon"
+name = "Paris Gare de Lyon"
+city = "Paris"
+country = "FR"
+lat = 48.8428
+lon = 2.3765
+radius = 2500
+reach = 700
+platform_radius = 500
+track_dir = { out = "^(D|1)", in = "^(R|2)" }
+# The RER A and D's underground station (voies 1-4 below the halls) and their tunnels are left out.
+# (and the Paris-Bercy links, another station). Voies M and N run a level down under the hall's
+# deck: they are the ground's here.
+ground_layers = [-1]
+drop = [{ tunnel = "yes", layer = "~^-" }, { name = "~Gare du Nord à Gare de Lyon" }, { "railway:track_ref" = ["1MS", "2MS", "J0005A", "1S", "2S"] }, { railway = "platform", layer = "~^-[2-9]" }, { public_transport = "platform", layer = "~^-[2-9]" }]
+[[station.line]]
+match = { track = "^(1|2|1BIS|2bis|1TER|2QUAT|J0010A)$" }
+dest = "Dijon / LGV Sud-Est"
+[[station.line]]
+match = { track = "^(1M|2M)$" }
+dest = "Melun / Montereau"
+[[station.line]]
+match = { track = "^(1S|2S)$" }
+dest = "Paris-Bercy"
+[[station.line]]
+match = { track = "^(BLAVE|CLAVE)$" }
+dest = "Charolais (garage)"
+
+[[station]]
+id = "paris-austerlitz"
+osm = "paris-austerlitz"
+name = "Paris Austerlitz"
+city = "Paris"
+country = "FR"
+lat = 48.8410
+lon = 2.3675
+radius = 2300
+reach = 700
+platform_radius = 450
+track_dir = { out = "^(D|1)", in = "^(R|2)" }
+# The mainline's voies 1-7 lie under the new slab (layer -1 in OSM): they are the ground's here.
+# The RER C (its line from the Quai d'Orsay, its quais A and B a level further down) and the deep
+# tunnels towards Gare de Lyon are left out.
+ground_layers = [-1]
+drop = [{ name = "~Quai-d'Orsay" }, { name = ["Quai A", "Quai B"] }, { railway = "platform_edge", level = "-1" }, { tunnel = "yes", layer = "~^-[2-9]" }, { railway = "platform", layer = "~^-[2-9]" }]
+platform_refs = "^\\d+$"
+[[station.line]]
+match = { bearing = [100, 200] }
+dest = "Juvisy / Orléans / Bordeaux"
+[[station.line]]
+match = { bearing = [280, 360] }
+dest = "Masséna (raccordement)"
+
+[[station]]
+id = "paris-montparnasse"
+osm = "paris-montparnasse"
+name = "Paris Montparnasse"
+city = "Paris"
+country = "FR"
+lat = 48.8392
+lon = 2.3175
+radius = 2500
+reach = 700
+platform_radius = 450
+track_dir = { out = "^(D|1)", in = "^(R|2)" }
+# The platforms lie under the Jardin Atlantique's deck, mapped a level down (and voie 2 a level
+# up): all are the ground's here.
+ground_layers = [-1, 1]
+platform_refs = "^\\d+$"
+[[station.line]]
+match = { name = "Monts" }
+dest = "LGV Atlantique (Massy, Le Mans, Tours)"
+[[station.line]]
+match = { name = "Brest" }
+dest = "Versailles / Rambouillet / Chartres"
+[[station.line]]
+match = { name = "Chartres" }
+dest = "Versailles / Rambouillet / Chartres"
+
+[[station]]
+id = "paris-saint-lazare"
+osm = "paris-saint-lazare"
+name = "Paris Saint-Lazare"
+aliases = ["Gare Saint-Lazare"]
+city = "Paris"
+country = "FR"
+lat = 48.8782
+lon = 2.3228
+radius = 2500
+reach = 700
+platform_radius = 450
+track_dir = { out = "^(D|1)", in = "^(R|2)" }
+platform_refs = "^\\d+$"
+# The groups of lines, as Saint-Lazare counts them (OSM numbers the tracks 1gr2, 2gr3...).
+[[station.line]]
+match = { track = "gr2$" }
+dest = "Versailles RD / Saint-Nom (groupe II)"
+[[station.line]]
+match = { track = "gr3$" }
+dest = "Saint-Germain / Nanterre (groupe III)"
+[[station.line]]
+match = { track = "gr4$" }
+dest = "Argenteuil / Ermont (groupe IV)"
+[[station.line]]
+match = { track = "gr5$" }
+dest = "Rouen / Le Havre / Caen (groupe V)"
+[[station.line]]
+match = { track = "^(1|2)$" }
+dest = "Mantes par Conflans (groupe VI)"
+[[station.line]]
+match = { track = "^U$" }
+dest = "Batignolles (atelier)"
+
+# London's main termini: left-hand running, platforms numbered (the tracks' refs name lines there:
+# track_refs = false). The Underground (railway=subway) is never in an area; the Elizabeth line's
+# deep platforms are another railway's. St Pancras's Thameslink platforms A and B, below the
+# station, are the mainline's: a band of their own (DATA.md).
+[[station]]
+id = "london-kings-cross"
+osm = "london-kings-cross"
+name = "London King's Cross"
+city = "London"
+country = "GB"
+track_refs = false
+lat = 51.5322
+lon = -0.1237
+radius = 2000
+reach = 700
+platform_radius = 300
+[[station.line]]
+match = { name = "Relief" }
+dest = "Hertford / Cambridge (slow lines)"
+[[station.line]]
+match = { name = "East Coast Main Line" }
+dest = "Peterborough / York (fast lines)"
+[[station.line]]
+match = { compass = "N" }
+dest = "Peterborough / York (fast lines)"
+
+[[station]]
+id = "london-st-pancras"
+osm = "london-st-pancras"
+name = "London St Pancras International"
+aliases = ["St Pancras Station", "St Pancras International Station", "St Pancras Low Level station"]
+city = "London"
+country = "GB"
+track_refs = false
+same_layer = true
+lat = 51.5318
+lon = -0.1267
+radius = 2000
+reach = 700
+platform_radius = 300
+[[station.line]]
+match = { name = "ECML-Thameslink" }
+dest = "Canal Tunnels (Great Northern)"
+[[station.line]]
+match = { name = "Channel Tunnel Rail Link", bearing = [30, 100] }
+dest = "High Speed 1 (Stratford, Kent, Channel Tunnel)"
+[[station.line]]
+match = { name = "Channel Tunnel Rail Link" }
+dest = "North London Line (freight)"
+[[station.line]]
+match = { name = "Thameslink", bearing = [300, 360] }
+dest = "Thameslink north (Bedford)"
+[[station.line]]
+match = { name = "Thameslink", bearing = [100, 200] }
+dest = "Thameslink south (Farringdon)"
+[[station.line]]
+match = { name = "Midland" }
+dest = "Midland Main Line (Leicester, Sheffield)"
+
+[[station]]
+id = "london-euston"
+osm = "london-euston"
+name = "London Euston"
+city = "London"
+country = "GB"
+track_refs = false
+platform_refs = "^\\d+$"
+lat = 51.5293
+lon = -0.1352
+radius = 2000
+reach = 700
+platform_radius = 350
+[[station.line]]
+match = { bearing = [270, 360] }
+dest = "Watford / Milton Keynes (West Coast Main Line)"
+
+[[station]]
+id = "london-paddington"
+osm = "london-paddington"
+name = "London Paddington"
+aliases = ["Paddington (National Rail)", "Paddington Station"]
+city = "London"
+country = "GB"
+track_refs = false
+platform_refs = "^\\d+$"
+lat = 51.5170
+lon = -0.1785
+radius = 2000
+reach = 700
+platform_radius = 350
+# The platforms are mapped a level apart, every other one: they are all the ground's.
+ground_layers = [-1]
+[[station.line]]
+match = { track = "^Line [12]$" }
+dest = "Relief lines (Heathrow, Reading)"
+[[station.line]]
+match = { track = "^Line [3-6]$" }
+dest = "Main lines (Reading, Bristol, Cardiff)"
+[[station.line]]
+match = { compass = "W" }
+dest = "Main lines (Reading, Bristol, Cardiff)"
+
+[[station]]
+id = "london-waterloo"
+osm = "london-waterloo"
+name = "London Waterloo"
+aliases = ["Waterloo"]
+city = "London"
+country = "GB"
+track_refs = false
+platform_refs = "^\\d+$"
+lat = 51.5030
+lon = -0.1137
+radius = 2000
+reach = 700
+platform_radius = 350
+# The platforms are on the viaduct (layer 1 in OSM): the ground's here.
+ground_layers = [1]
+[[station.line]]
+match = { name = "Reading" }
+dest = "Windsor lines (Clapham Junction, Reading)"
+[[station.line]]
+match = { name = "South West Main Line" }
+dest = "Main lines (Woking, Southampton, Guildford)"
+
+[[station]]
+id = "london-liverpool-street"
+osm = "london-liverpool-street"
+name = "London Liverpool Street"
+city = "London"
+country = "GB"
+track_refs = false
+platform_refs = "^\\d+$"
+# The station lies below the streets (layer -1 in OSM): the ground's here. The Elizabeth line's
+# deep tunnels and platforms are another railway's.
+ground_layers = [-1]
+drop = [{ tunnel = "yes", layer = "~^-[2-9]" }, { railway = "platform", layer = "~^-[2-9]" }, { public_transport = "platform", layer = "~^-[2-9]" }]
+lat = 51.5190
+lon = -0.0815
+radius = 2000
+reach = 700
+platform_radius = 350
+[[station.line]]
+match = { track = "Main$" }
+dest = "Main lines (Colchester, Norwich)"
+[[station.line]]
+match = { track = "Electric$" }
+dest = "Electric lines (Shenfield, Southend)"
+[[station.line]]
+match = { track = "Suburban$" }
+dest = "Suburban lines (Lea Valley, Cambridge, Stansted)"
+[[station.line]]
+match = { compass = "E" }
+dest = "Electric lines (Shenfield, Southend)"
+
+[[station]]
+id = "london-victoria"
+osm = "london-victoria"
+name = "London Victoria"
+city = "London"
+country = "GB"
+track_refs = false
+platform_refs = "^\\d+$"
+lat = 51.4945
+lon = -0.1445
+radius = 2000
+reach = 700
+platform_radius = 350
+# The Brighton side's platforms 10-19 are mapped a level down: the ground's here.
+ground_layers = [-1]
+[[station.line]]
+match = { name = "Brighton" }
+dest = "Brighton side (Clapham Junction, Gatwick, Brighton)"
+[[station.line]]
+match = { name = "Chatham" }
+dest = "Chatham side (Bromley, Kent)"
