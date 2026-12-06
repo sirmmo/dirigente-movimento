@@ -28,7 +28,7 @@ for (const s of value.station) {
   if (!existsSync(cache)) {
     if (!fetchMissing) { console.error(`${s.id}: no ${cache} (run with --fetch)`); continue; }
     console.log(`${s.id}: asking Overpass...`);
-    const json = await overpass(stationQuery(s.lat, s.lon, s.radius), { retries: 6, wait: 8000, onRetry: (i, w) => console.log(`  busy, again in ${w / 1000} s`) });
+    const json = await overpass(stationQuery(s.lat, s.lon, s.radius, { lightRail: !!s.light_rail }), { retries: 6, wait: 8000, onRetry: (i, w) => console.log(`  busy, again in ${w / 1000} s`) });
     writeFileSync(cache, JSON.stringify(json));
     await new Promise((r) => setTimeout(r, 5000));
   }
@@ -42,7 +42,7 @@ for (const s of value.station) {
   }
   const around = existsSync(aroundCache) ? JSON.parse(readFileSync(aroundCache, 'utf8')) : null;
   if (!around) console.error(`${s.id}: no ${aroundCache}, the station view will have no buildings (run with --fetch)`);
-  const spec = { ...s, platformRadius: s.platform_radius ?? 450, lines: (s.line || []).map((l) => ({ ...l })) };
+  const spec = { ...s, platformRadius: s.platform_radius ?? 450, lightRail: !!s.light_rail, dropNear: s.drop_near, trackDir: s.track_dir, platformRefs: s.platform_refs, groundLayers: s.ground_layers, aliases: s.aliases, trackRefs: s.track_refs, sameLayer: s.same_layer, lines: (s.line || []).map((l) => ({ ...l })) };
   const b = buildStation(json, spec, { around });
   writeFileSync(`${root}stations/${s.id}.json`, JSON.stringify(b));
   const q = b.quality;
