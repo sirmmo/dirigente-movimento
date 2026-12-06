@@ -1,0 +1,182 @@
+# London Liverpool Street: the Great Eastern's terminus, below the streets of the City. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Main lines (Colchester, Norwich), L2 Electric lines (Shenfield, Southend), L3 Suburban lines (Lea Valley, Cambridge, Stansted).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "ge-nw-in"
+cat = "IC"
+brand = "Intercity Anglia"
+from = "L1"
+every = 30
+offset = 0
+dwell = 4
+len = 160
+platforms = ["11", "12", "13", "14"]
+origin = "Norwich"
+dest = "London Liverpool Street"
+numbers = [6001, 6999, 2]
+turn = "ge-nw-out"
+turn_min = 20
+
+[[service]]
+id = "ge-nw-out"
+cat = "IC"
+brand = "Intercity Anglia"
+to = "L1"
+every = 30
+offset = 20
+len = 160
+platforms = ["11", "12", "13", "14"]
+origin = "London Liverpool Street"
+dest = "Norwich"
+numbers = [6002, 7000, 2]
+
+[[service]]
+id = "ge-cl-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 30
+offset = 15
+dwell = 4
+len = 160
+platforms = ["5", "6", "11", "12", "13", "14"]
+origin = "Clacton-on-Sea"
+dest = "London Liverpool Street"
+numbers = [6201, 7199, 2]
+turn = "ge-cl-out"
+turn_min = 16
+
+[[service]]
+id = "ge-cl-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 30
+offset = 1
+len = 160
+platforms = ["5", "6", "11", "12", "13", "14"]
+origin = "London Liverpool Street"
+dest = "Clacton-on-Sea"
+numbers = [6202, 7200, 2]
+
+[[service]]
+id = "ge-sv-in"
+cat = "REG"
+brand = "Regional"
+from = "L2"
+every = 20
+offset = 8
+dwell = 4
+len = 160
+platforms = ["15", "16", "17"]
+origin = "Southend Victoria"
+dest = "London Liverpool Street"
+numbers = [6401, 7399, 2]
+turn = "ge-sv-out"
+turn_min = 14
+
+[[service]]
+id = "ge-sv-out"
+cat = "REG"
+brand = "Regional"
+to = "L2"
+every = 20
+offset = 2
+len = 160
+platforms = ["15", "16", "17"]
+origin = "London Liverpool Street"
+dest = "Southend Victoria"
+numbers = [6402, 7400, 2]
+
+[[service]]
+id = "wa-ss-in"
+cat = "SUB"
+brand = "Airport Express"
+from = "L3"
+every = 15
+offset = 6
+dwell = 4
+len = 160
+platforms = ["7", "8", "9", "10"]
+origin = "Stansted Airport"
+dest = "London Liverpool Street"
+numbers = [6601, 7599, 2]
+turn = "wa-ss-out"
+turn_min = 12
+
+[[service]]
+id = "wa-ss-out"
+cat = "SUB"
+brand = "Airport Express"
+to = "L3"
+every = 15
+offset = 3
+len = 160
+platforms = ["7", "8", "9", "10"]
+origin = "London Liverpool Street"
+dest = "Stansted Airport"
+numbers = [6602, 7600, 2]
+
+[[service]]
+id = "wa-cb-in"
+cat = "REG"
+brand = "Regional"
+from = "L3"
+every = 30
+offset = 21
+dwell = 4
+len = 160
+platforms = ["7", "8", "9", "10"]
+origin = "Cambridge"
+dest = "London Liverpool Street"
+numbers = [6801, 7799, 2]
+turn = "wa-cb-out"
+turn_min = 14
+
+[[service]]
+id = "wa-cb-out"
+cat = "REG"
+brand = "Regional"
+to = "L3"
+every = 30
+offset = 5
+len = 160
+platforms = ["7", "8", "9", "10"]
+origin = "London Liverpool Street"
+dest = "Cambridge"
+numbers = [6802, 7800, 2]
+
+[[service]]
+id = "lv-ch-in"
+cat = "SUB"
+brand = "Suburban North"
+from = "L3"
+every = 10
+offset = 2
+dwell = 4
+len = 150
+platforms = ["1", "2", "3", "4"]
+origin = "Chingford"
+dest = "London Liverpool Street"
+numbers = [7001, 7999, 2]
+turn = "lv-ch-out"
+turn_min = 10
+
+[[service]]
+id = "lv-ch-out"
+cat = "SUB"
+brand = "Suburban North"
+to = "L3"
+every = 10
+offset = 2
+len = 150
+platforms = ["1", "2", "3", "4"]
+origin = "London Liverpool Street"
+dest = "Chingford"
+numbers = [7002, 8000, 2]

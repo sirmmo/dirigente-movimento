@@ -1,0 +1,182 @@
+# London King's Cross: the East Coast main line's terminus, under its two great arched sheds. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Peterborough / York (fast lines), L2 Hertford / Cambridge (slow lines).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "ec-ed-in"
+cat = "IC"
+brand = "Intercity East Coast"
+from = "L1"
+every = 30
+offset = 2
+dwell = 4
+len = 240
+platforms = ["0", "1", "2", "3", "4"]
+origin = "Edinburgh"
+dest = "London King's Cross"
+numbers = [1001, 1999, 2]
+turn = "ec-ed-out"
+turn_min = 22
+
+[[service]]
+id = "ec-ed-out"
+cat = "IC"
+brand = "Intercity East Coast"
+to = "L1"
+every = 30
+offset = 24
+len = 240
+platforms = ["0", "1", "2", "3", "4"]
+origin = "London King's Cross"
+dest = "Edinburgh"
+numbers = [1002, 2000, 2]
+
+[[service]]
+id = "ec-ld-in"
+cat = "IC"
+brand = "Intercity East Coast"
+from = "L1"
+every = 30
+offset = 17
+dwell = 4
+len = 240
+platforms = ["1", "2", "3", "4", "5", "6"]
+origin = "Leeds"
+dest = "London King's Cross"
+numbers = [3001, 3999, 2]
+turn = "ec-ld-out"
+turn_min = 24
+
+[[service]]
+id = "ec-ld-out"
+cat = "IC"
+brand = "Intercity East Coast"
+to = "L1"
+every = 30
+offset = 11
+len = 240
+platforms = ["1", "2", "3", "4", "5", "6"]
+origin = "London King's Cross"
+dest = "Leeds"
+numbers = [3002, 4000, 2]
+
+[[service]]
+id = "ec-oa-in"
+cat = "IC"
+brand = "Intercity East Coast"
+from = "L1"
+every = 60
+offset = 40
+dwell = 4
+len = 200
+platforms = ["3", "4", "5", "6", "7", "8"]
+origin = "Hull"
+dest = "London King's Cross"
+numbers = [5001, 5999, 2]
+turn = "ec-oa-out"
+turn_min = 26
+
+[[service]]
+id = "ec-oa-out"
+cat = "IC"
+brand = "Intercity East Coast"
+to = "L1"
+every = 60
+offset = 6
+len = 200
+platforms = ["3", "4", "5", "6", "7", "8"]
+origin = "London King's Cross"
+dest = "Hull"
+numbers = [5002, 6000, 2]
+
+[[service]]
+id = "pb-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 30
+offset = 9
+dwell = 4
+len = 240
+platforms = ["5", "6", "7", "8"]
+origin = "Peterborough"
+dest = "London King's Cross"
+numbers = [7001, 7999, 2]
+turn = "pb-out"
+turn_min = 16
+
+[[service]]
+id = "pb-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 30
+offset = 25
+len = 240
+platforms = ["5", "6", "7", "8"]
+origin = "London King's Cross"
+dest = "Peterborough"
+numbers = [7002, 8000, 2]
+
+[[service]]
+id = "cb-in"
+cat = "REG"
+brand = "Suburban North"
+from = "L2"
+every = 30
+offset = 24
+dwell = 4
+len = 150
+platforms = ["10", "8", "7"]
+origin = "Cambridge"
+dest = "London King's Cross"
+numbers = [8001, 8999, 2]
+turn = "cb-out"
+turn_min = 14
+
+[[service]]
+id = "cb-out"
+cat = "REG"
+brand = "Suburban North"
+to = "L2"
+every = 30
+offset = 8
+len = 150
+platforms = ["10", "8", "7"]
+origin = "London King's Cross"
+dest = "Cambridge"
+numbers = [8002, 9000, 2]
+
+[[service]]
+id = "kl-in"
+cat = "REG"
+brand = "Suburban North"
+from = "L2"
+every = 60
+offset = 52
+dwell = 4
+len = 140
+platforms = ["9", "10", "7"]
+origin = "King's Lynn"
+dest = "London King's Cross"
+numbers = [9001, 9999, 2]
+turn = "kl-out"
+turn_min = 16
+
+[[service]]
+id = "kl-out"
+cat = "REG"
+brand = "Suburban North"
+to = "L2"
+every = 60
+offset = 8
+len = 140
+platforms = ["9", "10", "7"]
+origin = "London King's Cross"
+dest = "King's Lynn"
+numbers = [9002, 10000, 2]

@@ -1,0 +1,3 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color,route_sort_order
+IDFM:C01730,IDFM:1046,P,P,,2,,FF5A00,000000,
+IDFM:C01747,IDFM:93,TER,TER Grand-Est,,2,,AAAAAA,000000,

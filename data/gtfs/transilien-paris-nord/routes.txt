@@ -1,0 +1,5 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color,route_sort_order
+IDFM:C01746,IDFM:93,TER,TER Hauts-de-France,,2,,AAAAAA,000000,
+IDFM:C01863,IDFM:93,TER,TER Hauts-de-France,,2,,AAAAAA,000000,
+IDFM:C01737,IDFM:1046,H,H,,2,,6E491E,FFFFFF,
+IDFM:C01738,IDFM:1046,K,K,,2,,6E6E00,FFFFFF,

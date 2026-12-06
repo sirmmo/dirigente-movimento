@@ -1,0 +1,5 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color,route_sort_order
+IDFM:C01748,IDFM:93,TER,TER Normandie,,2,,AAAAAA,000000,
+IDFM:C01739,IDFM:1046,J,J,,2,,D2D200,000000,
+IDFM:C01740,IDFM:1046,L,L,,2,,D282BE,000000,
+IDFM:C02375,IDFM:93,TER,TER Normandie,,2,,AAAAAA,000000,

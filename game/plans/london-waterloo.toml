@@ -1,0 +1,182 @@
+# London Waterloo: Britain's busiest terminus, twenty-four platforms for the South Western lines. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Windsor lines (Clapham Junction, Reading), L2 Main lines (Woking, Southampton, Guildford).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "sw-sh-in"
+cat = "IC"
+brand = "Intercity South West"
+from = "L2"
+every = 30
+offset = 5
+dwell = 4
+len = 215
+platforms = ["9", "10", "11", "12", "13", "14", "15"]
+origin = "Southampton Central"
+dest = "London Waterloo"
+numbers = [4001, 4999, 2]
+turn = "sw-sh-out"
+turn_min = 22
+
+[[service]]
+id = "sw-sh-out"
+cat = "IC"
+brand = "Intercity South West"
+to = "L2"
+every = 30
+offset = 27
+len = 215
+platforms = ["9", "10", "11", "12", "13", "14", "15"]
+origin = "London Waterloo"
+dest = "Southampton Central"
+numbers = [4002, 5000, 2]
+
+[[service]]
+id = "sw-po-in"
+cat = "IC"
+brand = "Intercity South West"
+from = "L2"
+every = 30
+offset = 20
+dwell = 4
+len = 215
+platforms = ["9", "10", "11", "12", "13", "14", "15"]
+origin = "Portsmouth Harbour"
+dest = "London Waterloo"
+numbers = [4201, 5199, 2]
+turn = "sw-po-out"
+turn_min = 22
+
+[[service]]
+id = "sw-po-out"
+cat = "IC"
+brand = "Intercity South West"
+to = "L2"
+every = 30
+offset = 12
+len = 215
+platforms = ["9", "10", "11", "12", "13", "14", "15"]
+origin = "London Waterloo"
+dest = "Portsmouth Harbour"
+numbers = [4202, 5200, 2]
+
+[[service]]
+id = "sw-gu-in"
+cat = "REG"
+brand = "Regional"
+from = "L2"
+every = 30
+offset = 12
+dwell = 4
+len = 200
+platforms = ["7", "8", "9", "10", "11", "12", "13"]
+origin = "Guildford"
+dest = "London Waterloo"
+numbers = [4401, 5399, 2]
+turn = "sw-gu-out"
+turn_min = 16
+
+[[service]]
+id = "sw-gu-out"
+cat = "REG"
+brand = "Regional"
+to = "L2"
+every = 30
+offset = 28
+len = 200
+platforms = ["7", "8", "9", "10", "11", "12", "13"]
+origin = "London Waterloo"
+dest = "Guildford"
+numbers = [4402, 5400, 2]
+
+[[service]]
+id = "sub-hc-in"
+cat = "SUB"
+brand = "Suburban South West"
+from = "L2"
+every = 10
+offset = 3
+dwell = 4
+len = 160
+platforms = ["1", "2", "3", "4", "5", "6"]
+origin = "Hampton Court"
+dest = "London Waterloo"
+numbers = [4601, 5599, 2]
+turn = "sub-hc-out"
+turn_min = 12
+
+[[service]]
+id = "sub-hc-out"
+cat = "SUB"
+brand = "Suburban South West"
+to = "L2"
+every = 10
+offset = 5
+len = 160
+platforms = ["1", "2", "3", "4", "5", "6"]
+origin = "London Waterloo"
+dest = "Hampton Court"
+numbers = [4602, 5600, 2]
+
+[[service]]
+id = "win-rd-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 30
+offset = 7
+dwell = 4
+len = 200
+platforms = ["19", "20", "21", "22", "23", "24"]
+origin = "Reading"
+dest = "London Waterloo"
+numbers = [4801, 5799, 2]
+turn = "win-rd-out"
+turn_min = 14
+
+[[service]]
+id = "win-rd-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 30
+offset = 21
+len = 200
+platforms = ["19", "20", "21", "22", "23", "24"]
+origin = "London Waterloo"
+dest = "Reading"
+numbers = [4802, 5800, 2]
+
+[[service]]
+id = "win-hs-in"
+cat = "SUB"
+brand = "Suburban South West"
+from = "L1"
+every = 10
+offset = 1
+dwell = 4
+len = 160
+platforms = ["16", "17", "18", "19", "20", "21", "22", "23", "24"]
+origin = "Hounslow"
+dest = "London Waterloo"
+numbers = [5001, 5999, 2]
+turn = "win-hs-out"
+turn_min = 12
+
+[[service]]
+id = "win-hs-out"
+cat = "SUB"
+brand = "Suburban South West"
+to = "L1"
+every = 10
+offset = 3
+len = 160
+platforms = ["16", "17", "18", "19", "20", "21", "22", "23", "24"]
+origin = "London Waterloo"
+dest = "Hounslow"
+numbers = [5002, 6000, 2]

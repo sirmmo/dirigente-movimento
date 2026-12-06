@@ -1,0 +1,153 @@
+# London Victoria: two termini side by side, the Brighton line's and the Chatham line's. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Brighton side (Clapham Junction, Gatwick, Brighton), L2 Chatham side (Bromley, Kent).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "gx-in"
+cat = "SUB"
+brand = "Airport Express"
+from = "L1"
+every = 15
+offset = 0
+dwell = 4
+len = 240
+platforms = ["14", "15"]
+origin = "Gatwick Airport"
+dest = "London Victoria"
+numbers = [8001, 8999, 2]
+turn = "gx-out"
+turn_min = 10
+
+[[service]]
+id = "gx-out"
+cat = "SUB"
+brand = "Airport Express"
+to = "L1"
+every = 15
+offset = 10
+len = 240
+platforms = ["14", "15"]
+origin = "London Victoria"
+dest = "Gatwick Airport"
+numbers = [8002, 9000, 2]
+
+[[service]]
+id = "br-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 30
+offset = 9
+dwell = 4
+len = 240
+platforms = ["15", "16", "17", "18", "19"]
+origin = "Brighton"
+dest = "London Victoria"
+numbers = [8201, 9199, 2]
+turn = "br-out"
+turn_min = 15
+
+[[service]]
+id = "br-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 30
+offset = 24
+len = 240
+platforms = ["15", "16", "17", "18", "19"]
+origin = "London Victoria"
+dest = "Brighton"
+numbers = [8202, 9200, 2]
+
+[[service]]
+id = "sth-in"
+cat = "SUB"
+brand = "Suburban South"
+from = "L1"
+every = 10
+offset = 4
+dwell = 4
+len = 200
+platforms = ["9", "10", "11", "12", "16", "17", "18", "19"]
+origin = "Sutton"
+dest = "London Victoria"
+numbers = [8401, 9399, 2]
+turn = "sth-out"
+turn_min = 12
+
+[[service]]
+id = "sth-out"
+cat = "SUB"
+brand = "Suburban South"
+to = "L1"
+every = 10
+offset = 6
+len = 200
+platforms = ["9", "10", "11", "12", "16", "17", "18", "19"]
+origin = "London Victoria"
+dest = "Sutton"
+numbers = [8402, 9400, 2]
+
+[[service]]
+id = "kent-in"
+cat = "REG"
+brand = "Regional"
+from = "L2"
+every = 30
+offset = 6
+dwell = 4
+len = 240
+platforms = ["1", "2", "3"]
+origin = "Ramsgate"
+dest = "London Victoria"
+numbers = [8601, 9599, 2]
+turn = "kent-out"
+turn_min = 18
+
+[[service]]
+id = "kent-out"
+cat = "REG"
+brand = "Regional"
+to = "L2"
+every = 30
+offset = 24
+len = 240
+platforms = ["1", "2", "3"]
+origin = "London Victoria"
+dest = "Ramsgate"
+numbers = [8602, 9600, 2]
+
+[[service]]
+id = "se-or-in"
+cat = "SUB"
+brand = "Suburban South East"
+from = "L2"
+every = 15
+offset = 11
+dwell = 4
+len = 160
+platforms = ["5", "6", "7", "8"]
+origin = "Orpington"
+dest = "London Victoria"
+numbers = [8801, 9799, 2]
+turn = "se-or-out"
+turn_min = 12
+
+[[service]]
+id = "se-or-out"
+cat = "SUB"
+brand = "Suburban South East"
+to = "L2"
+every = 15
+offset = 8
+len = 160
+platforms = ["5", "6", "7", "8"]
+origin = "London Victoria"
+dest = "Orpington"
+numbers = [8802, 9800, 2]

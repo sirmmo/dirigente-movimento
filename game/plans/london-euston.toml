@@ -1,0 +1,124 @@
+# London Euston: the West Coast main line's terminus. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Watford / Milton Keynes (West Coast Main Line).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "wc-mn-in"
+cat = "IC"
+brand = "Intercity West Coast"
+from = "L1"
+every = 20
+offset = 1
+dwell = 4
+len = 265
+platforms = ["1", "2", "3", "4", "5", "6", "7", "12", "13", "14", "15", "16"]
+origin = "Manchester Piccadilly"
+dest = "London Euston"
+numbers = [2001, 2999, 2]
+turn = "wc-mn-out"
+turn_min = 24
+
+[[service]]
+id = "wc-mn-out"
+cat = "IC"
+brand = "Intercity West Coast"
+to = "L1"
+every = 20
+offset = 5
+len = 265
+platforms = ["1", "2", "3", "4", "5", "6", "7", "12", "13", "14", "15", "16"]
+origin = "London Euston"
+dest = "Manchester Piccadilly"
+numbers = [2002, 3000, 2]
+
+[[service]]
+id = "wc-gl-in"
+cat = "IC"
+brand = "Intercity West Coast"
+from = "L1"
+every = 60
+offset = 30
+dwell = 4
+len = 265
+platforms = ["1", "2", "3", "4", "5", "6", "7", "12", "13", "14", "15", "16"]
+origin = "Glasgow Central"
+dest = "London Euston"
+numbers = [2201, 3199, 2]
+turn = "wc-gl-out"
+turn_min = 28
+
+[[service]]
+id = "wc-gl-out"
+cat = "IC"
+brand = "Intercity West Coast"
+to = "L1"
+every = 60
+offset = 58
+len = 265
+platforms = ["1", "2", "3", "4", "5", "6", "7", "12", "13", "14", "15", "16"]
+origin = "London Euston"
+dest = "Glasgow Central"
+numbers = [2202, 3200, 2]
+
+[[service]]
+id = "wmr-bh-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 20
+offset = 11
+dwell = 4
+len = 240
+platforms = ["8", "11", "12"]
+origin = "Birmingham New Street"
+dest = "London Euston"
+numbers = [2301, 3299, 2]
+turn = "wmr-bh-out"
+turn_min = 16
+
+[[service]]
+id = "wmr-bh-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 20
+offset = 7
+len = 240
+platforms = ["8", "11", "12"]
+origin = "London Euston"
+dest = "Birmingham New Street"
+numbers = [2302, 3300, 2]
+
+[[service]]
+id = "dc-in"
+cat = "SUB"
+brand = "Suburban North"
+from = "L1"
+every = 20
+offset = 16
+dwell = 4
+len = 120
+platforms = ["13", "14", "15", "16", "20"]
+origin = "Watford Junction"
+dest = "London Euston"
+numbers = [2501, 3499, 2]
+turn = "dc-out"
+turn_min = 12
+
+[[service]]
+id = "dc-out"
+cat = "SUB"
+brand = "Suburban North"
+to = "L1"
+every = 20
+offset = 8
+len = 120
+platforms = ["13", "14", "15", "16", "20"]
+origin = "London Euston"
+dest = "Watford Junction"
+numbers = [2502, 3500, 2]

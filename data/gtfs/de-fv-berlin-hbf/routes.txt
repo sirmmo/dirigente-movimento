@@ -1,0 +1,22 @@
+route_long_name,route_short_name,agency_id,route_type,route_id
+,EC 95,2,2,1m
+,EC 96,2,2,8
+,EN,6,2,j
+,IC 17,2,2,1b
+,ICE 10,2,2,2k
+,ICE 11,2,2,1x
+,ICE 12,2,2,f
+,ICE 13,2,2,2w
+,ICE 15,2,2,26
+,ICE 18,2,2,2o
+,ICE 19,2,2,31
+,ICE 23,2,2,z
+,ICE 27,2,2,1c
+,ICE 28,2,2,g
+,ICE 29,2,2,32
+,ICE 3,2,2,k
+,ICE 6,2,2,2y
+,ICE 77,2,2,w
+,ICE 82,2,2,1j
+,ICE 91,2,2,n
+,RJ,2,2,2l

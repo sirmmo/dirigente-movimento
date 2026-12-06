@@ -1,0 +1,1129 @@
+trip_id,arrival_time,departure_time,stop_id,stop_sequence,stop_headsign,pickup_type,drop_off_type
+12w1w,08:20:00,08:20:00,cr99,0,Flughafen BER,,1
+12w1w,10:16:00,10:17:00,bg9q,4,Flughafen BER,,
+12w1w,10:22:00,10:26:00,b0jl,5,Flughafen BER,,
+12w1w,10:34:00,10:36:00,72f9,6,Flughafen BER,,
+12w1w,10:49:00,10:49:00,57td,7,Flughafen BER,1,
+16on6,08:26:00,08:26:00,4rdj,0,Rostock Hbf,,1
+16on6,11:24:00,11:26:00,72f9,6,Rostock Hbf,,
+16on6,11:32:00,11:38:00,b0jl,7,Rostock Hbf,,
+16on6,11:43:00,11:44:00,bg9q,8,Rostock Hbf,,
+16on6,14:34:00,14:34:00,cr99,10,Rostock Hbf,1,
+1dlu1,11:35:00,11:35:00,b08w,0,Berlin Hbf,,1
+1dlu1,13:24:00,13:26:00,72f9,4,Berlin Hbf,,
+1dlu1,13:32:00,13:32:00,1f5o,5,Berlin Hbf,1,
+1hpae,15:35:00,15:35:00,b08w,0,Rostock Hbf,,1
+1hpae,17:24:00,17:27:00,72f9,4,Rostock Hbf,,
+1hpae,17:32:00,17:43:00,1f5o,5,Rostock Hbf,,
+1hpae,19:11:00,19:12:00,bkuv,6,Rostock Hbf,,
+1hpae,19:57:00,19:57:00,cr99,7,Rostock Hbf,1,
+2ft7,08:55:00,08:55:00,cr99,0,Dresden Hbf,,1
+2ft7,12:15:00,12:17:00,bg9q,2,Dresden Hbf,,
+2ft7,12:21:00,12:26:00,6qdo,3,Dresden Hbf,,
+2ft7,12:34:00,12:36:00,5579,4,Dresden Hbf,,
+2ft7,14:28:00,14:28:00,b08w,8,Dresden Hbf,1,
+8k58,17:35:00,17:35:00,b08w,0,Rostock Hbf,,1
+8k58,19:24:00,19:29:00,72f9,4,Rostock Hbf,,
+8k58,19:33:00,19:39:00,1f5o,5,Rostock Hbf,,
+8k58,19:43:00,19:45:00,bpmk,6,Rostock Hbf,,
+8k58,22:11:00,22:11:00,cr99,8,Rostock Hbf,1,
+cy43,11:49:00,11:49:00,cr99,0,Dresden Hbf,,1
+cy43,14:16:00,14:17:00,bg9q,2,Dresden Hbf,,
+cy43,14:22:00,14:26:00,6qdo,3,Dresden Hbf,,
+cy43,14:34:00,14:36:00,5579,4,Dresden Hbf,,
+cy43,16:27:00,16:27:00,b08w,8,Dresden Hbf,1,
+dwr7,07:12:00,07:12:00,64ie,0,Rostock Hbf,,1
+dwr7,07:25:00,07:27:00,72f9,1,Rostock Hbf,,
+dwr7,07:32:00,07:36:00,1f5o,2,Rostock Hbf,,
+dwr7,07:43:00,07:45:00,bg9q,3,Rostock Hbf,,
+dwr7,10:11:00,10:11:00,cr99,5,Rostock Hbf,1,
+fowc,06:05:00,06:05:00,cr99,0,Dresden Hbf,,1
+fowc,06:49:00,06:50:00,bkuv,1,Dresden Hbf,,
+fowc,08:17:00,08:26:00,6qdo,2,Dresden Hbf,,
+fowc,08:34:00,08:36:00,5579,3,Dresden Hbf,,
+fowc,10:27:00,10:27:00,b08w,7,Dresden Hbf,1,
+fyri,16:26:00,16:26:00,6qdo,0,Chemnitz Hbf,,1
+fyri,16:34:00,16:36:00,5579,1,Chemnitz Hbf,,
+fyri,19:31:00,19:31:00,4rdj,7,Chemnitz Hbf,1,
+mwk3,15:12:00,15:12:00,64ie,0,Rostock Hbf,,1
+mwk3,15:24:00,15:26:00,72f9,1,Rostock Hbf,,
+mwk3,15:31:00,15:41:00,1f5o,2,Rostock Hbf,,
+mwk3,17:12:00,17:13:00,bkuv,3,Rostock Hbf,,
+mwk3,17:58:00,17:58:00,cr99,4,Rostock Hbf,1,
+w5jt,18:00:00,18:00:00,cr99,0,Dresden Hbf,,1
+w5jt,20:27:00,20:29:00,bg9q,2,Dresden Hbf,,
+w5jt,20:33:00,20:37:00,6qdo,3,Dresden Hbf,,
+w5jt,20:46:00,20:48:00,5579,4,Dresden Hbf,,
+w5jt,22:35:00,22:35:00,b08w,8,Dresden Hbf,1,
+zwbw,06:26:00,06:26:00,4rdj,0,Berlin Hbf,,1
+zwbw,09:24:00,09:26:00,72f9,6,Berlin Hbf,,
+zwbw,09:32:00,09:32:00,1f5o,7,Berlin Hbf,1,
+163ue,19:19:00,19:19:00,86kl,0,Berlin Südkreuz,,1
+163ue,21:10:00,21:12:00,7mav,2,Berlin Südkreuz,1,
+163ue,21:21:00,21:25:00,8ge,3,Berlin Südkreuz,1,
+163ue,21:34:00,21:34:00,5579,4,Berlin Südkreuz,1,
+1vzi,06:26:00,06:26:00,72f9,0,Hamburg-Altona,,1
+1vzi,06:31:00,06:37:00,a6yt,1,Hamburg-Altona,,1
+1vzi,06:45:00,06:46:00,3yqa,2,Hamburg-Altona,,1
+1vzi,08:40:00,08:40:00,86kl,5,Hamburg-Altona,1,
+12w5,06:56:00,06:56:00,5skr,0,Strasbourg,,1
+12w5,07:01:00,07:05:00,6qdo,1,Strasbourg,,1
+12w5,07:10:00,07:12:00,cawe,2,Strasbourg,,1
+12w5,12:48:00,12:48:00,445z,9,Strasbourg,1,
+lisi,13:09:00,13:09:00,445z,0,Berlin Gesundbrunnen,,1
+lisi,18:47:00,18:49:00,69lh,7,Berlin Gesundbrunnen,1,
+lisi,18:54:00,18:58:00,a6yt,8,Berlin Gesundbrunnen,1,
+lisi,19:02:00,19:02:00,bg9q,9,Berlin Gesundbrunnen,1,
+13on1,05:50:00,05:50:00,6dnb,0,Rzepin,,1
+13on1,05:58:00,05:59:00,bdko,1,Rzepin,,1
+13on1,07:04:00,07:04:00,cmxi,5,Rzepin,1,
+14ou7,21:56:00,21:56:00,2n2j,0,Rzepin,,1
+14ou7,22:00:00,22:01:00,10jg,1,Rzepin,,1
+14ou7,22:07:00,22:11:00,6dnb,2,Rzepin,,1
+14ou7,22:18:00,22:20:00,a1j4,3,Rzepin,,1
+14ou7,23:26:00,23:26:00,cmxi,7,Rzepin,1,
+14vdp,10:51:00,10:51:00,cmxi,0,Berlin Hbf,,1
+14vdp,11:57:00,12:00:00,54y9,3,Berlin Hbf,1,
+14vdp,12:07:00,12:07:00,3gdt,4,Berlin Hbf,1,
+1c045,09:50:00,09:50:00,6dnb,0,Rzepin,,1
+1c045,09:59:00,10:01:00,a1j4,1,Rzepin,,1
+1c045,11:04:00,11:04:00,cmxi,4,Rzepin,1,
+1c35e,08:51:00,08:51:00,cmxi,0,Berlin Hbf,,1
+1c35e,09:57:00,10:00:00,54y9,3,Berlin Hbf,1,
+1c35e,10:07:00,10:07:00,89hr,4,Berlin Hbf,1,
+1hqaf,20:51:00,20:51:00,cmxi,0,Berlin-Charlottenburg,,1
+1hqaf,22:04:00,22:06:00,efmw,4,Berlin-Charlottenburg,1,
+1hqaf,22:12:00,22:17:00,3gdt,5,Berlin-Charlottenburg,1,
+1hqaf,22:21:00,22:37:00,ca0j,6,Berlin-Charlottenburg,1,
+1hqaf,22:40:00,22:40:00,2d5j,7,Berlin-Charlottenburg,1,
+5eig,12:51:00,12:51:00,cmxi,0,Berlin Hbf,,1
+5eig,13:57:00,14:00:00,54y9,3,Berlin Hbf,1,
+5eig,14:07:00,14:07:00,89hr,4,Berlin Hbf,1,
+78a1,16:51:00,16:51:00,cmxi,0,Berlin Hbf,,1
+78a1,17:57:00,18:00:00,54y9,3,Berlin Hbf,1,
+78a1,18:07:00,18:07:00,3gdt,4,Berlin Hbf,1,
+78m9,11:50:00,11:50:00,6dnb,0,Rzepin,,1
+78m9,11:59:00,12:01:00,a1j4,1,Rzepin,,1
+78m9,13:04:00,13:04:00,cmxi,4,Rzepin,1,
+8zci,18:51:00,18:51:00,cmxi,0,Berlin-Charlottenburg,,1
+8zci,19:58:00,20:00:00,54y9,3,Berlin-Charlottenburg,1,
+8zci,20:07:00,20:11:00,89hr,4,Berlin-Charlottenburg,1,
+8zci,20:16:00,20:18:00,ca0j,5,Berlin-Charlottenburg,1,
+8zci,20:21:00,20:21:00,2d5j,6,Berlin-Charlottenburg,1,
+adxd,14:50:00,14:50:00,6dnb,0,Rzepin,,1
+adxd,14:59:00,15:02:00,a1j4,1,Rzepin,,1
+adxd,16:04:00,16:04:00,cmxi,4,Rzepin,1,
+b88m,14:51:00,14:51:00,cmxi,0,Berlin Hbf,,1
+b88m,15:57:00,16:00:00,54y9,3,Berlin Hbf,1,
+b88m,16:07:00,16:07:00,89hr,4,Berlin Hbf,1,
+brkt,28:51:00,28:51:00,cmxi,0,Berlin-Charlottenburg,,1
+brkt,29:58:00,30:00:00,54y9,4,Berlin-Charlottenburg,1,
+brkt,30:07:00,30:11:00,3gdt,5,Berlin-Charlottenburg,1,
+brkt,30:16:00,30:18:00,ca0j,6,Berlin-Charlottenburg,1,
+brkt,30:21:00,30:21:00,2d5j,7,Berlin-Charlottenburg,1,
+cjs,13:50:00,13:50:00,6dnb,0,Rzepin,,1
+cjs,13:59:00,14:01:00,a1j4,1,Rzepin,,1
+cjs,15:04:00,15:04:00,cmxi,4,Rzepin,1,
+ecae,15:50:00,15:50:00,6dnb,0,Rzepin,,1
+ecae,15:59:00,16:02:00,a1j4,1,Rzepin,,1
+ecae,17:04:00,17:04:00,cmxi,4,Rzepin,1,
+onvw,07:37:00,07:37:00,2n2j,0,Rzepin,,1
+onvw,07:41:00,07:42:00,bcf3,1,Rzepin,,1
+onvw,07:47:00,07:51:00,e7f6,2,Rzepin,,1
+onvw,07:59:00,08:01:00,a1j4,3,Rzepin,,1
+onvw,09:04:00,09:04:00,cmxi,6,Rzepin,1,
+shir,11:51:00,11:51:00,cmxi,0,Berlin Hbf,,1
+shir,12:57:00,13:00:00,efmw,3,Berlin Hbf,1,
+shir,13:07:00,13:07:00,3gdt,4,Berlin Hbf,1,
+tei9,17:50:00,17:50:00,6dnb,0,Rzepin,,1
+tei9,17:59:00,18:02:00,a1j4,1,Rzepin,,1
+tei9,19:04:00,19:04:00,cmxi,4,Rzepin,1,
+11bme,14:41:00,14:41:00,eshh,0,Berlin Gesundbrunnen,,1
+11bme,22:22:00,22:24:00,69lh,12,Berlin Gesundbrunnen,1,
+11bme,22:31:00,22:37:00,1f5o,13,Berlin Gesundbrunnen,1,
+11bme,22:43:00,22:43:00,bg9q,14,Berlin Gesundbrunnen,1,
+11zua,07:18:00,07:18:00,5skr,0,München Hbf,,1
+11zua,07:23:00,07:27:00,6qdo,1,München Hbf,,1
+11zua,07:32:00,07:35:00,cawe,2,München Hbf,,1
+11zua,15:16:00,15:16:00,eshh,14,München Hbf,1,
+12wbd,17:17:00,17:17:00,5skr,0,Stuttgart Hbf,,1
+12wbd,17:23:00,17:27:00,6qdo,1,Stuttgart Hbf,,1
+12wbd,17:32:00,17:35:00,cawe,2,Stuttgart Hbf,,1
+12wbd,23:11:00,23:11:00,5pzb,10,Stuttgart Hbf,1,
+1bwv7,06:49:00,06:49:00,5pzb,0,Berlin Gesundbrunnen,,1
+1bwv7,12:22:00,12:24:00,69lh,8,Berlin Gesundbrunnen,1,
+1bwv7,12:31:00,12:37:00,1f5o,9,Berlin Gesundbrunnen,1,
+1bwv7,12:43:00,12:43:00,bg9q,10,Berlin Gesundbrunnen,1,
+1f01c,22:46:00,22:46:00,eshh,0,Berlin Gesundbrunnen,,1
+1f01c,31:57:00,31:59:00,72f9,14,Berlin Gesundbrunnen,1,
+1f01c,32:05:00,32:10:00,1f5o,15,Berlin Gesundbrunnen,1,
+1f01c,32:14:00,32:14:00,bg9q,16,Berlin Gesundbrunnen,1,
+60nr,06:15:00,06:15:00,b1tr,0,Berlin Gesundbrunnen,,1
+60nr,10:25:00,10:27:00,72f9,6,Berlin Gesundbrunnen,1,
+60nr,10:33:00,10:40:00,1f5o,7,Berlin Gesundbrunnen,1,
+60nr,10:46:00,10:46:00,bg9q,8,Berlin Gesundbrunnen,1,
+9qkp,08:46:00,08:46:00,eshh,0,Warnemünde,,1
+9qkp,16:22:00,16:27:00,72f9,12,Warnemünde,,
+9qkp,16:33:00,16:37:00,1f5o,13,Warnemünde,,
+9qkp,17:43:00,17:45:00,2412,14,Warnemünde,,
+9qkp,19:12:00,19:12:00,asi8,17,Warnemünde,1,
+agb6,21:18:00,21:18:00,5skr,0,München Hbf,,1
+agb6,21:23:00,21:28:00,6qdo,1,München Hbf,,1
+agb6,21:33:00,21:35:00,cawe,2,München Hbf,,1
+agb6,31:27:00,31:27:00,eshh,17,München Hbf,1,
+amq9,06:42:00,06:42:00,eshh,0,Berlin Gesundbrunnen,,1
+amq9,14:22:00,14:24:00,69lh,12,Berlin Gesundbrunnen,1,
+amq9,14:31:00,14:37:00,1f5o,13,Berlin Gesundbrunnen,1,
+amq9,14:43:00,14:43:00,bg9q,14,Berlin Gesundbrunnen,1,
+bhgv,12:46:00,12:46:00,eshh,0,Berlin Gesundbrunnen,,1
+bhgv,20:26:00,20:28:00,72f9,12,Berlin Gesundbrunnen,1,
+bhgv,20:35:00,20:39:00,1f5o,13,Berlin Gesundbrunnen,1,
+bhgv,20:44:00,20:44:00,bg9q,14,Berlin Gesundbrunnen,1,
+d37o,15:17:00,15:17:00,5skr,0,München Hbf,,1
+d37o,15:23:00,15:27:00,6qdo,1,München Hbf,,1
+d37o,15:32:00,15:35:00,cawe,2,München Hbf,,1
+d37o,23:15:00,23:15:00,eshh,14,München Hbf,1,
+ftfp,10:46:00,10:46:00,eshh,0,Berlin Gesundbrunnen,,1
+ftfp,18:22:00,18:24:00,69lh,12,Berlin Gesundbrunnen,1,
+ftfp,18:31:00,18:37:00,1f5o,13,Berlin Gesundbrunnen,1,
+ftfp,18:43:00,18:43:00,bg9q,14,Berlin Gesundbrunnen,1,
+g739,16:45:00,16:45:00,eshh,0,Berlin Gesundbrunnen,,1
+g739,24:22:00,24:24:00,69lh,12,Berlin Gesundbrunnen,1,
+g739,24:31:00,24:37:00,1f5o,13,Berlin Gesundbrunnen,1,
+g739,24:42:00,24:42:00,bg9q,14,Berlin Gesundbrunnen,1,
+h766,10:13:00,10:13:00,asi8,0,München Hbf,,1
+h766,11:31:00,11:33:00,bkuv,2,München Hbf,,
+h766,13:17:00,13:27:00,6qdo,3,München Hbf,,
+h766,13:32:00,13:35:00,cawe,4,München Hbf,,
+h766,21:15:00,21:15:00,eshh,16,München Hbf,1,
+kc4k,05:27:00,05:27:00,6qdo,0,München Hbf,,1
+kc4k,05:32:00,05:35:00,cawe,1,München Hbf,,1
+kc4k,13:15:00,13:15:00,eshh,13,München Hbf,1,
+omhx,19:18:00,19:18:00,5skr,0,Frankfurt(Main)Hbf,,1
+omhx,19:23:00,19:27:00,6qdo,1,Frankfurt(Main)Hbf,,1
+omhx,19:32:00,19:35:00,cawe,2,Frankfurt(Main)Hbf,,1
+omhx,23:52:00,23:52:00,b1tr,8,Frankfurt(Main)Hbf,1,
+rnlb,11:17:00,11:17:00,5skr,0,München Hbf,,1
+rnlb,11:23:00,11:27:00,6qdo,1,München Hbf,,1
+rnlb,11:32:00,11:35:00,cawe,2,München Hbf,,1
+rnlb,19:14:00,19:14:00,eshh,14,München Hbf,1,
+xkcd,09:17:00,09:17:00,5skr,0,München Hbf,,1
+xkcd,09:23:00,09:27:00,6qdo,1,München Hbf,,1
+xkcd,09:32:00,09:35:00,cawe,2,München Hbf,,1
+xkcd,17:15:00,17:15:00,eshh,14,München Hbf,1,
+11ahs,13:24:00,13:24:00,7l07,0,Saarbrücken Hbf,,1
+11ahs,16:55:00,16:57:00,bg9q,8,Saarbrücken Hbf,,
+11ahs,17:01:00,17:05:00,6qdo,9,Saarbrücken Hbf,,
+11ahs,17:10:00,17:12:00,cawe,10,Saarbrücken Hbf,,
+11ahs,23:41:00,23:41:00,8b3b,20,Saarbrücken Hbf,1,
+12wuk,10:08:00,10:08:00,aqbq,0,Frankfurt(Main)Hbf,,1
+12wuk,12:54:00,12:56:00,bg9q,7,Frankfurt(Main)Hbf,,
+12wuk,13:01:00,13:05:00,6qdo,8,Frankfurt(Main)Hbf,,
+12wuk,13:10:00,13:12:00,cawe,9,Frankfurt(Main)Hbf,,
+12wuk,16:57:00,16:57:00,b1tr,12,Frankfurt(Main)Hbf,1,
+14mfu,15:24:00,15:24:00,7l07,0,Darmstadt Hbf,,1
+14mfu,18:55:00,18:56:00,bg9q,7,Darmstadt Hbf,,
+14mfu,19:01:00,19:05:00,6qdo,8,Darmstadt Hbf,,
+14mfu,19:10:00,19:12:00,cawe,9,Darmstadt Hbf,,
+14mfu,23:20:00,23:20:00,9apx,13,Darmstadt Hbf,1,
+1at4,13:02:00,13:02:00,b1tr,0,Stralsund Hbf,,1
+1at4,16:52:00,16:54:00,69lh,3,Stralsund Hbf,,
+1at4,16:59:00,17:03:00,a6yt,4,Stralsund Hbf,,
+1at4,17:08:00,17:10:00,bg9q,5,Stralsund Hbf,,
+1at4,19:48:00,19:48:00,aqbq,12,Stralsund Hbf,1,
+3s3t,06:28:00,06:28:00,brab,0,Stralsund Hbf,,1
+3s3t,12:51:00,12:53:00,69lh,10,Stralsund Hbf,,
+3s3t,12:58:00,13:02:00,a6yt,11,Stralsund Hbf,,
+3s3t,13:06:00,13:08:00,bpmk,12,Stralsund Hbf,,
+3s3t,15:45:00,15:45:00,aqbq,19,Stralsund Hbf,1,
+5jwq,08:56:00,08:56:00,5skr,0,Frankfurt(Main)Hbf,,1
+5jwq,09:01:00,09:05:00,6qdo,1,Frankfurt(Main)Hbf,,
+5jwq,09:10:00,09:12:00,cawe,2,Frankfurt(Main)Hbf,,
+5jwq,13:02:00,13:02:00,b1tr,5,Frankfurt(Main)Hbf,1,
+6jtc,11:25:00,11:25:00,7l07,0,Frankfurt(Main)Hbf,,1
+6jtc,14:53:00,14:56:00,bg9q,7,Frankfurt(Main)Hbf,,
+6jtc,15:01:00,15:05:00,6qdo,8,Frankfurt(Main)Hbf,,
+6jtc,15:10:00,15:12:00,cawe,9,Frankfurt(Main)Hbf,,
+6jtc,18:56:00,18:56:00,b1tr,12,Frankfurt(Main)Hbf,1,
+b37s,17:02:00,17:02:00,b1tr,0,Berlin Gesundbrunnen,,1
+b37s,20:57:00,20:59:00,69lh,3,Berlin Gesundbrunnen,1,
+b37s,21:04:00,21:08:00,a6yt,4,Berlin Gesundbrunnen,1,
+b37s,21:13:00,21:13:00,bg9q,5,Berlin Gesundbrunnen,1,
+fymv,08:07:00,08:07:00,aqbq,0,Frankfurt(Main)Hbf,,1
+fymv,10:54:00,10:56:00,bg9q,7,Frankfurt(Main)Hbf,,
+fymv,11:01:00,11:05:00,6qdo,8,Frankfurt(Main)Hbf,,
+fymv,11:10:00,11:12:00,cawe,9,Frankfurt(Main)Hbf,,
+fymv,14:56:00,14:56:00,b1tr,12,Frankfurt(Main)Hbf,1,
+gnfd,10:58:00,10:58:00,b1tr,0,Ostseebad Binz,,1
+gnfd,14:47:00,14:49:00,69lh,3,Ostseebad Binz,,
+gnfd,14:54:00,14:58:00,a6yt,4,Ostseebad Binz,,
+gnfd,15:02:00,15:04:00,bpmk,5,Ostseebad Binz,,
+gnfd,18:40:00,18:40:00,7l07,14,Ostseebad Binz,1,
+gw5g,06:37:00,06:37:00,8bit,0,Ostseebad Binz,,1
+gw5g,08:47:00,08:49:00,69lh,4,Ostseebad Binz,,
+gw5g,08:55:00,08:59:00,a6yt,5,Ostseebad Binz,,
+gw5g,09:03:00,09:04:00,bpmk,6,Ostseebad Binz,,
+gw5g,12:29:00,12:29:00,7l07,14,Ostseebad Binz,1,
+n7yf,19:02:00,19:02:00,b1tr,0,Berlin Gesundbrunnen,,1
+n7yf,22:52:00,22:54:00,69lh,3,Berlin Gesundbrunnen,1,
+n7yf,22:58:00,23:03:00,a6yt,4,Berlin Gesundbrunnen,1,
+n7yf,23:07:00,23:07:00,bg9q,5,Berlin Gesundbrunnen,1,
+ttxc,06:37:00,06:37:00,9apx,0,Ostseebad Binz,,1
+ttxc,10:57:00,11:00:00,69lh,4,Ostseebad Binz,,
+ttxc,11:04:00,11:09:00,a6yt,5,Ostseebad Binz,,
+ttxc,11:13:00,11:16:00,bpmk,6,Ostseebad Binz,,
+ttxc,14:40:00,14:40:00,7l07,14,Ostseebad Binz,1,
+11wg,20:18:00,20:18:00,efmw,0,Hannover Hbf,,1
+11wg,20:27:00,20:31:00,89hr,1,Hannover Hbf,,1
+11wg,20:35:00,20:37:00,7yce,2,Hannover Hbf,,1
+11wg,23:28:00,23:28:00,811x,6,Hannover Hbf,1,
+126a9,14:48:00,14:48:00,d3pp,0,Berlin Ostbahnhof,,1
+126a9,20:03:00,20:05:00,2qo4,12,Berlin Ostbahnhof,1,
+126a9,20:27:00,20:31:00,6dnb,13,Berlin Ostbahnhof,1,
+126a9,20:41:00,20:41:00,9g6m,14,Berlin Ostbahnhof,1,
+17mmh,16:19:00,16:19:00,efmw,0,Köln Hbf,,1
+17mmh,16:27:00,16:31:00,3gdt,1,Köln Hbf,,1
+17mmh,16:54:00,16:56:00,9e27,2,Köln Hbf,,1
+17mmh,22:32:00,22:32:00,5rgf,14,Köln Hbf,1,
+182lz,10:19:00,10:19:00,efmw,0,Köln Hbf,,1
+182lz,10:27:00,10:31:00,3gdt,1,Köln Hbf,,1
+182lz,10:54:00,10:56:00,9e27,2,Köln Hbf,,
+182lz,16:12:00,16:12:00,5rgf,10,Köln Hbf,1,
+18il9,12:19:00,12:19:00,efmw,0,Düsseldorf Hbf,,1
+18il9,12:27:00,12:31:00,89hr,1,Düsseldorf Hbf,,1
+18il9,12:54:00,12:56:00,9e27,2,Düsseldorf Hbf,,1
+18il9,18:08:00,18:08:00,d3pp,13,Düsseldorf Hbf,1,
+18p9i,13:44:00,13:44:00,5rgf,0,Berlin Ostbahnhof,,1
+18p9i,17:59:00,18:01:00,ccrx,7,Berlin Ostbahnhof,,
+18p9i,19:17:00,19:21:00,6dnb,8,Berlin Ostbahnhof,1,
+18p9i,19:29:00,19:29:00,9g6m,9,Berlin Ostbahnhof,1,
+18riw,13:17:00,13:17:00,efmw,0,Köln Hbf,,1
+18riw,13:27:00,13:31:00,3gdt,1,Köln Hbf,,1
+18riw,14:58:00,15:00:00,ccrx,2,Köln Hbf,,
+18riw,19:34:00,19:34:00,5rgf,14,Köln Hbf,1,
+18we3,16:47:00,16:47:00,d3pp,0,Berlin Ostbahnhof,,1
+18we3,22:21:00,22:23:00,10jg,14,Berlin Ostbahnhof,1,
+18we3,22:27:00,22:31:00,6dnb,15,Berlin Ostbahnhof,1,
+18we3,22:40:00,22:40:00,9g6m,16,Berlin Ostbahnhof,1,
+190ae,08:19:00,08:19:00,efmw,0,Köln Hbf,,1
+190ae,08:27:00,08:31:00,89hr,1,Köln Hbf,,1
+190ae,08:54:00,08:56:00,9e27,2,Köln Hbf,,
+190ae,14:13:00,14:13:00,5rgf,10,Köln Hbf,1,
+19vmk,13:51:00,13:51:00,d3pp,0,Berlin Ostbahnhof,,1
+19vmk,17:59:00,18:01:00,ccrx,10,Berlin Ostbahnhof,,
+19vmk,19:17:00,19:21:00,6dnb,11,Berlin Ostbahnhof,1,
+19vmk,19:29:00,19:29:00,9g6m,12,Berlin Ostbahnhof,1,
+1ax6b,11:50:00,11:50:00,d3pp,0,Berlin Ostbahnhof,,1
+1ax6b,15:59:00,16:01:00,ccrx,10,Berlin Ostbahnhof,,
+1ax6b,17:17:00,17:21:00,6dnb,11,Berlin Ostbahnhof,1,
+1ax6b,17:29:00,17:29:00,9g6m,12,Berlin Ostbahnhof,1,
+1bwv1,05:43:00,05:43:00,5rgf,0,Berlin Ostbahnhof,,1
+1bwv1,09:59:00,10:01:00,ccrx,8,Berlin Ostbahnhof,,
+1bwv1,11:17:00,11:21:00,6dnb,9,Berlin Ostbahnhof,1,
+1bwv1,11:29:00,11:29:00,efmw,10,Berlin Ostbahnhof,1,
+1c04u,05:18:00,05:18:00,efmw,0,Düsseldorf Hbf,,1
+1c04u,05:25:00,05:29:00,89hr,1,Düsseldorf Hbf,,1
+1c04u,05:33:00,05:35:00,ca0j,2,Düsseldorf Hbf,,1
+1c04u,11:10:00,11:10:00,d3pp,16,Düsseldorf Hbf,1,
+1dcir,17:44:00,17:44:00,5rgf,0,Berlin Ostbahnhof,,1
+1dcir,23:17:00,23:19:00,10jg,9,Berlin Ostbahnhof,1,
+1dcir,23:23:00,23:27:00,6dnb,10,Berlin Ostbahnhof,1,
+1dcir,23:35:00,23:35:00,9g6m,11,Berlin Ostbahnhof,1,
+1dtkg,17:16:00,17:16:00,efmw,0,Köln Hbf,,1
+1dtkg,17:26:00,17:30:00,89hr,1,Köln Hbf,,1
+1dtkg,18:58:00,19:00:00,ccrx,2,Köln Hbf,,
+1dtkg,23:33:00,23:33:00,5rgf,14,Köln Hbf,1,
+1e59z,15:13:00,15:13:00,efmw,0,Mönchengladbach Hbf,,1
+1e59z,15:22:00,15:26:00,3gdt,1,Mönchengladbach Hbf,,1
+1e59z,15:38:00,15:39:00,9wdk,2,Mönchengladbach Hbf,,1
+1e59z,20:42:00,20:42:00,b7gs,13,Mönchengladbach Hbf,1,
+1g3hz,15:13:00,15:13:00,efmw,0,Köln Hbf,,1
+1g3hz,15:22:00,15:26:00,3gdt,1,Köln Hbf,,1
+1g3hz,15:38:00,15:39:00,9wdk,2,Köln Hbf,,1
+1g3hz,20:12:00,20:12:00,5rgf,9,Köln Hbf,1,
+1glgl,09:44:00,09:44:00,5rgf,0,Berlin Ostbahnhof,,1
+1glgl,13:59:00,14:01:00,ccrx,7,Berlin Ostbahnhof,,
+1glgl,15:17:00,15:21:00,6dnb,8,Berlin Ostbahnhof,1,
+1glgl,15:29:00,15:29:00,efmw,9,Berlin Ostbahnhof,1,
+1v37,06:19:00,06:19:00,efmw,0,Köln Hbf,,1
+1v37,06:27:00,06:31:00,89hr,1,Köln Hbf,,1
+1v37,06:54:00,06:56:00,9e27,2,Köln Hbf,,
+1v37,12:12:00,12:12:00,5rgf,10,Köln Hbf,1,
+1vhk,15:17:00,15:17:00,efmw,0,Köln Hbf,,1
+1vhk,15:27:00,15:31:00,3gdt,1,Köln Hbf,,1
+1vhk,16:58:00,17:00:00,ccrx,2,Köln Hbf,,
+1vhk,21:34:00,21:34:00,5rgf,14,Köln Hbf,1,
+21m,23:25:00,23:25:00,5rgf,0,Berlin Ostbahnhof,,1
+21m,29:28:00,29:30:00,10jg,18,Berlin Ostbahnhof,1,
+21m,29:34:00,29:37:00,e7f6,19,Berlin Ostbahnhof,1,
+21m,29:44:00,29:44:00,a1j4,20,Berlin Ostbahnhof,1,
+28h8,09:18:00,09:18:00,efmw,0,Düsseldorf Hbf,,1
+28h8,09:26:00,09:30:00,3gdt,1,Düsseldorf Hbf,,1
+28h8,10:58:00,11:00:00,ccrx,2,Düsseldorf Hbf,,
+28h8,15:11:00,15:11:00,d3pp,13,Düsseldorf Hbf,1,
+32pj,07:45:00,07:45:00,5rgf,0,Berlin Ostbahnhof,,1
+32pj,11:59:00,12:01:00,ccrx,7,Berlin Ostbahnhof,,
+32pj,13:17:00,13:21:00,6dnb,8,Berlin Ostbahnhof,1,
+32pj,13:29:00,13:29:00,efmw,9,Berlin Ostbahnhof,1,
+6piw,06:31:00,06:31:00,811x,0,Berlin Ostbahnhof,,1
+6piw,07:59:00,08:01:00,ccrx,2,Berlin Ostbahnhof,,
+6piw,09:21:00,09:25:00,e7f6,3,Berlin Ostbahnhof,1,
+6piw,09:33:00,09:33:00,9g6m,4,Berlin Ostbahnhof,1,
+6sev,12:48:00,12:48:00,d3pp,0,Berlin Ostbahnhof,,1
+6sev,17:59:00,18:01:00,2qo4,12,Berlin Ostbahnhof,1,
+6sev,18:27:00,18:31:00,e7f6,13,Berlin Ostbahnhof,1,
+6sev,18:40:00,18:40:00,9g6m,14,Berlin Ostbahnhof,1,
+7th6,19:50:00,19:50:00,d3pp,0,Berlin Ostbahnhof,,1
+7th6,25:20:00,25:22:00,10jg,12,Berlin Ostbahnhof,1,
+7th6,25:26:00,25:30:00,e7f6,13,Berlin Ostbahnhof,1,
+7th6,25:38:00,25:38:00,9g6m,14,Berlin Ostbahnhof,1,
+bp0,07:26:00,07:26:00,5rgf,0,Berlin Ostbahnhof,,1
+bp0,11:59:00,12:01:00,ccrx,11,Berlin Ostbahnhof,,
+bp0,13:17:00,13:21:00,6dnb,12,Berlin Ostbahnhof,1,
+bp0,13:29:00,13:29:00,efmw,13,Berlin Ostbahnhof,1,
+e264,06:24:00,06:24:00,5rgf,0,Berlin Ostbahnhof,,1
+e264,12:03:00,12:05:00,2qo4,12,Berlin Ostbahnhof,1,
+e264,12:27:00,12:31:00,6dnb,13,Berlin Ostbahnhof,1,
+e264,12:41:00,12:41:00,9g6m,14,Berlin Ostbahnhof,1,
+gkzj,15:50:00,15:50:00,d3pp,0,Berlin Ostbahnhof,,1
+gkzj,21:14:00,21:16:00,10jg,11,Berlin Ostbahnhof,1,
+gkzj,21:20:00,21:24:00,6dnb,12,Berlin Ostbahnhof,1,
+gkzj,21:32:00,21:32:00,9g6m,13,Berlin Ostbahnhof,1,
+hc2g,06:19:00,06:19:00,efmw,0,Düsseldorf Hbf,,1
+hc2g,06:27:00,06:31:00,89hr,1,Düsseldorf Hbf,,1
+hc2g,06:54:00,06:56:00,9e27,2,Düsseldorf Hbf,,
+hc2g,12:08:00,12:08:00,d3pp,13,Düsseldorf Hbf,1,
+hvlr,05:30:00,05:30:00,811x,0,Berlin Ostbahnhof,,1
+hvlr,08:12:00,08:14:00,bcf3,3,Berlin Ostbahnhof,1,
+hvlr,08:18:00,08:22:00,6dnb,4,Berlin Ostbahnhof,1,
+hvlr,08:31:00,08:31:00,9g6m,5,Berlin Ostbahnhof,1,
+ifj4,09:26:00,09:26:00,5rgf,0,Berlin Ostbahnhof,,1
+ifj4,13:59:00,14:01:00,ccrx,11,Berlin Ostbahnhof,,
+ifj4,15:17:00,15:21:00,6dnb,12,Berlin Ostbahnhof,1,
+ifj4,15:29:00,15:29:00,efmw,13,Berlin Ostbahnhof,1,
+jciu,19:54:00,19:54:00,efmw,0,Hannover Hbf,,1
+jciu,20:03:00,20:07:00,3gdt,1,Hannover Hbf,,1
+jciu,20:12:00,20:14:00,bcf3,2,Hannover Hbf,,1
+jciu,22:28:00,22:28:00,811x,6,Hannover Hbf,1,
+jmej,04:22:00,04:22:00,54y9,0,Köln Hbf,,1
+jmej,04:30:00,04:33:00,3gdt,1,Köln Hbf,,1
+jmej,04:38:00,04:40:00,7yce,2,Köln Hbf,,1
+jmej,10:12:00,10:12:00,5rgf,11,Köln Hbf,1,
+k3yu,11:44:00,11:44:00,5rgf,0,Berlin Ostbahnhof,,1
+k3yu,15:59:00,16:01:00,ccrx,7,Berlin Ostbahnhof,,
+k3yu,17:17:00,17:21:00,6dnb,8,Berlin Ostbahnhof,1,
+k3yu,17:29:00,17:29:00,9g6m,9,Berlin Ostbahnhof,1,
+k5ol,08:19:00,08:19:00,efmw,0,Düsseldorf Hbf,,1
+k5ol,08:27:00,08:31:00,89hr,1,Düsseldorf Hbf,,1
+k5ol,08:54:00,08:56:00,9e27,2,Düsseldorf Hbf,,
+k5ol,14:08:00,14:08:00,d3pp,13,Düsseldorf Hbf,1,
+kn95,11:18:00,11:18:00,efmw,0,Düsseldorf Hbf,,1
+kn95,11:27:00,11:31:00,89hr,1,Düsseldorf Hbf,,1
+kn95,12:58:00,13:00:00,ccrx,2,Düsseldorf Hbf,,
+kn95,17:10:00,17:10:00,d3pp,13,Düsseldorf Hbf,1,
+kxfp,04:24:00,04:24:00,5rgf,0,Berlin Ostbahnhof,,1
+kxfp,10:02:00,10:05:00,2qo4,14,Berlin Ostbahnhof,1,
+kxfp,10:27:00,10:31:00,6dnb,15,Berlin Ostbahnhof,1,
+kxfp,10:40:00,10:40:00,9g6m,16,Berlin Ostbahnhof,1,
+l0ft,18:20:00,18:20:00,efmw,0,Köln Hbf,,1
+l0ft,18:29:00,18:33:00,89hr,1,Köln Hbf,,1
+l0ft,18:54:00,18:56:00,9e27,2,Köln Hbf,,1
+l0ft,24:45:00,24:45:00,5rgf,14,Köln Hbf,1,
+l7ig,07:17:00,07:17:00,efmw,0,Düsseldorf Hbf,,1
+l7ig,07:27:00,07:31:00,89hr,1,Düsseldorf Hbf,,1
+l7ig,08:58:00,09:00:00,ccrx,2,Düsseldorf Hbf,,
+l7ig,13:11:00,13:11:00,d3pp,13,Düsseldorf Hbf,1,
+lu8b,10:48:00,10:48:00,d3pp,0,Berlin Ostbahnhof,,1
+lu8b,16:03:00,16:05:00,2qo4,12,Berlin Ostbahnhof,1,
+lu8b,16:27:00,16:31:00,6dnb,13,Berlin Ostbahnhof,1,
+lu8b,16:41:00,16:41:00,9g6m,14,Berlin Ostbahnhof,1,
+lv4p,03:13:00,03:13:00,efmw,0,Düsseldorf Hbf,,1
+lv4p,03:21:00,03:24:00,89hr,1,Düsseldorf Hbf,,1
+lv4p,03:29:00,03:31:00,ca0j,2,Düsseldorf Hbf,,1
+lv4p,09:10:00,09:10:00,d3pp,16,Düsseldorf Hbf,1,
+n9ql,15:44:00,15:44:00,5rgf,0,Berlin Ostbahnhof,,1
+n9ql,21:14:00,21:16:00,10jg,8,Berlin Ostbahnhof,1,
+n9ql,21:20:00,21:24:00,6dnb,9,Berlin Ostbahnhof,1,
+n9ql,21:32:00,21:32:00,9g6m,10,Berlin Ostbahnhof,1,
+p10h,12:19:00,12:19:00,efmw,0,Köln Hbf,,1
+p10h,12:27:00,12:31:00,89hr,1,Köln Hbf,,1
+p10h,12:54:00,12:56:00,9e27,2,Köln Hbf,,1
+p10h,18:12:00,18:12:00,5rgf,10,Köln Hbf,1,
+pg8g,04:22:00,04:22:00,54y9,0,Düsseldorf Hbf,,1
+pg8g,04:30:00,04:33:00,3gdt,1,Düsseldorf Hbf,,1
+pg8g,04:38:00,04:40:00,7yce,2,Düsseldorf Hbf,,1
+pg8g,10:09:00,10:09:00,d3pp,14,Düsseldorf Hbf,1,
+s4q5,05:26:00,05:26:00,5rgf,0,Berlin Ostbahnhof,,1
+s4q5,09:59:00,10:01:00,ccrx,11,Berlin Ostbahnhof,,
+s4q5,11:17:00,11:21:00,6dnb,12,Berlin Ostbahnhof,1,
+s4q5,11:29:00,11:29:00,efmw,13,Berlin Ostbahnhof,1,
+s7o5,18:48:00,18:48:00,d3pp,0,Berlin Ostbahnhof,,1
+s7o5,24:22:00,24:24:00,10jg,13,Berlin Ostbahnhof,1,
+s7o5,24:28:00,24:32:00,6dnb,14,Berlin Ostbahnhof,1,
+s7o5,24:40:00,24:40:00,9g6m,15,Berlin Ostbahnhof,1,
+sysa,23:39:00,23:39:00,54y9,0,Köln Hbf,,1
+sysa,23:46:00,23:50:00,89hr,1,Köln Hbf,,1
+sysa,23:55:00,23:57:00,ca0j,2,Köln Hbf,,1
+sysa,30:13:00,30:13:00,5rgf,20,Köln Hbf,1,
+ugld,10:19:00,10:19:00,efmw,0,Düsseldorf Hbf,,1
+ugld,10:27:00,10:31:00,3gdt,1,Düsseldorf Hbf,,1
+ugld,10:54:00,10:56:00,9e27,2,Düsseldorf Hbf,,
+ugld,16:08:00,16:08:00,d3pp,13,Düsseldorf Hbf,1,
+vqs,17:50:00,17:50:00,d3pp,0,Berlin Ostbahnhof,,1
+vqs,23:17:00,23:19:00,10jg,12,Berlin Ostbahnhof,1,
+vqs,23:23:00,23:27:00,6dnb,13,Berlin Ostbahnhof,1,
+vqs,23:35:00,23:35:00,9g6m,14,Berlin Ostbahnhof,1,
+wpec,16:19:00,16:19:00,efmw,0,Köln Hbf,,1
+wpec,16:27:00,16:31:00,3gdt,1,Köln Hbf,,1
+wpec,16:54:00,16:56:00,9e27,2,Köln Hbf,,1
+wpec,22:12:00,22:12:00,5rgf,10,Köln Hbf,1,
+z887,08:24:00,08:24:00,5rgf,0,Berlin Ostbahnhof,,1
+z887,13:59:00,14:01:00,2qo4,13,Berlin Ostbahnhof,1,
+z887,14:27:00,14:31:00,6dnb,14,Berlin Ostbahnhof,1,
+z887,14:40:00,14:40:00,9g6m,15,Berlin Ostbahnhof,1,
+1fhl,05:17:00,05:17:00,86kl,0,Decin hl.n.,,1
+1fhl,07:10:00,07:12:00,7mav,3,Decin hl.n.,,
+1fhl,07:21:00,07:28:00,8ge,4,Decin hl.n.,,
+1fhl,07:35:00,07:37:00,5579,5,Decin hl.n.,,
+1fhl,09:52:00,09:52:00,3ucf,10,Decin hl.n.,1,
+5vvt,09:02:00,09:02:00,dfxj,0,Praha hl.n.,,1
+5vvt,13:10:00,13:12:00,7mav,5,Praha hl.n.,,
+5vvt,13:21:00,13:28:00,8ge,6,Praha hl.n.,,
+5vvt,13:35:00,13:37:00,5579,7,Praha hl.n.,,
+5vvt,15:56:00,15:56:00,3ucf,12,Praha hl.n.,1,
+bsz3,18:02:00,18:02:00,3ucf,0,Hamburg-Altona,,1
+bsz3,20:20:00,20:23:00,btrt,5,Hamburg-Altona,,
+bsz3,20:31:00,20:37:00,a6yt,6,Hamburg-Altona,,
+bsz3,20:45:00,20:47:00,3yqa,7,Hamburg-Altona,,
+bsz3,22:41:00,22:41:00,86kl,10,Hamburg-Altona,1,
+cj2u,06:53:00,06:53:00,b08w,0,Hamburg-Altona,,1
+cj2u,08:20:00,08:22:00,btrt,2,Hamburg-Altona,,
+cj2u,08:28:00,08:37:00,a6yt,3,Hamburg-Altona,,
+cj2u,08:45:00,08:47:00,3yqa,4,Hamburg-Altona,,
+cj2u,10:41:00,10:41:00,86kl,7,Hamburg-Altona,1,
+hcil,13:19:00,13:19:00,86kl,0,Decin hl.n.,,1
+hcil,15:10:00,15:12:00,7mav,2,Decin hl.n.,,
+hcil,15:21:00,15:28:00,8ge,3,Decin hl.n.,,
+hcil,15:35:00,15:37:00,5579,4,Decin hl.n.,,
+hcil,17:53:00,17:53:00,3ucf,9,Decin hl.n.,1,
+hj9w,16:02:00,16:02:00,3ucf,0,Kiel Hbf,,1
+hj9w,18:20:00,18:22:00,btrt,5,Kiel Hbf,,
+hj9w,18:28:00,18:37:00,a6yt,6,Kiel Hbf,,
+hj9w,18:45:00,18:47:00,3yqa,7,Kiel Hbf,,
+hj9w,21:41:00,21:41:00,bh9g,10,Kiel Hbf,1,
+j4d2,13:02:00,13:02:00,dfxj,0,Praha hl.n.,,1
+j4d2,17:10:00,17:12:00,7mav,5,Praha hl.n.,,
+j4d2,17:22:00,17:28:00,8ge,6,Praha hl.n.,,
+j4d2,17:35:00,17:37:00,5579,7,Praha hl.n.,,
+j4d2,19:54:00,19:54:00,3ucf,12,Praha hl.n.,1,
+jd0j,12:02:00,12:02:00,3ucf,0,Padborg st,,1
+jd0j,14:20:00,14:22:00,btrt,5,Padborg st,,
+jd0j,14:28:00,14:37:00,a6yt,6,Padborg st,,
+jd0j,14:45:00,14:47:00,3yqa,7,Padborg st,,
+jd0j,18:53:00,18:53:00,dfxj,13,København H,1,
+kv4y,06:23:00,06:23:00,3sw,0,Decin hl.n.,,1
+kv4y,06:29:00,06:31:00,cawe,1,Decin hl.n.,,1
+kv4y,08:53:00,08:53:00,3ucf,7,Decin hl.n.,1,
+nm4g,08:02:00,08:02:00,3ucf,0,Padborg st,,1
+nm4g,10:20:00,10:22:00,btrt,5,Padborg st,,
+nm4g,10:28:00,10:37:00,a6yt,6,Padborg st,,
+nm4g,10:45:00,10:47:00,3yqa,7,Padborg st,,
+nm4g,14:53:00,14:53:00,dfxj,13,København H,1,
+p2vy,06:18:00,06:18:00,bh9g,0,Decin hl.n.,,1
+p2vy,09:10:00,09:12:00,7mav,3,Decin hl.n.,,
+p2vy,09:21:00,09:28:00,8ge,4,Decin hl.n.,,
+p2vy,09:35:00,09:37:00,5579,5,Decin hl.n.,,
+p2vy,11:54:00,11:54:00,3ucf,10,Decin hl.n.,1,
+s0r7,17:18:00,17:18:00,86kl,0,Decin hl.n.,,1
+s0r7,19:10:00,19:12:00,7mav,2,Decin hl.n.,,
+s0r7,19:21:00,19:28:00,8ge,3,Decin hl.n.,,
+s0r7,19:35:00,19:37:00,5579,4,Decin hl.n.,,
+s0r7,21:56:00,21:56:00,3ucf,9,Decin hl.n.,1,
+sg89,19:02:00,19:02:00,3ucf,0,Berlin Hbf,,1
+sg89,21:24:00,21:26:00,btrt,5,Berlin Hbf,1,
+sg89,21:33:00,21:33:00,1f5o,6,Berlin Hbf,1,
+ty85,14:02:00,14:02:00,3ucf,0,Hamburg-Altona,,1
+ty85,16:20:00,16:23:00,btrt,5,Hamburg-Altona,,
+ty85,16:31:00,16:37:00,a6yt,6,Hamburg-Altona,,
+ty85,16:45:00,16:47:00,3yqa,7,Hamburg-Altona,,
+ty85,18:38:00,18:38:00,86kl,9,Hamburg-Altona,1,
+tyci,10:02:00,10:02:00,3ucf,0,Hamburg-Altona,,1
+tyci,12:20:00,12:22:00,btrt,5,Hamburg-Altona,,
+tyci,12:28:00,12:37:00,a6yt,6,Hamburg-Altona,,
+tyci,12:45:00,12:47:00,3yqa,7,Hamburg-Altona,,
+tyci,14:39:00,14:39:00,86kl,9,Hamburg-Altona,1,
+vrl,09:18:00,09:18:00,86kl,0,Decin hl.n.,,1
+vrl,11:10:00,11:12:00,7mav,2,Decin hl.n.,,
+vrl,11:21:00,11:28:00,8ge,3,Decin hl.n.,,
+vrl,11:35:00,11:37:00,5579,4,Decin hl.n.,,
+vrl,13:53:00,13:53:00,3ucf,9,Decin hl.n.,1,
+11j0l,05:05:00,05:05:00,eshh,0,Hamburg-Altona,,1
+11j0l,09:58:00,10:00:00,72f9,9,Hamburg-Altona,,
+11j0l,10:05:00,10:09:00,9sg4,10,Hamburg-Altona,,
+11j0l,10:17:00,10:18:00,3yqa,11,Hamburg-Altona,,
+11j0l,12:21:00,12:21:00,86kl,15,Hamburg-Altona,1,
+12od9,05:36:00,05:36:00,86kl,0,München Hbf,,1
+12od9,07:38:00,07:39:00,7xcj,4,München Hbf,,
+12od9,07:50:00,07:55:00,6qdo,5,München Hbf,,
+12od9,08:59:00,09:01:00,6l14,6,München Hbf,,
+12od9,12:42:00,12:42:00,eshh,13,München Hbf,1,
+12ujz,18:00:00,18:00:00,5skr,0,Jena-Göschwitz,,1
+12ujz,18:09:00,18:12:00,6qdo,1,Jena-Göschwitz,,1
+12ujz,18:16:00,18:18:00,eh1k,2,Jena-Göschwitz,,1
+12ujz,20:49:00,20:49:00,9ena,7,Jena-Göschwitz,1,
+16zvy,21:36:00,21:36:00,86kl,0,Berlin Südkreuz,,1
+16zvy,23:41:00,23:43:00,7mav,5,Berlin Südkreuz,1,
+16zvy,23:53:00,23:57:00,6qdo,6,Berlin Südkreuz,1,
+16zvy,24:02:00,24:02:00,eh1k,7,Berlin Südkreuz,1,
+1fd8r,15:33:00,15:33:00,86kl,0,München Hbf,,1
+1fd8r,17:38:00,17:39:00,7mav,4,München Hbf,,
+1fd8r,17:50:00,17:55:00,6qdo,5,München Hbf,,
+1fd8r,18:59:00,19:01:00,6l14,6,München Hbf,,
+1fd8r,22:42:00,22:42:00,eshh,13,München Hbf,1,
+1g88z,09:14:00,09:14:00,eshh,0,Hamburg-Altona,,1
+1g88z,13:58:00,14:00:00,72f9,8,Hamburg-Altona,,
+1g88z,14:05:00,14:09:00,9sg4,9,Hamburg-Altona,,
+1g88z,14:18:00,14:19:00,3yqa,10,Hamburg-Altona,,
+1g88z,16:21:00,16:21:00,86kl,14,Hamburg-Altona,1,
+1hcnw,09:34:00,09:34:00,86kl,0,München Hbf,,1
+1hcnw,11:38:00,11:39:00,7mav,4,München Hbf,,
+1hcnw,11:50:00,11:55:00,6qdo,5,München Hbf,,
+1hcnw,12:59:00,13:01:00,6l14,6,München Hbf,,
+1hcnw,16:40:00,16:40:00,eshh,13,München Hbf,1,
+1hjke,23:19:00,23:19:00,5skr,0,München Hbf,,1
+1hjke,23:24:00,23:28:00,6qdo,1,München Hbf,,1
+1hjke,23:35:00,23:37:00,5579,2,München Hbf,,1
+1hjke,31:11:00,31:11:00,eshh,18,München Hbf,1,
+3rgn,23:12:00,23:12:00,eshh,0,Berlin Gesundbrunnen,,1
+3rgn,30:23:00,30:25:00,69lh,15,Berlin Gesundbrunnen,1,
+3rgn,30:29:00,30:32:00,1f5o,16,Berlin Gesundbrunnen,1,
+3rgn,30:36:00,30:36:00,1ru9,17,Berlin Gesundbrunnen,1,
+6gmy,07:06:00,07:06:00,9ena,0,Berlin Gesundbrunnen,,1
+6gmy,09:40:00,09:42:00,72f9,5,Berlin Gesundbrunnen,1,
+6gmy,09:47:00,09:50:00,1f5o,6,Berlin Gesundbrunnen,1,
+6gmy,09:54:00,09:54:00,bg9q,7,Berlin Gesundbrunnen,1,
+9n4p,07:54:00,07:54:00,69lh,0,Westerland(Sylt),,1
+9n4p,08:02:00,08:06:00,9sg4,1,Westerland(Sylt),,1
+9n4p,08:17:00,08:19:00,3yqa,2,Westerland(Sylt),,1
+9n4p,13:17:00,13:17:00,ax3r,10,Westerland(Sylt),1,
+a4uz,07:14:00,07:14:00,eshh,0,Hamburg-Altona,,1
+a4uz,11:58:00,12:00:00,72f9,8,Hamburg-Altona,,
+a4uz,12:05:00,12:09:00,9sg4,9,Hamburg-Altona,,
+a4uz,12:18:00,12:19:00,3yqa,10,Hamburg-Altona,,
+a4uz,14:21:00,14:21:00,86kl,14,Hamburg-Altona,1,
+b8ko,19:34:00,19:34:00,86kl,0,Berlin Südkreuz,,1
+b8ko,21:38:00,21:40:00,7mav,4,Berlin Südkreuz,1,
+b8ko,21:50:00,21:55:00,6qdo,5,Berlin Südkreuz,1,
+b8ko,22:00:00,22:00:00,cawe,6,Berlin Südkreuz,1,
+dl7l,05:58:00,05:58:00,69lh,0,Hamburg-Altona,,1
+dl7l,06:05:00,06:09:00,9sg4,1,Hamburg-Altona,,1
+dl7l,06:18:00,06:19:00,3yqa,2,Hamburg-Altona,,1
+dl7l,08:22:00,08:22:00,86kl,6,Hamburg-Altona,1,
+etye,06:30:00,06:30:00,agcs,0,Berlin Gesundbrunnen,,1
+etye,08:22:00,08:24:00,69lh,3,Berlin Gesundbrunnen,1,
+etye,08:30:00,08:38:00,1f5o,4,Berlin Gesundbrunnen,1,
+etye,08:43:00,08:43:00,1ru9,5,Berlin Gesundbrunnen,1,
+fipc,05:40:00,05:40:00,5skr,0,München Hbf Gl.5-10,,1
+fipc,05:46:00,05:52:00,8ge,1,München Hbf Gl.5-10,,1
+fipc,05:56:00,05:58:00,cawe,2,München Hbf Gl.5-10,,1
+fipc,10:42:00,10:42:00,gft,10,München Hbf Gl.5-10,1,
+j1bk,14:36:00,14:36:00,ax3r,0,Berlin Ostbahnhof,,1
+j1bk,19:54:00,19:56:00,bcf3,9,Berlin Ostbahnhof,1,
+j1bk,20:02:00,20:06:00,e7f6,10,Berlin Ostbahnhof,1,
+j1bk,20:13:00,20:13:00,bdko,11,Berlin Ostbahnhof,1,
+qgwz,13:34:00,13:34:00,86kl,0,München Hbf,,1
+qgwz,15:38:00,15:39:00,7mav,4,München Hbf,,
+qgwz,15:50:00,15:55:00,6qdo,5,München Hbf,,
+qgwz,16:59:00,17:01:00,6l14,6,München Hbf,,
+qgwz,20:41:00,20:41:00,eshh,13,München Hbf,1,
+sfux,17:12:00,17:12:00,eshh,0,Hamburg-Altona,,1
+sfux,21:58:00,22:00:00,72f9,8,Hamburg-Altona,,
+sfux,22:05:00,22:09:00,9sg4,9,Hamburg-Altona,,
+sfux,22:18:00,22:19:00,3yqa,10,Hamburg-Altona,,
+sfux,24:24:00,24:24:00,86kl,14,Hamburg-Altona,1,
+u6i5,19:51:00,19:51:00,8ge,0,Nürnberg Hbf,,1
+u6i5,19:56:00,19:58:00,eh1k,1,Nürnberg Hbf,,1
+u6i5,23:07:00,23:07:00,agim,7,Nürnberg Hbf,1,
+xnkn,13:14:00,13:14:00,eshh,0,Hamburg-Altona,,1
+xnkn,17:58:00,18:00:00,72f9,8,Hamburg-Altona,,
+xnkn,18:05:00,18:09:00,9sg4,9,Hamburg-Altona,,
+xnkn,18:18:00,18:19:00,3yqa,10,Hamburg-Altona,,
+xnkn,20:24:00,20:24:00,86kl,14,Hamburg-Altona,1,
+15kz9,04:35:00,04:35:00,bdko,0,Frankfurt(M) Flughafen Fernbf,,1
+15kz9,04:43:00,04:47:00,89hr,1,Frankfurt(M) Flughafen Fernbf,,1
+15kz9,04:52:00,04:54:00,7yce,2,Frankfurt(M) Flughafen Fernbf,,1
+15kz9,09:52:00,09:52:00,4m6f,11,Frankfurt(M) Flughafen Fernbf,1,
+7zwa,18:36:00,18:36:00,5pzb,0,Berlin Ostbahnhof,,1
+7zwa,25:16:00,25:18:00,bcf3,13,Berlin Ostbahnhof,1,
+7zwa,25:22:00,25:26:00,6dnb,14,Berlin Ostbahnhof,1,
+7zwa,25:34:00,25:34:00,a1j4,15,Berlin Ostbahnhof,1,
+121k,11:03:00,11:03:00,5pzb,0,Berlin Gesundbrunnen,,1
+121k,15:40:00,15:42:00,72f9,2,Berlin Gesundbrunnen,1,
+121k,15:47:00,15:51:00,1f5o,3,Berlin Gesundbrunnen,1,
+121k,15:57:00,15:57:00,1ru9,4,Berlin Gesundbrunnen,1,
+2prc,15:03:00,15:03:00,5pzb,0,Berlin Gesundbrunnen,,1
+2prc,19:40:00,19:42:00,72f9,2,Berlin Gesundbrunnen,1,
+2prc,19:47:00,19:51:00,1f5o,3,Berlin Gesundbrunnen,1,
+2prc,19:55:00,19:55:00,1ru9,4,Berlin Gesundbrunnen,1,
+gul0,12:00:00,12:00:00,5skr,0,Stuttgart Hbf,,1
+gul0,12:06:00,12:12:00,6qdo,1,Stuttgart Hbf,,1
+gul0,12:16:00,12:18:00,eh1k,2,Stuttgart Hbf,,1
+gul0,16:58:00,16:58:00,5pzb,4,Stuttgart Hbf,1,
+kk51,16:00:00,16:00:00,5skr,0,Stuttgart Hbf,,1
+kk51,16:06:00,16:12:00,6qdo,1,Stuttgart Hbf,,1
+kk51,16:16:00,16:18:00,eh1k,2,Stuttgart Hbf,,1
+kk51,20:57:00,20:57:00,5pzb,4,Stuttgart Hbf,1,
+nojc,07:03:00,07:03:00,5pzb,0,Berlin Gesundbrunnen,,1
+nojc,11:40:00,11:42:00,72f9,2,Berlin Gesundbrunnen,1,
+nojc,11:47:00,11:51:00,1f5o,3,Berlin Gesundbrunnen,1,
+nojc,11:55:00,11:55:00,1ru9,4,Berlin Gesundbrunnen,1,
+sw61,08:00:00,08:00:00,5skr,0,Stuttgart Hbf,,1
+sw61,08:06:00,08:12:00,6qdo,1,Stuttgart Hbf,,1
+sw61,08:16:00,08:18:00,eh1k,2,Stuttgart Hbf,,1
+sw61,12:59:00,12:59:00,5pzb,4,Stuttgart Hbf,1,
+113si,17:27:00,17:27:00,efmw,0,Koblenz Hbf,,1
+113si,17:37:00,17:41:00,3gdt,1,Koblenz Hbf,,1
+113si,18:01:00,18:03:00,9e27,2,Koblenz Hbf,,
+113si,24:29:00,24:29:00,ayh0,11,Koblenz Hbf,1,
+14ams,09:27:00,09:27:00,efmw,0,Bonn Hbf,,1
+14ams,09:37:00,09:41:00,89hr,1,Bonn Hbf,,1
+14ams,10:04:00,10:06:00,9e27,2,Bonn Hbf,,
+14ams,15:38:00,15:38:00,9ow8,9,Bonn Hbf,1,
+1b5bc,14:21:00,14:21:00,9ow8,0,Berlin Ostbahnhof,,1
+1b5bc,18:06:00,18:08:00,3rl,6,Berlin Ostbahnhof,,
+1b5bc,20:17:00,20:22:00,6dnb,7,Berlin Ostbahnhof,1,
+1b5bc,20:28:00,20:28:00,bdko,8,Berlin Ostbahnhof,1,
+1c5l8,05:27:00,05:27:00,efmw,0,Bonn Hbf,,1
+1c5l8,05:37:00,05:41:00,89hr,1,Bonn Hbf,,1
+1c5l8,05:45:00,05:47:00,7yce,2,Bonn Hbf,,1
+1c5l8,11:38:00,11:38:00,9ow8,10,Bonn Hbf,1,
+1ftnu,15:27:00,15:27:00,efmw,0,Koblenz Hbf,,1
+1ftnu,15:37:00,15:41:00,89hr,1,Koblenz Hbf,,1
+1ftnu,16:04:00,16:06:00,9e27,2,Koblenz Hbf,,
+1ftnu,22:22:00,22:22:00,ayh0,11,Koblenz Hbf,1,
+1h020,13:27:00,13:27:00,efmw,0,Bonn Hbf,,1
+1h020,13:37:00,13:41:00,89hr,1,Bonn Hbf,,1
+1h020,14:01:00,14:03:00,9e27,2,Bonn Hbf,,
+1h020,19:38:00,19:38:00,9ow8,9,Bonn Hbf,1,
+6j7l,12:21:00,12:21:00,9ow8,0,Berlin Ostbahnhof,,1
+6j7l,16:54:00,16:56:00,ccrx,6,Berlin Ostbahnhof,,
+6j7l,18:17:00,18:22:00,e7f6,7,Berlin Ostbahnhof,1,
+6j7l,18:28:00,18:28:00,9g6m,8,Berlin Ostbahnhof,1,
+crpg,09:42:00,09:42:00,ayh0,0,Berlin Ostbahnhof,,1
+crpg,14:06:00,14:08:00,3rl,9,Berlin Ostbahnhof,,
+crpg,16:17:00,16:22:00,6dnb,10,Berlin Ostbahnhof,1,
+crpg,16:28:00,16:28:00,9g6m,11,Berlin Ostbahnhof,1,
+gdye,18:21:00,18:21:00,9ow8,0,Berlin Ostbahnhof,,1
+gdye,22:06:00,22:08:00,3rl,6,Berlin Ostbahnhof,,
+gdye,24:17:00,24:21:00,6dnb,7,Berlin Ostbahnhof,1,
+gdye,24:27:00,24:27:00,9g6m,8,Berlin Ostbahnhof,1,
+juul,05:41:00,05:41:00,ayh0,0,Berlin Ostbahnhof,,1
+juul,10:06:00,10:08:00,3rl,9,Berlin Ostbahnhof,,
+juul,12:17:00,12:22:00,6dnb,10,Berlin Ostbahnhof,1,
+juul,12:28:00,12:28:00,9g6m,11,Berlin Ostbahnhof,1,
+mztz,08:21:00,08:21:00,9ow8,0,Berlin Ostbahnhof,,1
+mztz,12:54:00,12:56:00,ccrx,6,Berlin Ostbahnhof,,
+mztz,14:17:00,14:22:00,6dnb,7,Berlin Ostbahnhof,1,
+mztz,14:28:00,14:28:00,9g6m,8,Berlin Ostbahnhof,1,
+om43,11:27:00,11:27:00,efmw,0,Bonn Hbf,,1
+om43,11:37:00,11:41:00,89hr,1,Bonn Hbf,,1
+om43,12:04:00,12:06:00,9e27,2,Bonn Hbf,,
+om43,17:38:00,17:38:00,9ow8,9,Bonn Hbf,1,
+wly0,07:29:00,07:29:00,efmw,0,Bonn Hbf,,1
+wly0,07:37:00,07:41:00,3gdt,1,Bonn Hbf,,1
+wly0,08:04:00,08:06:00,9e27,2,Bonn Hbf,,
+wly0,13:38:00,13:38:00,9ow8,9,Bonn Hbf,1,
+yebx,16:21:00,16:21:00,9ow8,0,Berlin Ostbahnhof,,1
+yebx,22:12:00,22:14:00,bcf3,7,Berlin Ostbahnhof,1,
+yebx,22:18:00,22:22:00,6dnb,8,Berlin Ostbahnhof,1,
+yebx,22:28:00,22:28:00,9g6m,9,Berlin Ostbahnhof,1,
+11rrl,20:27:00,20:27:00,5skr,0,München Hbf,,1
+11rrl,20:32:00,20:36:00,6qdo,1,München Hbf,,1
+11rrl,20:40:00,20:42:00,cawe,2,München Hbf,,1
+11rrl,24:44:00,24:44:00,eshh,7,München Hbf,1,
+15dt2,08:30:00,08:30:00,eshh,0,Berlin Gesundbrunnen,,1
+15dt2,12:16:00,12:18:00,72f9,4,Berlin Gesundbrunnen,1,
+15dt2,12:23:00,12:27:00,1f5o,5,Berlin Gesundbrunnen,1,
+15dt2,12:31:00,12:31:00,bg9q,6,Berlin Gesundbrunnen,1,
+15fzc,07:25:00,07:25:00,eshh,0,Berlin Gesundbrunnen,,1
+15fzc,11:17:00,11:19:00,72f9,5,Berlin Gesundbrunnen,1,
+15fzc,11:24:00,11:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+15fzc,11:32:00,11:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+17hpo,19:25:00,19:25:00,eshh,0,Berlin Gesundbrunnen,,1
+17hpo,23:17:00,23:19:00,72f9,5,Berlin Gesundbrunnen,1,
+17hpo,23:24:00,23:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+17hpo,23:32:00,23:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+18srj,15:27:00,15:27:00,5skr,0,München Hbf,,1
+18srj,15:33:00,15:37:00,6qdo,1,München Hbf,,1
+18srj,15:41:00,15:43:00,cawe,2,München Hbf,,1
+18srj,19:31:00,19:31:00,eshh,6,München Hbf,1,
+1drt,12:27:00,12:27:00,5skr,0,München Hbf,,1
+1drt,12:32:00,12:36:00,6qdo,1,München Hbf,,1
+1drt,12:40:00,12:42:00,cawe,2,München Hbf,,1
+1drt,16:37:00,16:37:00,eshh,7,München Hbf,1,
+1ebqq,16:27:00,16:27:00,5skr,0,München Hbf,,1
+1ebqq,16:32:00,16:36:00,6qdo,1,München Hbf,,1
+1ebqq,16:40:00,16:42:00,cawe,2,München Hbf,,1
+1ebqq,20:37:00,20:37:00,eshh,7,München Hbf,1,
+1fo1b,19:26:00,19:26:00,5skr,0,München Hbf,,1
+1fo1b,19:32:00,19:36:00,6qdo,1,München Hbf,,1
+1fo1b,19:40:00,19:42:00,cawe,2,München Hbf,,1
+1fo1b,23:49:00,23:49:00,eshh,6,München Hbf,1,
+1fs5y,05:25:00,05:25:00,eshh,0,Berlin Gesundbrunnen,,1
+1fs5y,09:17:00,09:19:00,72f9,5,Berlin Gesundbrunnen,1,
+1fs5y,09:24:00,09:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+1fs5y,09:32:00,09:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+1g2bu,06:29:00,06:29:00,eshh,0,Berlin Gesundbrunnen,,1
+1g2bu,10:30:00,10:33:00,69lh,4,Berlin Gesundbrunnen,1,
+1g2bu,10:38:00,10:42:00,1f5o,5,Berlin Gesundbrunnen,1,
+1g2bu,10:46:00,10:46:00,bg9q,6,Berlin Gesundbrunnen,1,
+1gev1,13:25:00,13:25:00,eshh,0,Berlin Gesundbrunnen,,1
+1gev1,17:17:00,17:19:00,72f9,5,Berlin Gesundbrunnen,1,
+1gev1,17:24:00,17:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+1gev1,17:32:00,17:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+5c6s,14:30:00,14:30:00,eshh,0,Berlin Gesundbrunnen,,1
+5c6s,18:16:00,18:18:00,72f9,4,Berlin Gesundbrunnen,1,
+5c6s,18:23:00,18:27:00,1f5o,5,Berlin Gesundbrunnen,1,
+5c6s,18:31:00,18:31:00,bg9q,6,Berlin Gesundbrunnen,1,
+68g,11:26:00,11:26:00,5skr,0,München Hbf,,1
+68g,11:32:00,11:37:00,6qdo,1,München Hbf,,1
+68g,11:41:00,11:43:00,cawe,2,München Hbf,,1
+68g,15:31:00,15:31:00,eshh,6,München Hbf,1,
+6ryj,17:25:00,17:25:00,eshh,0,Berlin Gesundbrunnen,,1
+6ryj,21:17:00,21:19:00,72f9,5,Berlin Gesundbrunnen,1,
+6ryj,21:24:00,21:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+6ryj,21:32:00,21:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+9254,05:26:00,05:26:00,5skr,0,München Hbf,,1
+9254,05:32:00,05:36:00,6qdo,1,München Hbf,,1
+9254,05:40:00,05:42:00,cawe,2,München Hbf,,1
+9254,09:38:00,09:38:00,eshh,6,München Hbf,1,
+d3vk,12:30:00,12:30:00,eshh,0,Berlin Gesundbrunnen,,1
+d3vk,16:17:00,16:19:00,69lh,4,Berlin Gesundbrunnen,1,
+d3vk,16:24:00,16:28:00,1f5o,5,Berlin Gesundbrunnen,1,
+d3vk,16:32:00,16:32:00,bg9q,6,Berlin Gesundbrunnen,1,
+dm0,20:30:00,20:30:00,eshh,0,Berlin Gesundbrunnen,,1
+dm0,24:16:00,24:18:00,72f9,4,Berlin Gesundbrunnen,1,
+dm0,24:23:00,24:27:00,1f5o,5,Berlin Gesundbrunnen,1,
+dm0,24:31:00,24:31:00,bg9q,6,Berlin Gesundbrunnen,1,
+gu8s,10:27:00,10:27:00,5skr,0,München Hbf,,1
+gu8s,10:32:00,10:36:00,6qdo,1,München Hbf,,1
+gu8s,10:40:00,10:42:00,cawe,2,München Hbf,,1
+gu8s,14:37:00,14:37:00,eshh,7,München Hbf,1,
+j0rt,15:25:00,15:25:00,eshh,0,Berlin Gesundbrunnen,,1
+j0rt,19:17:00,19:19:00,72f9,5,Berlin Gesundbrunnen,1,
+j0rt,19:24:00,19:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+j0rt,19:32:00,19:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+j8cx,07:26:00,07:26:00,5skr,0,München Hbf,,1
+j8cx,07:32:00,07:36:00,6qdo,1,München Hbf,,1
+j8cx,07:40:00,07:42:00,cawe,2,München Hbf,,1
+j8cx,11:31:00,11:31:00,eshh,6,München Hbf,1,
+k9dy,10:30:00,10:30:00,eshh,0,Berlin Gesundbrunnen,,1
+k9dy,14:16:00,14:18:00,72f9,4,Berlin Gesundbrunnen,1,
+k9dy,14:23:00,14:27:00,1f5o,5,Berlin Gesundbrunnen,1,
+k9dy,14:31:00,14:31:00,bg9q,6,Berlin Gesundbrunnen,1,
+kym8,17:26:00,17:26:00,5skr,0,München Hbf,,1
+kym8,17:32:00,17:36:00,6qdo,1,München Hbf,,1
+kym8,17:40:00,17:42:00,cawe,2,München Hbf,,1
+kym8,21:31:00,21:31:00,eshh,6,München Hbf,1,
+lmgo,11:25:00,11:25:00,eshh,0,Berlin Gesundbrunnen,,1
+lmgo,15:17:00,15:19:00,72f9,5,Berlin Gesundbrunnen,1,
+lmgo,15:24:00,15:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+lmgo,15:32:00,15:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+mx5r,16:30:00,16:30:00,eshh,0,Berlin Gesundbrunnen,,1
+mx5r,20:17:00,20:19:00,69lh,4,Berlin Gesundbrunnen,1,
+mx5r,20:24:00,20:28:00,1f5o,5,Berlin Gesundbrunnen,1,
+mx5r,20:32:00,20:32:00,bg9q,6,Berlin Gesundbrunnen,1,
+n196,18:30:00,18:30:00,eshh,0,Berlin Gesundbrunnen,,1
+n196,22:16:00,22:18:00,72f9,4,Berlin Gesundbrunnen,1,
+n196,22:23:00,22:27:00,1f5o,5,Berlin Gesundbrunnen,1,
+n196,22:31:00,22:31:00,bg9q,6,Berlin Gesundbrunnen,1,
+n1cd,13:26:00,13:26:00,5skr,0,München Hbf,,1
+n1cd,13:32:00,13:36:00,6qdo,1,München Hbf,,1
+n1cd,13:40:00,13:42:00,cawe,2,München Hbf,,1
+n1cd,17:31:00,17:31:00,eshh,6,München Hbf,1,
+sh2n,09:26:00,09:26:00,5skr,0,München Hbf,,1
+sh2n,09:32:00,09:36:00,6qdo,1,München Hbf,,1
+sh2n,09:40:00,09:42:00,cawe,2,München Hbf,,1
+sh2n,13:31:00,13:31:00,eshh,6,München Hbf,1,
+std6,14:27:00,14:27:00,5skr,0,München Hbf,,1
+std6,14:32:00,14:36:00,6qdo,1,München Hbf,,1
+std6,14:40:00,14:42:00,cawe,2,München Hbf,,1
+std6,18:37:00,18:37:00,eshh,7,München Hbf,1,
+ukfz,18:27:00,18:27:00,5skr,0,München Hbf,,1
+ukfz,18:32:00,18:36:00,6qdo,1,München Hbf,,1
+ukfz,18:40:00,18:42:00,cawe,2,München Hbf,,1
+ukfz,22:37:00,22:37:00,eshh,7,München Hbf,1,
+x70y,06:18:00,06:18:00,5skr,0,München Hbf,,1
+x70y,06:23:00,06:34:00,6qdo,1,München Hbf,,1
+x70y,06:39:00,06:41:00,cawe,2,München Hbf,,1
+x70y,10:37:00,10:37:00,eshh,7,München Hbf,1,
+zl3w,09:25:00,09:25:00,eshh,0,Berlin Gesundbrunnen,,1
+zl3w,13:17:00,13:19:00,72f9,5,Berlin Gesundbrunnen,1,
+zl3w,13:24:00,13:28:00,1f5o,6,Berlin Gesundbrunnen,1,
+zl3w,13:32:00,13:32:00,bg9q,7,Berlin Gesundbrunnen,1,
+zt4a,08:28:00,08:28:00,5skr,0,München Hbf,,1
+zt4a,08:32:00,08:36:00,6qdo,1,München Hbf,,1
+zt4a,08:40:00,08:42:00,cawe,2,München Hbf,,1
+zt4a,12:37:00,12:37:00,eshh,7,München Hbf,1,
+1eu9l,13:49:00,13:49:00,cmxi,0,Berlin Hbf,,1
+1eu9l,14:57:00,15:00:00,efmw,3,Berlin Hbf,1,
+1eu9l,15:07:00,15:07:00,89hr,4,Berlin Hbf,1,
+1euon,09:51:00,09:51:00,cmxi,0,Berlin Hbf,,1
+1euon,10:57:00,11:00:00,54y9,3,Berlin Hbf,1,
+1euon,11:07:00,11:07:00,89hr,4,Berlin Hbf,1,
+40rg,12:50:00,12:50:00,6dnb,0,Rzepin,,1
+40rg,12:59:00,13:01:00,a1j4,1,Rzepin,,1
+40rg,14:06:00,14:06:00,cmxi,4,Rzepin,1,
+6w0s,17:49:00,17:49:00,cmxi,0,Berlin Hbf,,1
+6w0s,18:57:00,19:00:00,efmw,3,Berlin Hbf,1,
+6w0s,19:07:00,19:07:00,89hr,4,Berlin Hbf,1,
+dlkm,16:50:00,16:50:00,6dnb,0,Rzepin,,1
+dlkm,16:59:00,17:01:00,a1j4,1,Rzepin,,1
+dlkm,18:06:00,18:06:00,cmxi,4,Rzepin,1,
+k198,08:50:00,08:50:00,e7f6,0,Rzepin,,1
+k198,08:59:00,09:01:00,a1j4,1,Rzepin,,1
+k198,10:06:00,10:06:00,cmxi,4,Rzepin,1,
+1368b,08:42:00,08:42:00,8ge,0,Basel SBB,,1
+1368b,08:47:00,08:49:00,cawe,1,Basel SBB,,1
+1368b,15:47:00,15:47:00,7mrw,13,Basel SBB,1,
+15hew,06:16:00,06:16:00,7mrw,0,Berlin Hbf,,1
+15hew,13:14:00,13:16:00,69lh,12,Berlin Hbf,1,
+15hew,13:22:00,13:22:00,9sg4,13,Berlin Hbf,1,
+15mv4,12:42:00,12:42:00,8ge,0,Basel SBB,,1
+15mv4,12:47:00,12:50:00,cawe,1,Basel SBB,,1
+15mv4,19:47:00,19:47:00,7mrw,13,Basel SBB,1,
+19kjn,12:16:00,12:16:00,7mrw,0,Berlin Hbf,,1
+19kjn,19:14:00,19:16:00,69lh,10,Berlin Hbf,1,
+19kjn,19:22:00,19:22:00,9sg4,11,Berlin Hbf,1,
+1dnj7,08:16:00,08:16:00,7mrw,0,Berlin Hbf,,1
+1dnj7,15:12:00,15:14:00,69lh,10,Berlin Hbf,1,
+1dnj7,15:20:00,15:20:00,9sg4,11,Berlin Hbf,1,
+1ev3f,22:34:00,22:34:00,efmw,0,Basel SBB,,1
+1ev3f,22:40:00,22:44:00,3gdt,1,Basel SBB,,1
+1ev3f,22:49:00,22:51:00,ca0j,2,Basel SBB,,1
+1ev3f,32:47:00,32:47:00,7mrw,17,Basel SBB,1,
+1f50r,10:42:00,10:42:00,8ge,0,Basel SBB,,1
+1f50r,10:48:00,10:50:00,cawe,1,Basel SBB,,1
+1f50r,17:47:00,17:47:00,7mrw,13,Basel SBB,1,
+6z4o,10:16:00,10:16:00,7mrw,0,Berlin Hbf,,1
+6z4o,17:12:00,17:14:00,69lh,12,Berlin Hbf,1,
+6z4o,17:20:00,17:20:00,9sg4,13,Berlin Hbf,1,
+bgc6,16:16:00,16:16:00,7mrw,0,Berlin Hbf,,1
+bgc6,23:12:00,23:14:00,69lh,12,Berlin Hbf,1,
+bgc6,23:20:00,23:20:00,9sg4,13,Berlin Hbf,1,
+d26y,06:31:00,06:31:00,5skr,0,Basel SBB,,1
+d26y,06:38:00,06:42:00,6qdo,1,Basel SBB,,1
+d26y,06:48:00,06:50:00,cawe,2,Basel SBB,,1
+d26y,13:47:00,13:47:00,7mrw,14,Basel SBB,1,
+e44l,23:35:00,23:35:00,b1tr,0,Berlin Ostbahnhof,,1
+e44l,31:13:00,31:15:00,bcf3,10,Berlin Ostbahnhof,1,
+e44l,31:20:00,31:23:00,6dnb,11,Berlin Ostbahnhof,1,
+e44l,31:31:00,31:31:00,9g6m,12,Berlin Ostbahnhof,1,
+ghya,14:45:00,14:45:00,6qdo,0,Basel SBB,,1
+ghya,14:49:00,14:51:00,eh1k,1,Basel SBB,,1
+ghya,21:47:00,21:47:00,7mrw,13,Basel SBB,1,
+ngsm,18:45:00,18:45:00,6qdo,0,Karlsruhe Hbf,,1
+ngsm,18:49:00,18:51:00,eh1k,1,Karlsruhe Hbf,,1
+ngsm,23:59:00,23:59:00,4i6g,8,Karlsruhe Hbf,1,
+tke4,14:16:00,14:16:00,7mrw,0,Berlin Hbf,,1
+tke4,21:12:00,21:14:00,69lh,12,Berlin Hbf,1,
+tke4,21:20:00,21:20:00,9sg4,13,Berlin Hbf,1,
+ujvt,16:41:00,16:41:00,8ge,0,Basel SBB,,1
+ujvt,16:46:00,16:48:00,cawe,1,Basel SBB,,1
+ujvt,23:47:00,23:47:00,7mrw,13,Basel SBB,1,
+vr2t,05:59:00,05:59:00,4i6g,0,Berlin Hbf,,1
+vr2t,11:20:00,11:22:00,72f9,7,Berlin Hbf,1,
+vr2t,11:28:00,11:28:00,1f5o,8,Berlin Hbf,1,
+10yxi,06:56:00,06:56:00,eshh,0,Hamburg-Altona,,1
+10yxi,11:22:00,11:24:00,69lh,8,Hamburg-Altona,,
+10yxi,11:29:00,11:37:00,a6yt,9,Hamburg-Altona,,
+10yxi,11:45:00,11:46:00,3yqa,10,Hamburg-Altona,,
+10yxi,13:39:00,13:39:00,86kl,13,Hamburg-Altona,1,
+119hk,05:25:00,05:25:00,agcs,0,Hamburg-Altona,,1
+119hk,07:22:00,07:24:00,69lh,4,Hamburg-Altona,,
+119hk,07:29:00,07:37:00,a6yt,5,Hamburg-Altona,,
+119hk,07:45:00,07:46:00,3yqa,6,Hamburg-Altona,,
+119hk,09:40:00,09:40:00,86kl,9,Hamburg-Altona,1,
+15bhs,10:56:00,10:56:00,eshh,0,Hamburg-Altona,,1
+15bhs,15:22:00,15:24:00,69lh,8,Hamburg-Altona,,
+15bhs,15:29:00,15:37:00,a6yt,9,Hamburg-Altona,,
+15bhs,15:45:00,15:46:00,3yqa,10,Hamburg-Altona,,
+15bhs,17:40:00,17:40:00,86kl,13,Hamburg-Altona,1,
+1crf1,08:56:00,08:56:00,eshh,0,Hamburg-Altona,,1
+1crf1,13:22:00,13:24:00,69lh,8,Hamburg-Altona,,
+1crf1,13:29:00,13:37:00,a6yt,9,Hamburg-Altona,,
+1crf1,13:45:00,13:46:00,3yqa,10,Hamburg-Altona,,
+1crf1,15:40:00,15:40:00,86kl,13,Hamburg-Altona,1,
+3jed,16:56:00,16:56:00,eshh,0,Hamburg-Altona,,1
+3jed,21:22:00,21:24:00,69lh,8,Hamburg-Altona,,
+3jed,21:30:00,21:37:00,a6yt,9,Hamburg-Altona,,
+3jed,21:45:00,21:46:00,3yqa,10,Hamburg-Altona,,
+3jed,23:43:00,23:43:00,86kl,13,Hamburg-Altona,1,
+3ss2,07:18:00,07:18:00,bh9g,0,München Hbf,,1
+3ss2,10:10:00,10:11:00,7mav,4,München Hbf,,
+3ss2,10:21:00,10:29:00,8ge,5,München Hbf,,
+3ss2,10:33:00,10:35:00,cawe,6,München Hbf,,
+3ss2,15:03:00,15:03:00,eshh,14,München Hbf,1,
+72jb,14:18:00,14:18:00,86kl,0,München Hbf,,1
+72jb,16:10:00,16:11:00,7mav,3,München Hbf,,
+72jb,16:21:00,16:29:00,8ge,4,München Hbf,,
+72jb,16:33:00,16:35:00,cawe,5,München Hbf,,
+72jb,21:03:00,21:03:00,eshh,13,München Hbf,1,
+ct24,14:56:00,14:56:00,eshh,0,Hamburg-Altona,,1
+ct24,19:22:00,19:24:00,69lh,8,Hamburg-Altona,,
+ct24,19:29:00,19:37:00,a6yt,9,Hamburg-Altona,,
+ct24,19:45:00,19:46:00,3yqa,10,Hamburg-Altona,,
+ct24,21:40:00,21:40:00,86kl,13,Hamburg-Altona,1,
+db7o,20:18:00,20:18:00,86kl,0,Erfurt Hbf,,1
+db7o,22:11:00,22:13:00,7mav,3,Erfurt Hbf,,
+db7o,22:22:00,22:29:00,6qdo,4,Erfurt Hbf,,
+db7o,22:33:00,22:38:00,cawe,5,Erfurt Hbf,,
+db7o,24:40:00,24:40:00,agcs,9,Erfurt Hbf,1,
+ddfn,06:17:00,06:17:00,86kl,0,München Hbf,,1
+ddfn,08:10:00,08:11:00,7mav,3,München Hbf,,
+ddfn,08:21:00,08:29:00,8ge,4,München Hbf,,
+ddfn,08:33:00,08:35:00,cawe,5,München Hbf,,
+ddfn,13:03:00,13:03:00,eshh,13,München Hbf,1,
+evs2,18:18:00,18:18:00,86kl,0,Nürnberg Hbf,,1
+evs2,20:10:00,20:11:00,7mav,3,Nürnberg Hbf,,
+evs2,20:21:00,20:29:00,8ge,4,Nürnberg Hbf,,
+evs2,20:33:00,20:35:00,cawe,5,Nürnberg Hbf,,
+evs2,23:53:00,23:53:00,agim,12,Nürnberg Hbf,1,
+gbqg,18:56:00,18:56:00,eshh,0,Berlin Hbf,,1
+gbqg,23:22:00,23:24:00,69lh,8,Berlin Hbf,1,
+gbqg,23:29:00,23:29:00,a6yt,9,Berlin Hbf,1,
+hb3w,05:38:00,05:38:00,agim,0,Hamburg-Altona,,1
+hb3w,09:22:00,09:24:00,69lh,8,Hamburg-Altona,,
+hb3w,09:29:00,09:37:00,a6yt,9,Hamburg-Altona,,
+hb3w,09:45:00,09:46:00,3yqa,10,Hamburg-Altona,,
+hb3w,11:40:00,11:40:00,86kl,13,Hamburg-Altona,1,
+l1a2,12:18:00,12:18:00,86kl,0,München Hbf,,1
+l1a2,14:10:00,14:11:00,7mav,3,München Hbf,,
+l1a2,14:21:00,14:29:00,8ge,4,München Hbf,,
+l1a2,14:33:00,14:35:00,cawe,5,München Hbf,,
+l1a2,19:03:00,19:03:00,eshh,13,München Hbf,1,
+m3yu,12:56:00,12:56:00,eshh,0,Kiel Hbf,,1
+m3yu,17:22:00,17:24:00,69lh,8,Kiel Hbf,,
+m3yu,17:29:00,17:37:00,a6yt,9,Kiel Hbf,,
+m3yu,17:45:00,17:46:00,3yqa,10,Kiel Hbf,,
+m3yu,20:41:00,20:41:00,bh9g,14,Kiel Hbf,1,
+mmv6,06:09:00,06:09:00,5skr,0,München Hbf,,1
+mmv6,06:19:00,06:28:00,8ge,1,München Hbf,,1
+mmv6,06:33:00,06:35:00,5579,2,München Hbf,,1
+mmv6,11:03:00,11:03:00,eshh,10,München Hbf,1,
+mznp,16:18:00,16:18:00,86kl,0,München Hbf,,1
+mznp,18:10:00,18:11:00,7mav,3,München Hbf,,
+mznp,18:21:00,18:29:00,8ge,4,München Hbf,,
+mznp,18:33:00,18:35:00,cawe,5,München Hbf,,
+mznp,23:14:00,23:14:00,eshh,13,München Hbf,1,
+qrxy,10:18:00,10:18:00,86kl,0,München Hbf,,1
+qrxy,12:10:00,12:11:00,7mav,3,München Hbf,,
+qrxy,12:21:00,12:29:00,8ge,4,München Hbf,,
+qrxy,12:33:00,12:35:00,cawe,5,München Hbf,,
+qrxy,17:03:00,17:03:00,eshh,13,München Hbf,1,
+11rd8,28:59:00,28:59:00,3ucf,0,Berlin Hbf,,1
+11rd8,31:33:00,31:36:00,72f9,5,Berlin Hbf,1,
+11rd8,31:41:00,31:41:00,b0jl,6,Berlin Hbf,1,
+1fkm3,20:13:00,20:13:00,b0jl,0,Vac,,1
+1fkm3,20:20:00,20:24:00,72f9,1,Vac,,1
+1fkm3,31:59:00,31:59:00,9npt,13,Vac,1,
+10snu,10:01:00,10:01:00,5skr,0,Frankfurt(Main)Hbf,,1
+10snu,10:06:00,10:12:00,6qdo,1,Frankfurt(Main)Hbf,,
+10snu,10:16:00,10:18:00,eh1k,2,Frankfurt(Main)Hbf,,
+10snu,13:57:00,13:57:00,b1tr,3,Frankfurt(Main)Hbf,1,
+9rzv,13:38:00,13:38:00,depc,0,Berlin Gesundbrunnen,,1
+9rzv,17:40:00,17:42:00,72f9,2,Berlin Gesundbrunnen,1,
+9rzv,17:47:00,17:51:00,1f5o,3,Berlin Gesundbrunnen,1,
+9rzv,17:55:00,17:55:00,1ru9,4,Berlin Gesundbrunnen,1,
+k44u,14:01:00,14:01:00,5skr,0,Frankfurt(M) Flughafen Regionalbf,,1
+k44u,14:06:00,14:12:00,b0jl,1,Frankfurt(M) Flughafen Regionalbf,,
+k44u,14:16:00,14:18:00,72f9,2,Frankfurt(M) Flughafen Regionalbf,,
+k44u,18:28:00,18:28:00,depc,4,Frankfurt(M) Flughafen Regionalbf,1,
+w6ph,09:38:00,09:38:00,depc,0,Berlin Gesundbrunnen,,1
+w6ph,13:40:00,13:42:00,72f9,2,Berlin Gesundbrunnen,1,
+w6ph,13:47:00,13:51:00,1f5o,3,Berlin Gesundbrunnen,1,
+w6ph,13:55:00,13:55:00,1ru9,4,Berlin Gesundbrunnen,1,
+17mm8,12:28:00,12:28:00,agim,0,Hamburg-Altona,,1
+17mm8,15:58:00,16:00:00,72f9,4,Hamburg-Altona,,
+17mm8,16:05:00,16:09:00,9sg4,5,Hamburg-Altona,,
+17mm8,16:18:00,16:19:00,3yqa,6,Hamburg-Altona,,
+17mm8,18:22:00,18:22:00,86kl,10,Hamburg-Altona,1,
+bs5s,07:34:00,07:34:00,86kl,0,Nürnberg Hbf,,1
+bs5s,09:38:00,09:39:00,7mav,4,Nürnberg Hbf,,
+bs5s,09:51:00,09:56:00,3sw,5,Nürnberg Hbf,,
+bs5s,10:01:00,10:03:00,eh1k,6,Nürnberg Hbf,,
+bs5s,13:30:00,13:30:00,agim,10,Nürnberg Hbf,1,
+njcg,11:33:00,11:33:00,86kl,0,Nürnberg Hbf,,1
+njcg,13:38:00,13:39:00,7mav,4,Nürnberg Hbf,,
+njcg,13:51:00,13:56:00,6qdo,5,Nürnberg Hbf,,
+njcg,14:01:00,14:03:00,eh1k,6,Nürnberg Hbf,,
+njcg,17:30:00,17:30:00,agim,10,Nürnberg Hbf,1,
+s4o9,16:28:00,16:28:00,agim,0,Hamburg-Altona,,1
+s4o9,19:58:00,20:00:00,72f9,4,Hamburg-Altona,,
+s4o9,20:05:00,20:09:00,9sg4,5,Hamburg-Altona,,
+s4o9,20:18:00,20:19:00,3yqa,6,Hamburg-Altona,,
+s4o9,22:22:00,22:22:00,86kl,10,Hamburg-Altona,1,
+1b9fy,17:52:00,17:52:00,5t39,0,Berlin Südkreuz,,1
+1b9fy,22:38:00,22:40:00,7xcj,8,Berlin Südkreuz,1,
+1b9fy,22:50:00,22:54:00,6qdo,9,Berlin Südkreuz,1,
+1b9fy,22:59:00,22:59:00,cawe,10,Berlin Südkreuz,1,
+1c4jz,14:58:00,14:58:00,69lh,0,Hengelo,,1
+1c4jz,15:04:00,15:09:00,a6yt,1,Hengelo,,1
+1c4jz,15:18:00,15:19:00,3yqa,2,Hengelo,,1
+1c4jz,20:07:00,20:07:00,5t39,11,Hengelo,1,
+1h49s,04:59:00,04:59:00,69lh,0,Hengelo,,1
+1h49s,05:04:00,05:09:00,9sg4,1,Hengelo,,1
+1h49s,05:18:00,05:19:00,3yqa,2,Hengelo,,1
+1h49s,10:07:00,10:07:00,5t39,11,Hengelo,1,
+3y7u,10:58:00,10:58:00,69lh,0,Hengelo,,1
+3y7u,11:04:00,11:09:00,a6yt,1,Hengelo,,1
+3y7u,11:18:00,11:19:00,3yqa,2,Hengelo,,1
+3y7u,16:07:00,16:07:00,5t39,10,Hengelo,1,
+azht,07:52:00,07:52:00,5t39,0,Berlin Südkreuz,,1
+azht,12:38:00,12:40:00,7mav,8,Berlin Südkreuz,1,
+azht,12:51:00,12:56:00,6qdo,9,Berlin Südkreuz,1,
+azht,13:01:00,13:01:00,eh1k,10,Berlin Südkreuz,1,
+hys0,08:58:00,08:58:00,69lh,0,Hengelo,,1
+hys0,09:04:00,09:09:00,a6yt,1,Hengelo,,1
+hys0,09:18:00,09:19:00,3yqa,2,Hengelo,,1
+hys0,14:07:00,14:07:00,5t39,11,Hengelo,1,
+yk2o,13:52:00,13:52:00,5t39,0,Berlin Südkreuz,,1
+yk2o,18:38:00,18:40:00,7xcj,10,Berlin Südkreuz,1,
+yk2o,18:50:00,18:54:00,6qdo,11,Berlin Südkreuz,1,
+yk2o,19:00:00,19:00:00,cawe,12,Berlin Südkreuz,1,
+zwy8,11:52:00,11:52:00,5t39,0,Berlin Südkreuz,,1
+zwy8,16:38:00,16:40:00,7xcj,8,Berlin Südkreuz,1,
+zwy8,16:50:00,16:54:00,6qdo,9,Berlin Südkreuz,1,
+zwy8,17:00:00,17:00:00,cawe,10,Berlin Südkreuz,1,
+17hoo,18:36:00,18:36:00,86kl,0,Berlin Südkreuz,,1
+17hoo,20:38:00,20:40:00,7xcj,4,Berlin Südkreuz,1,
+17hoo,20:51:00,20:54:00,6qdo,5,Berlin Südkreuz,1,
+17hoo,21:00:00,21:00:00,cawe,6,Berlin Südkreuz,1,
+6dgv,06:34:00,06:34:00,86kl,0,Berlin Südkreuz,,1
+6dgv,08:39:00,08:41:00,7xcj,6,Berlin Südkreuz,1,
+6dgv,08:51:00,08:55:00,6qdo,7,Berlin Südkreuz,1,
+6dgv,09:00:00,09:00:00,cawe,8,Berlin Südkreuz,1,
+7vw2,12:58:00,12:58:00,69lh,0,Hamburg-Altona,,1
+7vw2,13:04:00,13:09:00,a6yt,1,Hamburg-Altona,,1
+7vw2,13:18:00,13:19:00,3yqa,2,Hamburg-Altona,,1
+7vw2,15:24:00,15:24:00,86kl,6,Hamburg-Altona,1,
+g88u,06:58:00,06:58:00,69lh,0,Hamburg-Altona,,1
+g88u,07:04:00,07:09:00,a6yt,1,Hamburg-Altona,,1
+g88u,07:18:00,07:19:00,3yqa,2,Hamburg-Altona,,1
+g88u,09:21:00,09:21:00,86kl,6,Hamburg-Altona,1,
+mb9o,16:58:00,16:58:00,69lh,0,Hamburg-Altona,,1
+mb9o,17:04:00,17:09:00,a6yt,1,Hamburg-Altona,,1
+mb9o,17:18:00,17:19:00,3yqa,2,Hamburg-Altona,,1
+mb9o,19:20:00,19:20:00,86kl,6,Hamburg-Altona,1,
+qess,18:58:00,18:58:00,69lh,0,Hamburg-Altona,,1
+qess,19:04:00,19:09:00,a6yt,1,Hamburg-Altona,,1
+qess,19:18:00,19:19:00,3yqa,2,Hamburg-Altona,,1
+qess,21:24:00,21:24:00,86kl,7,Hamburg-Altona,1,
+sf1e,08:37:00,08:37:00,86kl,0,Berlin Südkreuz,,1
+sf1e,10:38:00,10:40:00,7xcj,4,Berlin Südkreuz,1,
+sf1e,10:50:00,10:54:00,6qdo,5,Berlin Südkreuz,1,
+sf1e,11:00:00,11:00:00,cawe,6,Berlin Südkreuz,1,
+texc,12:37:00,12:37:00,86kl,0,Berlin Südkreuz,,1
+texc,14:38:00,14:40:00,7xcj,4,Berlin Südkreuz,1,
+texc,14:50:00,14:54:00,6qdo,5,Berlin Südkreuz,1,
+texc,15:00:00,15:00:00,cawe,6,Berlin Südkreuz,1,

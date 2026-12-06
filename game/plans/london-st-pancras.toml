@@ -1,0 +1,189 @@
+# London St Pancras International: the Midland main line's and High Speed 1's terminus under Barlow's shed, and Thameslink's through platforms A and B below. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Canal Tunnels (Great Northern), L2 High Speed 1, L3/L4 North London Line (freight), L5 Thameslink north (Bedford), L6 Thameslink south (Farringdon), L7 Midland Main Line.
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "eu-pa-in"
+cat = "AV"
+brand = "International"
+from = "L2"
+every = 60
+offset = 5
+dwell = 10
+len = 390
+platforms = ["5", "6", "7", "8", "9", "10"]
+origin = "Paris Nord"
+dest = "London St Pancras International"
+numbers = [9001, 9999, 2]
+turn = "eu-pa-out"
+turn_min = 40
+
+[[service]]
+id = "eu-pa-out"
+cat = "AV"
+brand = "International"
+to = "L2"
+every = 60
+offset = 45
+len = 390
+platforms = ["5", "6", "7", "8", "9", "10"]
+origin = "London St Pancras International"
+dest = "Paris Nord"
+numbers = [9002, 10000, 2]
+
+[[service]]
+id = "eu-bx-in"
+cat = "AV"
+brand = "International"
+from = "L2"
+every = 120
+offset = 35
+dwell = 10
+len = 390
+platforms = ["5", "6", "7", "8", "9", "10"]
+origin = "Bruxelles-Midi"
+dest = "London St Pancras International"
+numbers = [9101, 10099, 2]
+turn = "eu-bx-out"
+turn_min = 45
+
+[[service]]
+id = "eu-bx-out"
+cat = "AV"
+brand = "International"
+to = "L2"
+every = 120
+offset = 80
+len = 390
+platforms = ["5", "6", "7", "8", "9", "10"]
+origin = "London St Pancras International"
+dest = "Bruxelles-Midi"
+numbers = [9102, 10100, 2]
+
+[[service]]
+id = "hs-ash-in"
+cat = "AV"
+brand = "High Speed"
+from = "L2"
+every = 20
+offset = 8
+dwell = 4
+len = 240
+platforms = ["11", "12", "13"]
+origin = "Ashford International"
+dest = "London St Pancras International"
+numbers = [1201, 2199, 2]
+turn = "hs-ash-out"
+turn_min = 12
+
+[[service]]
+id = "hs-ash-out"
+cat = "AV"
+brand = "High Speed"
+to = "L2"
+every = 20
+offset = 0
+len = 240
+platforms = ["11", "12", "13"]
+origin = "London St Pancras International"
+dest = "Ashford International"
+numbers = [1202, 2200, 2]
+
+[[service]]
+id = "mml-sh-in"
+cat = "IC"
+brand = "Intercity Midland"
+from = "L7"
+every = 30
+offset = 3
+dwell = 4
+len = 222
+platforms = ["1", "2", "3", "4"]
+origin = "Sheffield"
+dest = "London St Pancras International"
+numbers = [1301, 2299, 2]
+turn = "mml-sh-out"
+turn_min = 20
+
+[[service]]
+id = "mml-sh-out"
+cat = "IC"
+brand = "Intercity Midland"
+to = "L7"
+every = 30
+offset = 23
+len = 222
+platforms = ["1", "2", "3", "4"]
+origin = "London St Pancras International"
+dest = "Sheffield"
+numbers = [1302, 2300, 2]
+
+[[service]]
+id = "mml-co-in"
+cat = "REG"
+brand = "Regional"
+from = "L7"
+every = 30
+offset = 18
+dwell = 4
+len = 240
+platforms = ["1", "2", "3", "4"]
+origin = "Corby"
+dest = "London St Pancras International"
+numbers = [1401, 2399, 2]
+turn = "mml-co-out"
+turn_min = 18
+
+[[service]]
+id = "mml-co-out"
+cat = "REG"
+brand = "Regional"
+to = "L7"
+every = 30
+offset = 6
+len = 240
+platforms = ["1", "2", "3", "4"]
+origin = "London St Pancras International"
+dest = "Corby"
+numbers = [1402, 2400, 2]
+
+[[service]]
+id = "tl-bb"
+cat = "SUB"
+brand = "Thameslink"
+from = "L5"
+to = "L6"
+every = 8
+offset = 2
+dwell = 1
+len = 240
+platforms = ["A"]
+platforms_back = ["B"]
+origin = "Bedford"
+dest = "Brighton"
+numbers = [1501, 2499, 2]
+reverse = true
+offset_back = 6
+
+[[service]]
+id = "tl-cb"
+cat = "SUB"
+brand = "Thameslink"
+from = "L1"
+to = "L6"
+every = 30
+offset = 14
+dwell = 1
+len = 240
+platforms = ["A"]
+platforms_back = ["B"]
+origin = "Cambridge"
+dest = "Horsham"
+numbers = [1601, 2599, 2]
+reverse = true
+offset_back = 29

@@ -1,0 +1,84 @@
+stop_name,parent_station,stop_id,stop_lat,stop_lon,location_type,platform_code
+Basel SBB,7xwp,7mrw,47.547413,7.589563,,
+Berlin Gesundbrunnen,cpbs,1ru9,52.548386,13.390704,,10
+Berlin Gesundbrunnen,cpbs,5skr,52.54869,13.390501,,7
+Berlin Gesundbrunnen,cpbs,bpmk,52.548485,13.390691,,9
+Berlin Hbf,auly,6dnb,52.524788,13.369667,,11
+Berlin Hbf,auly,6qdo,52.525097,13.369321,,4
+Berlin Hbf,auly,e7f6,52.52488,13.369627,,12
+Berlin Hbf (tief),auly,b0jl,52.52496,13.368911,,1
+Berlin Hbf (tief) Gl. 2,auly,3sw,52.524998,13.369061,,2
+Berlin Hbf (tief) Gl. 3,auly,8ge,52.52506,13.369167,,3
+Berlin Hbf (tief) Gl. 5,auly,1f5o,52.52511,13.369472,,5
+Berlin Hbf (tief) Gl. 6,auly,a6yt,52.525143,13.369612,,6
+Berlin Hbf (tief) Gl. 7,auly,86g8,52.52519,13.369752,,7
+Berlin Hbf (tief) Gl. 8,auly,9sg4,52.525223,13.369887,,8
+Berlin Hbf Gl. 11,auly,89hr,52.524967,13.369527,,13
+Berlin Hbf Gl. 12,auly,3gdt,52.52507,13.369501,,14
+Berlin Ostbahnhof,12kf,9g6m,52.510178,13.434942,,2
+Berlin Ostbahnhof Gl. 1,12kf,a1j4,52.510242,13.434586,,1
+Berlin Ostbahnhof Gl. 3,12kf,bdko,52.510254,13.435024,,3
+Berlin Ostbahnhof Gl. 6,12kf,efmw,52.510414,13.435172,,6
+Berlin Ostbahnhof Gl. 7,12kf,54y9,52.510475,13.43524,,7
+Berlin Spandau Gl. 4,9gxu,9wdk,52.5346,13.197163,,4
+Berlin Spandau Gl. 5,9gxu,7mav,52.534542,13.197124,,5
+Berlin Spandau Gl. 6,9gxu,7xcj,52.534485,13.1971,,6
+Berlin Südkreuz,60q4,eh1k,52.475887,13.365455,,4
+Berlin Südkreuz Gl. 3,60q4,5579,52.475925,13.365291,,3
+Berlin Südkreuz Gl. 5,60q4,cawe,52.475685,13.365454,,5
+Berlin Südkreuz Gl. 6,60q4,69lh,52.47565,13.365612,,6
+Berlin Südkreuz Gl. 7,60q4,72f9,52.475433,13.365603,,7
+Berlin Südkreuz Gl. 8,60q4,btrt,52.475407,13.365754,,8
+Berlin Zoologischer Garten,4esd,bcf3,52.50762,13.332927,,1
+Berlin Zoologischer Garten Gl. 2,4esd,10jg,52.507652,13.332804,,2
+Berlin Zoologischer Garten Gl. 3,4esd,7yce,52.50768,13.332686,,3
+Berlin Zoologischer Garten Gl. 4,4esd,ca0j,52.507717,13.332555,,4
+Berlin-Charlottenburg,axne,2n2j,52.504032,13.301903,,1
+Bonn Hbf,dofc,9ow8,50.73275,7.096295,,
+Braunschweig Hbf,6vkz,3rl,52.252216,10.540295,,
+"Charlottenburg Bahnhof Stuttgarter Pl., Berlin",axne,2d5j,52.504173,13.301819,,3
+Chemnitz Hbf,5yjy,4rdj,50.839695,12.930877,,
+Darmstadt Hbf,b0i9,9apx,49.8725,8.629636,,
+Decin hl.n.,9u4i,3ucf,50.773415,14.201247,,
+Dresden Hbf,3o1k,b08w,51.04056,13.732035,,
+Düsseldorf Hbf,bxar,d3pp,51.219963,6.794319,,
+Eisenach Hbf,8200,8bit,50.97692,10.331986,,
+Flughafen BER,7ll5,57td,52.364323,13.509145,,4
+Flughafen BER,7ll5,64ie,52.36424,13.509191,,3
+Frankfurt(M) Flughafen Fernbf,5bho,4m6f,50.053165,8.570185,,
+Frankfurt(M) Flughafen Regionalbf,69q,depc,50.05122,8.571251,,
+Frankfurt(Main)Hbf,au60,b1tr,50.10668,8.662828,,
+"Gesundbrunnen Bahnhof Badstr., Berlin",cpbs,bg9q,52.548573,13.390519,,8
+Halle(Saale)Hbf,3mej,6l14,51.47751,11.987085,,
+Hamburg-Altona(S),dtkj,86kl,53.551853,9.934554,,
+Hannover Hbf,7jtv,811x,52.376762,9.741021,,
+Hauptbahnhof,a0nn,agcs,50.971928,11.037424,,
+Hauptbahnhof A1,8kl6,bh9g,54.315235,10.131234,,
+Hengelo,9fe,5t39,52.261852,6.793726,,
+Jena-Göschwitz,2jp1,9ena,50.88394,11.593537,,
+Karlsruhe Hbf,4c7m,4i6g,48.993515,8.402181,,
+Koblenz Hbf,3z5e,ayh0,50.35093,7.588345,,
+Köln Hbf,5bi0,5rgf,50.94303,6.958729,,
+Ludwigslust,dlco,2412,53.33467,11.494491,,
+Magdeburg Hbf,2xby,ccrx,52.130512,11.626963,,
+Mönchengladbach Hbf,8ch8,b7gs,51.196583,6.446111,,
+München Hbf,5w8n,eshh,48.140232,11.558335,,
+München Hbf Gl.5-10,5w8n,gft,48.13993,11.554814,,
+Nürnberg Hbf,4r4d,agim,49.445618,11.082989,,
+Ostseebad Binz,a2sy,7l07,54.40482,13.600507,,
+Padborg st,bbq8,dfxj,54.82425,9.358803,,
+Potsdam Hbf Gl. 3,but3,9e27,52.391666,13.066749,,3
+Potsdam Hbf Gl. 4,but3,2qo4,52.391422,13.066721,,4
+Rostock Hbf,27p3,cr99,54.078247,12.131079,,
+Rzepin,9v1o,cmxi,52.350224,14.815073,,
+S+U Berlin Hauptbahnhof,,auly,52.525604,13.369075,1,
+Saarbrücken Hbf,vly,8b3b,49.241352,6.991011,,12
+Saarbrücken Hbf,vly,brab,49.241283,6.991011,,5
+Schwerin Hbf,d4va,bkuv,53.63474,11.407455,,
+"Spandau S+U Rathaus Spandau Position 1, Berlin",9gxu,3yqa,52.534668,13.197191,,3
+Stralsund Hbf,1nyl,aqbq,54.30829,13.078022,,
+Strasbourg,bn23,445z,48.58534,7.734067,,
+Stuttgart Hbf,cqw,5pzb,48.78478,9.182757,,
+Vac,4jwg,9npt,47.782726,19.13306,,
+Warnemünde,4w7z,asi8,54.176853,12.091271,,
+Westerland(Sylt),dlfn,ax3r,54.906837,8.310925,,

@@ -198,3 +198,321 @@ stops = ["1"]
 line = "L2"
 cat = "COM"
 operator = "Metro-North"
+
+# Europe's capitals. Paris and Berlin run on their operators' open timetables (rows unchanged,
+# DATA.md): the trains' kinds, brands and platforms are read from them by [[station.feed.kinds]]
+# (first match wins, against "agency|route|route name|route type|stop|train"), and the lines
+# they come and go by from the stops before and after the station ([[station.feed.via]]).
+[[station]]
+id = "paris-nord"
+bundle = "../stations/paris-nord.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-nord/"
+stops = ["StopArea:OCE87271007"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "TGV INOUI", cat = "AV", brand = "TGV INOUI", platforms = ["7", "8", "9", "10", "11", "12", "13"] },
+  { match = "OUIGO", cat = "AV", brand = "OUIGO", platforms = ["7", "8", "9", "10", "11", "12", "13"] },
+  { match = "INTERCITES", cat = "IC", brand = "Intercités", platforms = ["14", "15", "16", "17", "18", "19"] },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["14", "15", "16", "17", "18", "19", "20", "21"] },
+]
+via = [
+  { stop = "Lille|Arras|TGV|Aéroport|Calais|Dunkerque|Valenciennes|Douai|Bruxelles|Lens|Béthune|Hazebrouck|Tourcoing|Croix", line = "Lille (LGV Nord)" },
+  { stop = "Creil|Chantilly|Orry|Survilliers|Amiens|Compiègne|Beauvais|Saint-Quentin|Longueau|Clermont|Pont-Sainte|Laigneville|Liancourt", line = "Creil / Amiens" },
+  { stop = "Aulnay|Bourget|Mitry|Crépy|Laon|Soissons|Villers-Cotterêts|Nanteuil", line = "Aulnay / Crépy" },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/transilien-paris-nord/"
+stops = ["IDFM:71410"]
+operator = "Transilien"
+cat = "SUB"
+headsign = false
+kinds = [
+  { match = "^Transilien\\|H\\|", cat = "SUB", brand = "Transilien H", platforms = ["30", "31", "32", "33", "34", "35", "36"] },
+  { match = "^Transilien\\|K\\|", cat = "SUB", brand = "Transilien K", platforms = ["30", "31", "32", "33", "34", "35", "36"] },
+  { match = ".", skip = true },
+]
+via = [
+  { stop = "Saint-Denis|Épinay|Ermont|Deuil|Sarcelles|Pierrefitte|Montmagny|Persan|Pontoise|Luzarches|Stade|Sevran-Livry", line = "Saint-Denis / Ermont" },
+  { stop = "Aulnay|Bourget|Mitry|Crépy|Drancy|Blanc-Mesnil|Villeparisis|Vert-Galant", line = "Aulnay / Crépy" },
+  { stop = "Creil|Chantilly|Orry|Survilliers|Amiens|Compiègne|Beauvais|Saint-Quentin|Laon|Clermont", line = "Creil / Amiens" },
+]
+
+# Berlin Hauptbahnhof: gtfs.de's long-distance and regional feeds (DELFI e.V., CC BY 4.0), with
+# their platforms; the trains have no numbers there, so a train is named by its line and its time.
+[[station]]
+id = "berlin-hbf"
+bundle = "../stations/berlin-hbf.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/de-fv-berlin-hbf/"
+stops = ["auly"]
+operator = "DB"
+cat = "IC"
+platforms = true
+number = "route"
+kinds = [
+  { match = "\\|ICE", cat = "AV", brand = "ICE", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|ECE|\\|EC\\b", cat = "IC", brand = "EC", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|NJ|\\|EN\\b", cat = "IC", brand = "Nightjet", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = ".", cat = "IC", brand = "IC", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/de-rv-berlin-hbf/"
+stops = ["auly"]
+operator = "DB"
+cat = "REG"
+platforms = true
+number = "route"
+kinds = [
+  { match = "\\|S15\\|", skip = true },
+  { match = "\\|S(3|9)\\|", skip = true },
+  { match = "^S Bahn Berlin", cat = "SUB", brand = "S-Bahn", lines = ["S-Bahn: Friedrichstraße", "S-Bahn: Bellevue / Zoo"] },
+  { match = "\\|FLX", cat = "IC", brand = "FlixTrain", lines = ["Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|NJ", cat = "IC", brand = "Nightjet", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|FEX", cat = "REG", brand = "FEX", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|RB", cat = "REG", brand = "RB", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "\\|RE", cat = "REG", brand = "RE", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = "^DB Fernverkehr", cat = "IC", brand = "IC", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+  { match = ".", cat = "REG", brand = "RE", lines = ["Ostbahnhof (Stadtbahn)", "Spandau / Zoo (Stadtbahn)", "Gesundbrunnen / Nordring", "Südkreuz"] },
+]
+
+# The other Paris termini, the same way: SNCF Voyageurs (TGV INOUI, OUIGO, Lyria, ICE, Intercités,
+# TER) and the Transilien (not the RER), ODbL. The platforms each kind of train uses are the game's
+# reading of the station (the feeds give none).
+[[station]]
+id = "paris-est"
+bundle = "../stations/paris-est.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-est/"
+stops = ["StopArea:OCE87113001"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "TGV INOUI", cat = "AV", brand = "TGV INOUI", platforms = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"] },
+  { match = "OUIGO", cat = "AV", brand = "OUIGO", platforms = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"] },
+  { match = "OCELyria", cat = "AV", brand = "Lyria", platforms = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"] },
+  { match = "OCEICE", cat = "AV", brand = "ICE", platforms = ["5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"] },
+  { match = "INTERCITES de nuit", cat = "IC", brand = "Intercités de nuit", platforms = ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"] },
+  { match = "INTERCITES", cat = "IC", brand = "Intercités", platforms = ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"] },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"] },
+]
+via = [
+  { stop = "Strasbourg|Château-Thierry|Champagne|Reims|Metz|Nancy|Meuse|Forbach|Sarrebruck|La Ferté|Lorraine|Chelles|Meaux|Épernay|Francfort|Frankfurt|Mannheim|Luxembourg|Colmar", line = "Strasbourg / LGV Est" },
+  { stop = "Nogent-sur-Seine|Longueville|Verneuil|Tournan|Troyes|Provins|Gretz|Mulhouse|Belfort|Chaumont|Romilly", line = "Troyes / Mulhouse" },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/transilien-paris-est/"
+stops = ["IDFM:71359"]
+operator = "Transilien"
+cat = "SUB"
+headsign = false
+kinds = [
+  { match = "^Transilien\\|P\\|", cat = "SUB", brand = "Transilien P", platforms = ["21", "22", "23", "24", "25", "26", "27", "28", "29", "30"] },
+  { match = ".", skip = true },
+]
+via = [
+  { stop = "Chelles|Meaux|Château-Thierry|La Ferté|Lagny|Esbly|Coulommiers", line = "Strasbourg / LGV Est" },
+  { stop = "Verneuil|Tournan|Longueville|Provins|Gretz|Nogent|Rosny|Noisy", line = "Troyes / Mulhouse" },
+]
+
+[[station]]
+id = "paris-lyon"
+bundle = "../stations/paris-lyon.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-lyon/"
+stops = ["StopArea:OCE87686006"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "TGV INOUI", cat = "AV", brand = "TGV INOUI", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "5", "7", "9", "11", "13", "15", "17", "19", "21", "23"] },
+  { match = "OUIGO", cat = "AV", brand = "OUIGO", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "5", "7", "9", "11", "13", "15", "17", "19", "21", "23"] },
+  { match = "OCELyria", cat = "AV", brand = "Lyria", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "5", "7", "9", "11", "13", "15", "17", "19", "21", "23"] },
+  { match = "OCEICE", cat = "AV", brand = "ICE", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N", "5", "7", "9", "11", "13", "15", "17", "19", "21", "23"] },
+  { match = "INTERCITES de nuit", cat = "IC", brand = "Intercités de nuit", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N"] },
+  { match = "INTERCITES", cat = "IC", brand = "Intercités", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N"] },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["A", "C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N"] },
+]
+via = [
+  { stop = "Melun|Montereau|Moret|Fontainebleau|Champagne-sur-Seine|Sens|Laroche|Montargis|Nevers", line = "Melun / Montereau" },
+  { stop = ".", line = "Dijon / LGV Sud-Est" },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/transilien-paris-lyon/"
+stops = ["IDFM:73626"]
+operator = "Transilien"
+cat = "SUB"
+headsign = false
+kinds = [
+  { match = "^Transilien\\|R\\|", cat = "SUB", brand = "Transilien R", platforms = ["C", "D", "E", "G", "H", "I", "J", "K", "L", "M", "N"] },
+  { match = ".", skip = true },
+]
+via = [
+  { stop = ".", line = "Melun / Montereau" },
+]
+
+[[station]]
+id = "paris-austerlitz"
+bundle = "../stations/paris-austerlitz.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-austerlitz/"
+stops = ["StopArea:OCE87547000"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "TGV INOUI", cat = "AV", brand = "TGV INOUI", platforms = ["14", "15", "16", "17", "18", "19", "20", "21"] },
+  { match = "OUIGO", cat = "AV", brand = "OUIGO", platforms = ["14", "15", "16", "17", "18", "19", "20", "21"] },
+  { match = "OCELyria", cat = "AV", brand = "Lyria", platforms = ["14", "15", "16", "17", "18", "19", "20", "21"] },
+  { match = "OCEICE", cat = "AV", brand = "ICE", platforms = ["14", "15", "16", "17", "18", "19", "20", "21"] },
+  { match = "INTERCITES de nuit", cat = "IC", brand = "Intercités de nuit", platforms = ["14", "15", "17", "18", "19", "20", "21"] },
+  { match = "INTERCITES", cat = "IC", brand = "Intercités", platforms = ["14", "15", "17", "18", "19", "20", "21"] },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["1", "2", "3", "4", "5", "6", "7"] },
+]
+via = [
+  { stop = ".", line = "Juvisy / Orléans / Bordeaux" },
+]
+
+[[station]]
+id = "paris-montparnasse"
+bundle = "../stations/paris-montparnasse.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-montparnasse/"
+stops = ["StopArea:OCE87391003", "StopArea:OCE87391102"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "TGV INOUI", cat = "AV", brand = "TGV INOUI", platforms = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"] },
+  { match = "OUIGO", cat = "AV", brand = "OUIGO", platforms = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"] },
+  { match = "OCELyria", cat = "AV", brand = "Lyria", platforms = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"] },
+  { match = "OCEICE", cat = "AV", brand = "ICE", platforms = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17"] },
+  { match = "INTERCITES de nuit", cat = "IC", brand = "Intercités de nuit", platforms = ["18", "19", "20", "21", "22", "23", "24"] },
+  { match = "INTERCITES", cat = "IC", brand = "Intercités", platforms = ["18", "19", "20", "21", "22", "23", "24"] },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["18", "19", "20", "21", "22", "23", "24"] },
+]
+via = [
+  { stop = "Versailles|Dreux|Verneuil|Épernon|Vanves|Clamart|Chartres|Rambouillet|Argentan|Granville|Nogent-le-Rotrou|L'Aigle", line = "Versailles / Rambouillet / Chartres" },
+  { stop = ".", line = "LGV Atlantique (Massy, Le Mans, Tours)" },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/transilien-paris-montparnasse/"
+stops = ["IDFM:71139"]
+operator = "Transilien"
+cat = "SUB"
+headsign = false
+kinds = [
+  { match = "^Transilien\\|N\\|", cat = "SUB", brand = "Transilien N", platforms = ["18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28"] },
+  { match = ".", skip = true },
+]
+via = [
+  { stop = ".", line = "Versailles / Rambouillet / Chartres" },
+]
+
+[[station]]
+id = "paris-saint-lazare"
+bundle = "../stations/paris-saint-lazare.json"
+date = "20261216"
+wrong_track = false
+rules = 2
+
+[[station.feed]]
+dir = "../data/gtfs/sncf-paris-saint-lazare/"
+stops = ["StopArea:OCE87384008"]
+operator = "SNCF"
+cat = "REG"
+kinds = [
+  { match = "\\|StopPoint:OCECar", skip = true },
+  { match = "OCETrain", cat = "REG", brand = "TER", platforms = ["18", "19", "20", "21", "22", "23", "24", "25", "26", "27"] },
+]
+via = [
+  { stop = ".", line = "Rouen / Le Havre / Caen (groupe V)" },
+]
+
+[[station.feed]]
+dir = "../data/gtfs/transilien-paris-saint-lazare/"
+stops = ["IDFM:71370"]
+operator = "Transilien"
+cat = "SUB"
+headsign = false
+kinds = [
+  { match = "^Transilien\\|L\\|", cat = "SUB", brand = "Transilien L", platforms = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"] },
+  { match = "^Transilien\\|J\\|", cat = "SUB", brand = "Transilien J", platforms = ["9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27"] },
+  { match = ".", skip = true },
+]
+via = [
+  { end = "Versailles|Saint-Nom|Saint-Cloud|Suresnes", line = "Versailles RD / Saint-Nom (groupe II)" },
+  { end = "Cergy|Maisons|Nanterre|Garenne|Saint-Germain", line = "Saint-Germain / Nanterre (groupe III)" },
+  { stop = "Argenteuil", line = "Mantes par Conflans (groupe VI)" },
+  { stop = "Asnières", line = "Argenteuil / Ermont (groupe IV)" },
+  { stop = "Houilles|Poissy|Mantes|Vernon|Évreux", line = "Rouen / Le Havre / Caen (groupe V)" },
+]
+
+# London: generated plans (London's timetables need an account: DATA.md), rules 2 in each plan.
+[[station]]
+id = "london-kings-cross"
+bundle = "../stations/london-kings-cross.json"
+plan = "plans/london-kings-cross.toml"
+
+[[station]]
+id = "london-st-pancras"
+bundle = "../stations/london-st-pancras.json"
+plan = "plans/london-st-pancras.toml"
+
+[[station]]
+id = "london-euston"
+bundle = "../stations/london-euston.json"
+plan = "plans/london-euston.toml"
+
+[[station]]
+id = "london-paddington"
+bundle = "../stations/london-paddington.json"
+plan = "plans/london-paddington.toml"
+
+[[station]]
+id = "london-waterloo"
+bundle = "../stations/london-waterloo.json"
+plan = "plans/london-waterloo.toml"
+
+[[station]]
+id = "london-liverpool-street"
+bundle = "../stations/london-liverpool-street.json"
+plan = "plans/london-liverpool-street.toml"
+
+[[station]]
+id = "london-victoria"
+bundle = "../stations/london-victoria.json"
+plan = "plans/london-victoria.toml"
+

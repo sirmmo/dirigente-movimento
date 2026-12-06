@@ -1,0 +1,153 @@
+# London Paddington: the Great Western's terminus, under its three-span iron roof. Generated: London's timetables are not open to a game without an account
+# (DATA.md), so this is the game's own plan on the station's general pattern of service (the
+# routes it serves, frequencies rounded), not the real timetable. The trains carry generic
+# descriptions, not operators' names. Through platforms by direction, as the tracks' refs say
+# (Up towards London, Down away). Rules 2, and no train in against the traffic.
+# Lines: L1 Relief lines (Heathrow, Reading), L2 Main lines (Reading, Bristol, Cardiff).
+wrong_track = false
+rules = 2
+
+[[service]]
+id = "gw-bs-in"
+cat = "IC"
+brand = "Intercity Great Western"
+from = "L2"
+every = 30
+offset = 0
+dwell = 4
+len = 234
+platforms = ["1", "2", "3", "4", "5", "8", "9"]
+origin = "Bristol Temple Meads"
+dest = "London Paddington"
+numbers = [3001, 3999, 2]
+turn = "gw-bs-out"
+turn_min = 22
+
+[[service]]
+id = "gw-bs-out"
+cat = "IC"
+brand = "Intercity Great Western"
+to = "L2"
+every = 30
+offset = 22
+len = 234
+platforms = ["1", "2", "3", "4", "5", "8", "9"]
+origin = "London Paddington"
+dest = "Bristol Temple Meads"
+numbers = [3002, 4000, 2]
+
+[[service]]
+id = "gw-cf-in"
+cat = "IC"
+brand = "Intercity Great Western"
+from = "L2"
+every = 30
+offset = 15
+dwell = 4
+len = 234
+platforms = ["1", "2", "3", "4", "5", "8", "9"]
+origin = "Cardiff Central"
+dest = "London Paddington"
+numbers = [3201, 4199, 2]
+turn = "gw-cf-out"
+turn_min = 24
+
+[[service]]
+id = "gw-cf-out"
+cat = "IC"
+brand = "Intercity Great Western"
+to = "L2"
+every = 30
+offset = 9
+len = 234
+platforms = ["1", "2", "3", "4", "5", "8", "9"]
+origin = "London Paddington"
+dest = "Cardiff Central"
+numbers = [3202, 4200, 2]
+
+[[service]]
+id = "gw-ox-in"
+cat = "IC"
+brand = "Intercity Great Western"
+from = "L2"
+every = 30
+offset = 22
+dwell = 4
+len = 234
+platforms = ["8", "9", "10", "11"]
+origin = "Oxford"
+dest = "London Paddington"
+numbers = [3401, 4399, 2]
+turn = "gw-ox-out"
+turn_min = 20
+
+[[service]]
+id = "gw-ox-out"
+cat = "IC"
+brand = "Intercity Great Western"
+to = "L2"
+every = 30
+offset = 12
+len = 234
+platforms = ["8", "9", "10", "11"]
+origin = "London Paddington"
+dest = "Oxford"
+numbers = [3402, 4400, 2]
+
+[[service]]
+id = "hex-in"
+cat = "SUB"
+brand = "Airport Express"
+from = "L1"
+every = 15
+offset = 4
+dwell = 4
+len = 120
+platforms = ["6", "7"]
+origin = "Heathrow Terminal 5"
+dest = "London Paddington"
+numbers = [3601, 4599, 2]
+turn = "hex-out"
+turn_min = 11
+
+[[service]]
+id = "hex-out"
+cat = "SUB"
+brand = "Airport Express"
+to = "L1"
+every = 15
+offset = 0
+len = 120
+platforms = ["6", "7"]
+origin = "London Paddington"
+dest = "Heathrow Terminal 5"
+numbers = [3602, 4600, 2]
+
+[[service]]
+id = "rd-in"
+cat = "REG"
+brand = "Regional"
+from = "L1"
+every = 30
+offset = 9
+dwell = 4
+len = 160
+platforms = ["11", "12", "10"]
+origin = "Reading"
+dest = "London Paddington"
+numbers = [3801, 4799, 2]
+turn = "rd-out"
+turn_min = 16
+
+[[service]]
+id = "rd-out"
+cat = "REG"
+brand = "Regional"
+to = "L1"
+every = 30
+offset = 25
+len = 160
+platforms = ["11", "12", "10"]
+origin = "London Paddington"
+dest = "Reading"
+numbers = [3802, 4800, 2]

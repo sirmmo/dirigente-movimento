@@ -1,0 +1,177 @@
+stop_name,parent_station,stop_id,stop_lat,stop_lon,location_type,platform_code
+Angermünde,c0x6,4xk0,53.01574,13.995672,,5
+Angermünde,c0x6,ahhj,53.01584,13.996184,,2
+Angermünde,c0x6,azbb,53.015793,13.995908,,3
+Bad Belzig,99un,byir,52.135986,12.59494,,2
+Bad Bentheim(Gr),lk0,2o0s,52.3091,7.04016,,
+"Bahnhof Franz-Mehring-Str., Bestensee",3s9x,2oa7,52.24158,13.63497,,1
+"Bahnhof, Elsterwerda",9h6u,3myd,51.46012,13.51666,,1
+"Bahnhof, Lübben (Spreewald)",5lfv,dke4,51.939842,13.877132,,1
+"Bahnhof, Lübbenau (Spreewald)",693e,6ird,51.862095,13.961176,,1
+"Bahnhof, Wittenberge",b3if,m1a,53.004498,11.762504,,4
+Baruth (Mark) Gl. 1,ngm,96nf,52.058723,13.511465,,1
+Baruth (Mark) Gl. 2,ngm,5imo,52.058765,13.511761,,2
+Basel Bad Bf (FlixTrain),d7q,7wsl,47.567795,7.606924,,
+Basel SBB,7xwp,7mrw,47.547413,7.589563,,
+Berlin Central Station (FlixTrain),auly,425f,52.525063,13.369438,,
+Berlin Friedrichstraße,4pz,d9aj,52.520214,13.386653,,2
+Berlin Friedrichstraße Gl. 1,4pz,cfmr,52.520126,13.386598,,1
+Berlin Friedrichstraße Gl. 3,4pz,4esu,52.520275,13.386683,,3
+Berlin Friedrichstraße Gl. 4,4pz,dka7,52.520363,13.38673,,4
+Berlin Gesundbrunnen,cpbs,1ru9,52.548386,13.390704,,10
+Berlin Gesundbrunnen,cpbs,5skr,52.54869,13.390501,,7
+Berlin Gesundbrunnen,cpbs,bpmk,52.548485,13.390691,,9
+Berlin Gesundbrunnen (FlixTrain),cpbs,49i7,52.548813,13.388938,,
+Berlin Hbf,auly,6dnb,52.524788,13.369667,,11
+Berlin Hbf,auly,6qdo,52.525097,13.369321,,4
+Berlin Hbf,auly,e7f6,52.52488,13.369627,,12
+Berlin Hbf (tief),auly,b0jl,52.52496,13.368911,,1
+Berlin Hbf (tief) Gl. 2,auly,3sw,52.524998,13.369061,,2
+Berlin Hbf (tief) Gl. 3,auly,8ge,52.52506,13.369167,,3
+Berlin Hbf (tief) Gl. 5,auly,1f5o,52.52511,13.369472,,5
+Berlin Hbf (tief) Gl. 6,auly,a6yt,52.525143,13.369612,,6
+Berlin Hbf (tief) Gl. 7,auly,86g8,52.52519,13.369752,,7
+Berlin Hbf (tief) Gl. 8,auly,9sg4,52.525223,13.369887,,8
+Berlin Hbf Gl. 11,auly,89hr,52.524967,13.369527,,13
+Berlin Hbf Gl. 12,auly,3gdt,52.52507,13.369501,,14
+Berlin Jungfernheide,8p4x,7awz,52.530193,13.299447,,3
+Berlin Jungfernheide Gl. 4,8p4x,1qa0,52.53029,13.299397,,4
+Berlin Ostbahnhof,12kf,9g6m,52.510178,13.434942,,2
+Berlin Ostbahnhof Gl. 1,12kf,a1j4,52.510242,13.434586,,1
+Berlin Ostbahnhof Gl. 3,12kf,bdko,52.510254,13.435024,,3
+Berlin Ostbahnhof Gl. 6,12kf,efmw,52.510414,13.435172,,6
+Berlin Ostbahnhof Gl. 7,12kf,54y9,52.510475,13.43524,,7
+Berlin Ostkreuz Ringbahn Fernbahn,2fws,c7d4,52.502907,13.468553,,1
+Berlin Ostkreuz Ringbahn Fernbahn Gl. 2,2fws,ed9j,52.50304,13.468615,,2
+Berlin Potsdamer Platz,1nhv,do54,52.50938,13.375988,,
+Berlin Potsdamer Platz Gl. 1,1nhv,2fma,52.50922,13.37573,,
+Berlin Potsdamer Platz Gl. 4,1nhv,cedn,52.50921,13.37615,,
+Berlin Südkreuz,60q4,eh1k,52.475887,13.365455,,4
+Berlin Südkreuz (FlixTrain),60q4,4ro8,52.475685,13.365562,,
+Berlin Südkreuz Gl. 3,60q4,5579,52.475925,13.365291,,3
+Berlin Südkreuz Gl. 5,60q4,cawe,52.475685,13.365454,,5
+Berlin Südkreuz Gl. 6,60q4,69lh,52.47565,13.365612,,6
+Berlin Südkreuz Gl. 7,60q4,72f9,52.475433,13.365603,,7
+Berlin Zoologischer Garten,4esd,bcf3,52.50762,13.332927,,1
+Berlin Zoologischer Garten Gl. 2,4esd,10jg,52.507652,13.332804,,2
+Berlin Zoologischer Garten Gl. 3,4esd,7yce,52.50768,13.332686,,3
+Berlin Zoologischer Garten Gl. 4,4esd,ca0j,52.507717,13.332555,,4
+Berlin-Charlottenburg,axne,2n2j,52.504032,13.301903,,1
+Berlin-Lichtenberg,6tm2,cyuj,52.510216,13.496164,,22
+Berlin-Spandau (FlixTrain),9gxu,4hmh,52.534584,13.198093,,
+Brand Tropical Islands,8b2j,ehil,52.029827,13.721686,,2
+Brandenburg Hbf,94hg,51rt,52.400345,12.565023,,1
+Brandenburg Hbf Gl. 2,94hg,8npo,52.400276,12.565075,,2
+Brandenburg Hbf Gl. 3,94hg,bci7,52.40021,12.565134,,3
+Brandenburg Hbf Gl. 4,94hg,df2d,52.400135,12.565197,,4
+Breclav,cnxz,b9x4,48.7539,16.893236,,
+Bruxelles Midi,uzc,dme8,50.835377,4.335694,,
+"Charlottenburg Bahnhof Stuttgarter Pl., Berlin",axne,2d5j,52.504173,13.301819,,3
+Cologne Central Station (FlixTrain),5bi0,5mu5,50.94321,6.958598,,
+Cottbus Hbf,7zco,dd00,51.750957,14.324162,,
+Dessau Hbf,3g8u,4bhf,51.839867,12.234945,,
+Dresden Central Station (FlixTrain),3o1k,81m9,51.040485,13.731433,,
+Eberswalde Hbf,bjjt,6i3p,52.833714,13.796967,,2
+Eberswalde Hbf,bjjt,6mzn,52.833805,13.796755,,4
+Eisenhüttenstadt Gl. 2,aqck,piq,52.148556,14.658512,,2
+Elsterwerda Gl. 2,9h6u,6oqm,51.459404,13.516305,,2
+Elsterwerda Gl. 3,9h6u,45k,51.45942,13.516226,,3
+Falkenberg(Elster),6cge,1wp0,51.584034,13.246983,,1
+Falkenberg(Elster),6cge,82rb,51.58407,13.247276,,3
+Falkenberg(Elster),6cge,j8d,51.58405,13.247109,,2
+Flughafen BER,7ll5,25t9,52.364227,13.508213,,5
+Flughafen BER,7ll5,57td,52.364323,13.509145,,4
+Flughafen BER,7ll5,64ie,52.36424,13.509191,,3
+Frankfurt (Oder) Gl. 11,2byn,1k14,52.336563,14.545988,,11
+Frankfurt (Oder) Gl. 6,2byn,6q1z,52.336525,14.546767,,6
+Frankfurt (Oder) Gl. 9,2byn,8k1z,52.336643,14.54624,,9
+Fürstenwalde (Spree) Gl. 2,4biv,qgj,52.36703,14.05896,,
+Fürstenwalde (Spree) Gl. 3a,4biv,eiz3,52.36709,14.059004,,3a
+"Gesundbrunnen Bahnhof Badstr., Berlin",cpbs,bg9q,52.548573,13.390519,,8
+Hamburg Central Station (FlixTrain),bvl8,1siw,53.552994,10.006637,,
+Hamburg-Altona(S),dtkj,86kl,53.551853,9.934554,,
+Hamburg-Harburg(S),8hje,al1n,53.45696,9.991454,,
+Jüterbog,35dh,2izu,51.99719,13.053465,,3
+Jüterbog,35dh,3b3l,51.99529,13.051192,,4
+Jüterbog,35dh,4kbl,51.997406,13.054081,,2
+"Karl-Marx-Str., Bad Belzig",99un,1hik,52.135868,12.595966,,1
+Ludwigsfelde,2r83,1i96,52.299816,13.267635,,3
+Ludwigsfelde,2r83,90do,52.299667,13.267883,,4
+Lutherstadt Wittenberg Hbf,cdn7,bw6s,51.86781,12.662285,,
+Lübben(Spreewald),5lfv,bsxi,51.93978,13.877006,,2
+Lübbenau(Spreewald),693e,et31,51.861996,13.961051,,3
+Magdeburg Central Station (FlixTrain),2xby,a5mq,52.130657,11.626816,,
+Magdeburg Gl. 8,21ie,ee12,52.1306,11.62607,,
+Magdeburg Hbf,2xby,ccrx,52.130512,11.626963,,
+Nauen,562,62l9,52.61252,12.88593,,2
+Nauen Gl. 5,562,492r,52.61272,12.886006,,5
+Nauen Gl. 6,562,cj4q,52.61277,12.886046,,6
+Neubrandenburg,baud,5qs1,53.561832,13.261465,,
+Neustrelitz Hbf,1lu0,bvvi,53.359257,13.074603,,
+Paris Nord,bwaq,3mcp,48.88089,2.354931,,
+Pasewalk,9jkf,tg,53.515354,13.988875,,
+Praha hl.n.,d7j9,922,50.08306,14.436039,,
+Rangsdorf,em1h,7fsu,52.29467,13.430761,,1
+Rangsdorf Gl. 2,em1h,dvis,52.29432,13.430646,,2
+S Ahrensfelde Bhf,2fzd,10io,52.57132,13.565711,,1
+S Ahrensfelde Bhf,2fzd,38vf,52.57135,13.565592,,2
+S Bellevue,bkui,7r9q,52.52001,13.348101,,4
+S Bellevue,bkui,a8z0,52.519947,13.34809,,3
+S Charlottenburg Bhf,axne,ae1o,52.50499,13.304449,,6
+S Charlottenburg Bhf,axne,e5n3,52.50507,13.30439,,7
+S Erkner Bhf,bls2,6wdq,52.42964,13.750917,,31
+S Erkner Bhf,bls2,7537,52.42957,13.750774,,32
+S Friedrichshagen,1grf,34za,52.457424,13.623211,,4
+S Friedrichshagen,1grf,7z20,52.45733,13.623213,,3
+S Grunewald,sx4,124x,52.48818,13.261234,,4
+S Grunewald,sx4,254e,52.488308,13.261033,,2
+S Grunewald,sx4,d411,52.48826,13.261105,,3
+S Hoppegarten,af29,79xm,52.51811,13.673978,,1
+S Hoppegarten,af29,bzde,52.518295,13.673932,,2
+S Köpenick,bixi,19ni,52.458652,13.581491,,1
+S Mahlsdorf Bhf,4lit,1sr,52.51197,13.61072,,4
+S Mahlsdorf Bhf,4lit,4w16,52.512093,13.610667,,3
+S Mahlsdorf Bhf,4lit,a1hi,52.512253,13.610598,,1
+S Mahlsdorf Bhf,4lit,bm62,52.51214,13.610641,,2
+S Ostbahnhof,12kf,6wpd,52.51059,13.435421,,9
+S Ostbahnhof,12kf,aghw,52.51052,13.435342,,8
+S Ostkreuz Bhf,2fws,6h0c,52.50351,13.468841,,6
+S Potsdam Hauptbahnhof,but3,2msa,52.39185,13.066763,,7
+S Potsdam Hauptbahnhof,but3,88l9,52.391766,13.066755,,6
+S Schönefeld (bei Berlin) Bhf,15ps,4aj0,52.390884,13.51315,,2
+S Spandau Bhf,9gxu,87lp,52.534775,13.197557,,1
+S Spandau Bhf,9gxu,bq36,52.53472,13.197532,,2
+S Strausberg Bhf,3v7r,9y3y,52.532204,13.833259,,
+S Strausberg Nord,6pck,83ja,52.590294,13.908476,,2
+S Strausberg Nord,6pck,8quj,52.59028,13.908549,,1
+S Wannsee Bhf,fgz,5j4j,52.421665,13.179986,,1
+S Wannsee Bhf,fgz,7tlj,52.42148,13.180296,,4
+S Westkreuz,63q,15v3,52.501015,13.284448,,2
+S Westkreuz,63q,551h,52.501095,13.284364,,1
+S Westkreuz,63q,azzr,52.500813,13.284665,,4
+S Westkreuz,63q,e602,52.50089,13.28459,,3
+S+U Berlin Hauptbahnhof,,auly,52.525604,13.369075,1,
+S+U Berlin Hauptbahnhof,auly,32w,52.52526,13.369313,,16
+S+U Berlin Hauptbahnhof,auly,4v25,52.525146,13.369354,,15
+S+U Berlin Hauptbahnhof,auly,an8f,52.526695,13.369614,,22
+S+U Friedrichstr. Bhf,4pz,9gh2,52.520363,13.38716,,5
+S+U Friedrichstr. Bhf,4pz,9m3m,52.52046,13.387211,,6
+S+U Gesundbrunnen Bhf,cpbs,2vz7,52.54913,13.389907,,3
+S+U Gesundbrunnen Bhf,cpbs,edgc,52.549213,13.389895,,2
+S+U Lichtenberg Bhf,6tm2,3mru,52.510303,13.497825,,2
+S+U Lichtenberg Bhf,6tm2,bsg0,52.51022,13.497972,,1
+S+U Warschauer Str.,7zhq,d0hi,52.50623,13.45072,,2
+S+U Wedding,7ys7,54e5,52.543064,13.367664,,
+S+U Wedding,7ys7,62lh,52.543053,13.367575,,
+Schwerin Hbf,d4va,bkuv,53.63474,11.407455,,
+Schwerin Hbf Gl. 1a,cme3,9qsq,53.63493,11.40775,,
+Senftenberg,2pz6,7tg6,51.527348,14.004216,,
+Stralsund Hbf,1nyl,aqbq,54.30829,13.078022,,
+Stuttgart Central Station (FlixTrain),cqw,70qy,48.783207,9.182289,,
+Wismar,4l0j,4e8w,53.896835,11.469433,,
+Wismar Gl. 2,rpv,eq65,53.89647,11.46976,,
+Wittenberge,b3if,bs22,53.003883,11.762578,,3
+Wittenberge Gl. 2,b3if,jm3,53.00387,11.762465,,2
+Wustermark,6zyc,3gp5,52.551872,12.938601,,1
+Wustermark,6zyc,cfrt,52.551952,12.938612,,2
+Wünsdorf-Waldstadt Gl. 3,9zwl,c8yy,52.16658,13.467258,,3

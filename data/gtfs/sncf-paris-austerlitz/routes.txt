@@ -1,0 +1,17 @@
+route_id,agency_id,route_short_name,route_long_name,route_desc,route_type,route_url,route_color,route_text_color
+FR:Line::01f37193-691f-427b-b788-6030f9c428d1:,1187,K80,Beauce Express,,2,,BF005F,FFFFFF
+FR:Line::10F46E5D-89F3-4F87-8660-54AECA5D3A62:,1187,K6+,Paris - Orléans - Tours,,2,,6E1E78,FFFFFF
+FR:Line::12b11167-efd2-4576-8d30-f057d227530d:,1187,770B,Paris Austerlitz - Nice,,2,,,
+FR:Line::13DADBDA-4FB1-4AA3-8DAB-60E24EF4AAFF:,1187,K5+,Paris - Bourges - Nevers,,2,,6E1E78,FFFFFF
+FR:Line::1BF2D66F-09EF-4CB8-A003-1417C1EA6532:,1187,K8+,Paris - Orléans,,2,,6E1E78,FFFFFF
+FR:Line::276892b7-b6aa-4a9b-a989-62f4abea526b:,1187,560B,Paris - Toulouse,,2,,,
+FR:Line::2a6a381b-90fe-4ec1-8d71-4fd7f347e38f:,1187,555B,Paris - Latour-de-Carol,,2,,,
+FR:Line::34629FAB-F594-4CB1-ACC4-BB0ACA01CA14:,1187,P10,Paris - Châteaudun - Vendôme,,2,,006600,FFFFFF
+FR:Line::5648ced8-53ec-4327-a902-803b8aeeb1d9:,1187,770A,Paris - Briançon,,2,,,
+FR:Line::7c00cf1f-74fd-4fda-a4e5-c2b1acb937a9:,1187,555A,Paris Austerlitz - Toulouse,,2,,,
+FR:Line::89BD9468-3499-4B6B-B3CB-50073CDD3F95:,1187,P8,Paris - Etampes - Orléans,,2,,006600,FFFFFF
+FR:Line::8c3b6920-35c9-4b67-b79d-434a4226e338:,1187,560D,Paris - Cahors,,2,,,
+FR:Line::e903aa93-d023-451c-af27-bac68d4381d0:,1187,555C,Paris - Rodez / Albi,,2,,,
+FR:Line::fc526a2c-d3e0-4ae0-b8cd-782f83e16cdd:,1187,560A,Paris - Brive,,2,,,
+OCESN-87547000-87671008,OCEdefault,INCONNU, -,,2,,,
+OCESN-87671008-87547000,OCEdefault,INCONNU, -,,2,,,

@@ -1,0 +1,5 @@
+attribution_id,route_id,trip_id,is_operator,organization_name,attribution_url,attribution_email,attribution_phone
+,IDFM:C01737,,1,SNCF,,,
+,IDFM:C01863,,1,SNCF,,,
+,IDFM:C01738,,1,SNCF,,,
+,IDFM:C01746,,1,SNCF,,,

@@ -1,0 +1,9 @@
+agency_id,agency_name,agency_url,agency_timezone,agency_lang
+2i,S Bahn Berlin GmbH,https://www.bahn.de,Europe/Berlin,de
+31,European Sleeper,https://www.bahn.de,Europe/Berlin,de
+33,800151 DB Regio AG Nordost,https://www.bahn.de,Europe/Berlin,de
+3a,ODEG HAFAS,https://www.bahn.de,Europe/Berlin,de
+3k,ÖBB,https://www.bahn.de,Europe/Berlin,de
+4i,Flixtrain,https://www.bahn.de,Europe/Berlin,de
+4r,800158 DB Regio AG Nordost,https://www.bahn.de,Europe/Berlin,de
+4t,Ostdeutsche Eisenbahn GmbH,https://www.bahn.de,Europe/Berlin,de
